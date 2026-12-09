@@ -553,6 +553,9 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .chat-h b{font:600 15px/1.25 var(--fb)}
 .chat-h span{font-size:13px;color:var(--mu)}
 .msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:300px;max-height:56vh;background:#FBFBF9}
+.msgs:focus-visible{outline-offset:-2px}
+.aig-c .msgs.uzun{max-height:max(56vh,calc(100vh - 290px))}
+.oz,.score{scroll-margin-top:calc(var(--tb) + 14px)}
 .msg{display:grid;gap:5px;max-width:78%}
 .msg.me{align-self:flex-end;justify-items:end}
 .msg-l{font:600 11.5px/1 var(--fb);color:var(--mu)}
@@ -571,6 +574,33 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .score ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.86)}
 .score h4{margin:0 0 4px;font:600 12.5px/1.2 var(--fb);color:var(--mud)}
 .score .q{background:rgba(255,255,255,.08);border-left-color:#fff;color:#fff}
+/* Öz değerlendirme: puan kartındaki karşılaştırma ve "Barış AI soruyor" */
+.ozk{display:grid;gap:10px}
+.oz-t{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.35}
+.oz-t th,.oz-t td{padding:8px 0;border-top:1px solid rgba(255,255,255,.14);text-align:left;font-weight:400;vertical-align:middle}
+.oz-t thead th{border-top:0;padding-top:0;font:600 11.5px/1.2 var(--fb);color:var(--mud)}
+.oz-t th+th,.oz-t td{width:1%;white-space:nowrap;text-align:center;padding-left:14px}
+.oz-t tbody th{color:rgba(255,255,255,.9)}
+.oz-t tbody th small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:#FFB4B7}
+.ozn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);font:600 13px/1 var(--fb);font-variant-numeric:tabular-nums}
+.ozn.ai{background:#fff;color:#000;box-shadow:none}
+.oz-s{margin:0;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+.oz-s span{color:var(--mud)}
+.ozq{display:grid;gap:3px;padding:10px 0;border-top:1px solid rgba(255,255,255,.14)}
+.score h4+.ozq{border-top:0;padding-top:2px}
+.ozq:last-child{padding-bottom:0}
+.ozq span{font-size:13px;line-height:1.45;color:var(--mud)}
+.ozq b{font:600 14.5px/1.4 var(--fb)}
+/* Öz değerlendirme: puandan önce sorulan kutu */
+.oz{display:grid;gap:14px;padding:18px;border-radius:18px;background:#fff;border:1.5px solid #000}
+.oz-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.oz-h>div{display:grid;gap:3px;min-width:0}
+.oz-h b{font:600 15px/1.25 var(--fb)}
+.oz-h span{font-size:13px;line-height:1.4;color:var(--mu)}
+.oz-h .icb{margin:-8px -8px 0 0}
+.oz .crit-row:first-child{padding-top:0}
+.oz-i{font-weight:400;color:var(--mu)}
+.oz-a{display:flex;gap:8px;flex-wrap:wrap}
 
 /* =================== KATMANLAR =================== */
 .ov{position:fixed;inset:0;z-index:80;background:rgba(10,10,12,.44);opacity:0;transition:opacity .25s}
@@ -762,6 +792,7 @@ body.lock .toast{bottom:92px}
   .scl{display:none}
   .scs{display:grid}
   .aig-c{position:static}
+  .aig-c .msgs.uzun,.md .msgs.uzun{max-height:none}
   .ses-b{grid-template-columns:minmax(0,1fr) 320px}
 }
 @media (max-width:1040px){
@@ -822,6 +853,8 @@ body.lock .toast{bottom:92px}
   .chat-h{flex-wrap:wrap;padding:14px 16px}
   .chat-h .t{flex:1 1 200px}
   .sor-c{flex-direction:column;align-items:stretch}
+  .oz{padding:16px}
+  .oz .crit-row{grid-template-columns:1fr;gap:8px}
   .dr-h{padding:16px 12px 16px 18px}
   .dr-b{padding:18px 18px 24px}
   .dr-f{padding:12px 18px}

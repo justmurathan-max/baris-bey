@@ -64,7 +64,7 @@ function guidePanel(){
 }
 function aiPanel(){
   return h('section',{class:'pn dk'},h('div',{class:'pn-h'},h('h2',null,ic('spark'),'Barış AI ile grup provası')),
-    h('p',{class:'sm',style:'margin:0 0 16px;color:var(--mud)'},'Oturum sonunda grupla bir müşteri senaryosu çalışın. Barış AI müşteriyi oynar, grup cevap verir, sonunda puan ve öneri gelir.'),
+    h('p',{class:'sm',style:'margin:0 0 16px;color:var(--mud)'},'Oturum sonunda grupla bir müşteri senaryosu çalışın. Barış AI müşteriyi oynar, grup cevap verir; sonunda önce grup kendini değerlendirir, ardından Barış AI puan ve öneri verir.'),
     btn('btn-w btn-s','Provayı aç',()=>go('ai')));
 }
 

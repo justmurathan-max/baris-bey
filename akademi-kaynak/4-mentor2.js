@@ -283,7 +283,19 @@ const SCN={
 };
 // Eğitim sırasıyla senaryo grupları
 const SCG=TR.map(t=>[t,Object.keys(SCN).filter(k=>SCN[k].tr===t.id)]).filter(x=>x[1].length);
-const PV={sc:'komisyon',msgs:[],turn:0,busy:false,puan:false,score:null};
+const PV={sc:'komisyon',msgs:[],turn:0,busy:false,puan:false,score:null,oz:null};
+// Öz değerlendirme: grup, Barış AI'ın puanını görmeden önce kendini dört başlıkta 1-5 arası değerlendirir.
+// Barış AI aynı başlıklara kendi puanını verir; puan kartında ikisi yan yana görünür.
+// PV.oz: yok (başlamadı), {acik:true,v,not} (soruluyor), {acik:false,v,not} (verildi) ya da {atla:true}.
+const OZB=[['soru','Soru sorup asıl isteği açmak'],['kaygi','Kaygıyı kabul etmek, savunmaya geçmemek'],['deger','Cevabı somut değere ve plana bağlamak'],['adim','Net bir sonraki adım istemek']];
+const ozVar=()=>!!(PV.oz&&PV.oz.v&&!PV.oz.acik);
+const ozGecerli=o=>o&&OZB.every(x=>Number.isInteger(o[x[0]])&&o[x[0]]>=1&&o[x[0]]<=5)?o:null;
+// Fark cümlesi: canlı modda Barış AI yazar; yazmadıysa ve örnek modda en büyük farktan üretilir.
+function ozCumle(v,o){
+  const f=OZB.map((x,i)=>[x[1],v[i],o[x[0]]]).sort((a,b)=>Math.abs(b[1]-b[2])-Math.abs(a[1]-a[2]))[0];
+  return Math.abs(f[1]-f[2])<2?'Öz değerlendirmeniz Barış AI’ın değerlendirmesiyle büyük ölçüde örtüşüyor.':'En büyük fark “'+f[0]+'” başlığında: siz '+f[1]+', Barış AI '+f[2]+' verdi. Önce bu başlığı konuşun.';
+}
+let ozNo=0;
 // Gerçek girişte Claude'a bağlı fonksiyon denenir; anahtar yoksa, sınır dolduysa ya da hata olursa örnek akış sürer.
 let AI_OFF=false,AI_LIM=false,AI_BILGI=false;
 const aiLive=()=>!!(SB&&ME)&&!AI_OFF&&!AI_LIM;
@@ -302,16 +314,28 @@ async function aiInvoke(body){
   }catch(e){return null;}
 }
 function aiCall(action){
-  const sc=SCN[PV.sc];
-  return aiInvoke({action,scenario:{k:PV.sc,tr:sc.tr,kim:sc.kim,ad:sc.ad,kisi:sc.kisi,egitim:TRM[sc.tr].t,bolum:sc.bol,ornek:sc.ornek},messages:PV.msgs.map(m=>({w:m.w,t:m.t}))});
+  const sc=SCN[PV.sc],b={action,scenario:{k:PV.sc,tr:sc.tr,kim:sc.kim,ad:sc.ad,kisi:sc.kisi,egitim:TRM[sc.tr].t,bolum:sc.bol,ornek:sc.ornek},messages:PV.msgs.map(m=>({w:m.w,t:m.t}))};
+  if(action==='score'&&ozVar())b.oz={o:Object.fromEntries(OZB.map((x,i)=>[x[0],PV.oz.v[i]])),not:PV.oz.not};
+  return aiInvoke(b);
 }
-function pvStart(k){PV.sc=k;PV.msgs=[{w:'ai',t:SCN[k].ac[0][0]}];PV.turn=1;PV.busy=false;PV.puan=false;PV.score=null;}
+function pvStart(k){PV.sc=k;PV.msgs=[{w:'ai',t:SCN[k].ac[0][0]}];PV.turn=1;PV.busy=false;PV.puan=false;PV.score=null;PV.oz=null;}
 pvStart('komisyon');
+const INDIRIM=/(indirim yap(arım|arız|abilirim|abiliriz|alım|ayım)|düşer(im|iz)|düşür(ürüm|ürüz|ebilirim|ebiliriz|elim|eyim)|yarı yarıya|iner(im|iz)|inebilir(im|iz))/;
+// Örnek modda "Barış AI soruyor": grubun bir cümlesi ve üzerine düşündüren tek soru. Canlı modda soruyu Barış AI yazar.
+function ornekSoru(sc,mine){
+  const low=t=>t.toLocaleLowerCase('tr'),kes=t=>t.length>120?t.slice(0,118).replace(/\s+\S*$/,'')+'…':t;
+  let i=sc.ht?mine.findIndex(t=>sc.ht[0].test(low(t))):-1;
+  if(i>=0)return{s:kes(mine[i]),q:'Bu cümleyi kurarken neyi amaçladınız? Karşı taraf bunu nasıl duymuş olabilir?'};
+  i=mine.findIndex(t=>INDIRIM.test(low(t)));
+  if(i>=0)return{s:kes(mine[i]),q:'İndirimi neden bu aşamada gündeme getirdiniz? Önce hangi soruyu sorabilirdiniz?'};
+  if(!/\?/.test(mine[0]))return{s:kes(mine[0]),q:'İlk cevapta soru sormak yerine anlatmayı seçtiniz. Neden?'};
+  return{s:kes(mine[mine.length-1]),q:'Bu cümle karşı tarafta neyi değiştirdi? Aynı etkiyi daha erken yaratabilir miydiniz?'};
+}
 // Örnek mod puanı: cevaplardaki işaretlere bakan kaba bir ölçü. Canlı modda puanı Barış AI verir.
 function evalProva(){
   const sc=SCN[PV.sc],mine=PV.msgs.filter(m=>m.w==='me').map(m=>m.t),all=mine.join(' ').toLocaleLowerCase('tr'),words=all.split(/\s+/).filter(Boolean).length;
   const q=/\?/.test(all),val=/(sonuç|değer|plan|rapor|süre|hedef|strateji|pazarlama|emsal|analiz|takvim)/.test(all),step=/(yarın|bugün|pazartesi|salı|çarşamba|perşembe|cuma|saat|randevu|imza|sözleşme|görüşelim|gelelim|buluşalım|başlayalım|göndereyim|arayayım)/.test(all),emp=/(anlıyorum|çok doğal|haklısınız|yerinde|anlaşılır|çok normal|doğal hakkınız)/.test(all);
-  const disc=/(indirim yap(arım|arız|abilirim|abiliriz|alım|ayım)|düşer(im|iz)|düşür(ürüm|ürüz|ebilirim|ebiliriz|elim|eyim)|yarı yarıya|iner(im|iz)|inebilir(im|iz))/.test(all);
+  const disc=INDIRIM.test(all);
   const ip=(sc.ip||[]).map(x=>[x[0].test(all),x[1],x[2]]),hit=ip.filter(x=>x[0]).length,ht=sc.ht&&sc.ht[0].test(all);
   let p=30+Math.min(words,120)/120*12+(q?10:0)+(val?10:0)+(step?12:0)+(emp?7:0)+hit*9-(disc?16:0)-(ht?18:0);
   if(words<12)p=Math.min(p,44);if(ht||disc)p=Math.min(p,48);p=Math.max(18,Math.min(94,Math.round(p)));
@@ -323,25 +347,63 @@ function evalProva(){
   if(val)g.push('Cevabı sonuca ve somut bir plana bağladınız.');else d.push('Cevabı somut bir plana ya da sonuca bağlayın.');
   if(disc)d.unshift('İndirimle başlamayın; önce değeri anlatın.');
   if(ht)d.unshift(sc.ht[1]);
-  return{p,g:g.slice(0,2),d:d.slice(0,2)};
+  // Öz değerlendirme başlıklarının örnek karşılığı (1-5): aynı işaretlerden.
+  const qs=(all.match(/\?/g)||[]).length,o={soru:qs>1?4:qs?3:1,kaygi:emp?4:2,deger:val&&!disc?4:2,adim:step?4:2};
+  return{p,g:g.slice(0,2),d:d.slice(0,2),o,n:[ornekSoru(sc,mine)]};
 }
 function chatBox(onEnd){
   const sc=SCN[PV.sc],who=sc.kisi+', '+sc.kim;
-  const msgs=h('div',{class:'msgs','aria-live':'polite'});
+  const msgs=h('div',{class:'msgs',role:'log','aria-live':'polite','aria-label':'Prova konuşması',tabindex:'0'});
   const inp=h('input',{class:'inp',type:'text',maxlength:'500',placeholder:'Grubun cevabını yazın','aria-label':'Grubun cevabı'});
-  const endB=btn('btn-o btn-s','Bitir ve puanla',()=>{
-    if(aiLive()){PV.busy=true;PV.puan=true;drawMsgs();updB();aiCall('score').then(r=>{PV.busy=false;PV.puan=false;PV.score=r&&typeof r.p==='number'?{p:r.p,g:(r.g||[]).slice(0,2),d:(r.d||[]).slice(0,2),ornek:r.ornek||'',bolum:r.bolum||'',canli:true}:evalProva();drawMsgs();updB();});return;}
-    PV.score=evalProva();drawMsgs();updB();});
+  // Puanlama: öz değerlendirme verildikten ya da atlandıktan sonra çalışır.
+  const puanla=()=>{
+    if(aiLive()){PV.busy=true;PV.puan=true;drawMsgs();updB();aiCall('score').then(r=>{PV.busy=false;PV.puan=false;
+      PV.score=r&&typeof r.p==='number'?{p:r.p,g:(r.g||[]).slice(0,2),d:(r.d||[]).slice(0,2),ornek:r.ornek||'',bolum:r.bolum||'',o:ozGecerli(r.o),n:(Array.isArray(r.n)?r.n:[]).filter(x=>x&&x.s&&x.q).slice(0,2),oz:r.oz||'',canli:true}:evalProva();drawMsgs(true);updB();});return;}
+    PV.score=evalProva();drawMsgs(true);updB();};
+  const endB=btn('btn-o btn-s','Bitir ve puanla',()=>{PV.oz={acik:true,v:[0,0,0,0],not:''};drawMsgs(true);updB();const b=msgs.querySelector('.oz .rate button');if(b)b.focus({preventScroll:true});});
   const sendB=h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder'},ic('send'));
-  const updB=()=>{const mine=PV.msgs.filter(m=>m.w==='me').length;endB.disabled=PV.busy||mine<2||!!PV.score;inp.disabled=PV.busy||!!PV.score;sendB.disabled=PV.busy||!!PV.score;};
-  function drawMsgs(){msgs.replaceChildren();
+  const kapali=()=>PV.busy||!!PV.score||!!(PV.oz&&PV.oz.acik);
+  const updB=()=>{const mine=PV.msgs.filter(m=>m.w==='me').length;endB.disabled=kapali()||mine<2;inp.disabled=kapali();sendB.disabled=kapali();};
+  // Kutu ya da puan kartı açıksa başı görünsün; yoksa son mesaj. Konuşma alanının boyu sınırlıysa (geniş ekran)
+  // kendi içinde, sınırsızsa (dar ekranda alan boyunca uzar) ve bir düğmeye basıldıysa sayfada kaydırılır.
+  const kaydir=sayfa=>{const e=msgs.querySelector('.oz,.score');
+    if(!e){msgs.scrollTop=msgs.scrollHeight;return;}
+    if(getComputedStyle(msgs).maxHeight!=='none')msgs.scrollTop+=e.getBoundingClientRect().top-msgs.getBoundingClientRect().top-14;
+    else if(sayfa)e.scrollIntoView({block:'start'});};
+  function ozPanel(){
+    const o=PV.oz,id='ozNot'+(++ozNo);
+    const gor=btn('btn-k btn-s','Barış AI puanını gör',()=>{o.acik=false;o.not=o.not.trim();puanla();});
+    const upd=()=>{gor.disabled=o.v.some(x=>!x);};
+    const not=h('input',{id,type:'text',maxlength:'200',placeholder:'Örnek: önce süreyi sorardık',oninput:e=>{o.not=e.target.value;},onkeydown:e=>{if(e.key==='Enter'&&!gor.disabled)gor.click();}});
+    not.value=o.not;upd();
+    return h('div',{class:'oz',role:'group','aria-label':'Öz değerlendirme'},
+      h('div',{class:'oz-h'},h('div',null,h('b',null,'Önce siz değerlendirin'),h('span',null,'Barış AI puanını göstermeden önce grupça karar verin. 1 hiç yapmadık, 5 eksiksiz yaptık.')),
+        h('button',{class:'icb',type:'button','aria-label':'Provaya dön',onclick:()=>{PV.oz=null;drawMsgs();updB();inp.focus();}},ic('x'))),
+      h('div',null,OZB.map((x,i)=>h('div',{class:'crit-row'},h('span',null,x[1]),rate(o.v[i],v=>{o.v[i]=v;upd();},false,x[1])))),
+      h('div',{class:'fld'},h('label',{for:id},'Bir daha olsa neyi farklı yapardınız? ',h('span',{class:'oz-i'},'İsteğe bağlı')),not),
+      h('div',{class:'oz-a'},gor,btn('btn-g btn-s','Atla',()=>{PV.oz={atla:true};puanla();})));
+  }
+  function scoreCard(){
+    const s=PV.score,oz=ozVar()&&s.o?PV.oz:null;
+    return h('div',{class:'score'},h('div',{class:'score-t'},h('span',{class:'score-n'},String(s.p)),h('div',null,h('b',null,'Barış AI değerlendirmesi'),h('div',{class:'sm',style:'color:var(--mud)'},s.canli?'100 üzerinden, Barış Kılıçarslan’ın yöntemine göre':'100 üzerinden, örnek değerlendirme'))),
+      oz?h('div',{class:'ozk'},h('h4',null,'Öz değerlendirmenizle karşılaştırma'),
+        h('table',{class:'oz-t'},h('thead',null,h('tr',null,h('th',{scope:'col'},h('span',{class:'sr'},'Başlık')),h('th',{scope:'col'},'Siz'),h('th',{scope:'col'},'Barış AI'))),
+          h('tbody',null,OZB.map((x,i)=>{const a=oz.v[i],b=s.o[x[0]];return h('tr',null,h('th',{scope:'row'},x[1],Math.abs(a-b)>1?h('small',null,a>b?'Kendinizi daha yüksek gördünüz':'Kendinizi daha düşük gördünüz'):null),h('td',null,h('span',{class:'ozn'},String(a))),h('td',null,h('span',{class:'ozn ai'},String(b))));}))),
+        oz.not?h('p',{class:'oz-s'},h('span',null,'Notunuz: '),'“'+oz.not+'”'):null,
+        h('p',{class:'oz-s'},s.oz||ozCumle(oz.v,s.o))):null,
+      s.g.length?h('div',null,h('h4',null,'Güçlü yanlar'),h('ul',null,s.g.map(x=>h('li',null,x)))):null,s.d.length?h('div',null,h('h4',null,'Geliştirilecekler'),h('ul',null,s.d.map(x=>h('li',null,x)))):null,
+      s.n&&s.n.length?h('div',null,h('h4',null,'Barış AI soruyor'),s.n.map(x=>h('div',{class:'ozq'},h('span',null,'“'+x.s+'” dediniz.'),h('b',null,x.q)))):null,
+      h('div',{class:'q'},'“'+(s.ornek||sc.ornek)+'”',h('small',{style:'color:var(--mud)'},'Bir dahaki sefere denenebilecek cümle')),h('div',{class:'sm',style:'color:var(--mud)'},'İlgili bölüm: '+(s.bolum||sc.bol)));
+  }
+  function drawMsgs(sayfa){msgs.replaceChildren();
     PV.msgs.forEach(m=>msgs.append(h('div',{class:'msg '+m.w},h('span',{class:'msg-l'},m.w==='ai'?who:'Grubun cevabı'),h('div',{class:'bub'},m.t))));
     if(PV.busy)msgs.append(h('div',{class:'msg ai'},h('span',{class:'msg-l'},PV.puan?'Barış AI değerlendiriyor':who),h('div',{class:'bub typing','aria-label':'Yazıyor'},h('i'),h('i'),h('i'))));
-    if(PV.score){const s=PV.score;msgs.append(h('div',{class:'score'},h('div',{class:'score-t'},h('span',{class:'score-n'},String(s.p)),h('div',null,h('b',null,'Barış AI değerlendirmesi'),h('div',{class:'sm',style:'color:var(--mud)'},s.canli?'100 üzerinden, Barış Kılıçarslan’ın yöntemine göre':'100 üzerinden, örnek değerlendirme'))),
-      s.g.length?h('div',null,h('h4',null,'Güçlü yanlar'),h('ul',null,s.g.map(x=>h('li',null,x)))):null,s.d.length?h('div',null,h('h4',null,'Geliştirilecekler'),h('ul',null,s.d.map(x=>h('li',null,x)))):null,
-      h('div',{class:'q'},'“'+(s.ornek||sc.ornek)+'”',h('small',{style:'color:var(--mud)'},'Bir dahaki sefere denenebilecek cümle')),h('div',{class:'sm',style:'color:var(--mud)'},'İlgili bölüm: '+(s.bolum||sc.bol))));}
-    msgs.scrollTop=msgs.scrollHeight;}
-  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||PV.busy||PV.score)return;inp.value='';PV.msgs.push({w:'me',t:v});PV.busy=true;drawMsgs();updB();
+    if(PV.oz&&PV.oz.acik)msgs.append(ozPanel());
+    if(PV.score)msgs.append(scoreCard());
+    // Değerlendirme uzun: kutu açıkken, puan beklenirken ve kart görünürken konuşma alanı uzar.
+    msgs.classList.toggle('uzun',!!(PV.score||PV.puan||(PV.oz&&PV.oz.acik)));
+    kaydir(sayfa);}
+  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||kapali())return;inp.value='';PV.msgs.push({w:'me',t:v});PV.busy=true;drawMsgs();updB();
     const asked=/\?/.test(v),step=sc.ac[Math.min(PV.turn,sc.ac.length-1)];
     const fallback=()=>{PV.msgs.push({w:'ai',t:step.length>1?(asked?step[0]:step[1]):step[0]});PV.turn++;};
     const finish=()=>{PV.busy=false;drawMsgs();updB();if(!PV.score)inp.focus();};
@@ -349,7 +411,9 @@ function chatBox(onEnd){
     else setTimeout(()=>{fallback();finish();},900+Math.random()*500);}},inp,sendB);
   const head=h('div',{class:'chat-h'},h('span',{class:'li-i ink'},ic('spark')),h('div',{class:'t'},h('b',null,sc.ad),h('span',null,'Barış AI '+sc.kisi+(/Hanım$/.test(sc.kisi)?'’ı':'’i')+' oynar; grup cevabı birlikte kurar, mentor yazar.')),aiLive()?null:chip('ln',null,'Örnek mod'),btn('btn-g btn-xs',[ic('refresh'),'Yeni prova'],()=>{pvStart(PV.sc);onEnd();}));
   drawMsgs();updB();
-  return h('section',{class:'pn chat'},head,msgs,h('div',{style:'display:flex;gap:8px;align-items:center;padding:0 14px'},h('span',{class:'sm mu',style:'flex:1;padding-top:10px'},'En az iki cevaptan sonra puanlayın.'),h('div',{style:'padding-top:10px'},endB)),form);
+  // İlk çizimde kutu henüz sayfada değil; yerleşince kaydırma yinelenir.
+  requestAnimationFrame(()=>kaydir(false));
+  return h('section',{class:'pn chat'},head,msgs,h('div',{style:'display:flex;gap:8px;align-items:center;padding:0 14px'},h('span',{class:'sm mu',style:'flex:1;padding-top:10px'},'En az iki cevaptan sonra bitirin. Önce siz, sonra Barış AI değerlendirir.'),h('div',{style:'padding-top:10px'},endB)),form);
 }
 
 /* ---------- Barış'a sor ---------- */
@@ -367,7 +431,7 @@ function sorBub(t){
   return h('div',{class:'bub'},String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>h('p',{class:/^ilgili bölüm/.test(x.toLocaleLowerCase('tr'))?'rel':null},x)));
 }
 function askBox(){
-  const msgs=h('div',{class:'msgs','aria-live':'polite'});
+  const msgs=h('div',{class:'msgs',role:'log','aria-live':'polite','aria-label':'Barış’a sor konuşması',tabindex:'0'});
   const inp=h('input',{class:'inp',type:'text',maxlength:'600',placeholder:'Sorunuzu yazın','aria-label':'Sorunuz'});
   const sendB=h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder'},ic('send'));
   const chips=h('div',{class:'sor-c'});

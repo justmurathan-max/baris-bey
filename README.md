@@ -74,14 +74,17 @@ Supabase (Frankfurt). Şema `supabase/migrations/` içindeki göç dosyalarında
 6. `20261107110000_egitim_belgeleri.sql`: eğitim belgeleri (`training_documents`, Storage'da özel `belgeler` kovası ve kuralları) ve ek videolar (`training_videos`).
 7. `20261107120000_klasik_erisim.sql`: klasik erişim listesi (`legacy_access`) ve içe aktarma (`legacy_import`).
 8. `20261108000000_merkez_ekibi_ve_tamamlama.sql`: ofislerin eğitim tamamlama oranı (`office_completion`) ve merkez yöneticisini pasif/etkin yapma (`set_merkez_active`).
+9. `20261116000000_baris_ai_bilgi.sql`: Barış AI'ın yöntem bilgisi (`ai_knowledge`, yalnız `baris-ai` fonksiyonu okur) ve kullanım sayaçları (`ai_usage`, merkez okur).
 
-Not: 4 numara ödeme açılınca çalıştırılır; 5-8 ondan bağımsızdır.
+Not: 4 numara ödeme açılınca çalıştırılır; 5-9 ondan bağımsızdır.
 
 ### Fonksiyonlar (Supabase Edge Functions)
 
 - `davet`: merkez yöneticisinin açtığı ofise broker ve mentor daveti gönderir, yeniden gönderir; `{ merkez: true }` ile merkez ekibine yeni yönetici davet eder ya da bekleyen daveti yeniden gönderir.
 - `odeme`: satın almayı kaydeder, ödemeyi PayTR ya da iyzico ile başlatır, ödeme sonucunu işler. Ayrıntı aşağıda, "Satış ve ödeme".
-- `baris-ai`: grup provasında müşteriyi oynar ve provayı değerlendirir (Claude). Çalışması için Supabase'te Edge Functions > Secrets altına `ANTHROPIC_API_KEY` eklenmeli; isteğe bağlı `BARIS_AI_MODEL` modeli değiştirir. Anahtar yokken akademi sabit prova akışını kullanır.
+- `baris-ai`: grup provasında müşteriyi oynar, provayı değerlendirir ve "Barış'a sor" sorularını cevaplar (Claude). Çalışması için Supabase'te Edge Functions > Secrets altına `ANTHROPIC_API_KEY` eklenmeli; isteğe bağlı `BARIS_AI_MODEL` modeli, `BARIS_AI_DAILY_LIMIT` kullanıcı başına günlük çağrı sınırını değiştirir. Anahtar yokken akademi örnek akışı kullanır.
+  - Yöntem bilgisi özel `ai_knowledge` tablosundan okunur; tablonun içeriği depoda durmaz.
+  - Öz değerlendirme: "Bitir ve puanla"dan sonra grup önce kendini dört başlıkta 1-5 arası puanlar (soru sormak, kaygıyı kabul etmek, değere bağlamak, sonraki adım), isterse neyi farklı yapacağını yazar. Fonksiyon aynı başlıklara kendi puanını verir; puan kartında ikisi yan yana görünür, fark tek cümleyle söylenir ve grubun kendi cümleleri üzerine en çok iki soru sorulur ("Barış AI soruyor"). Öz değerlendirme puanı etkilemez, atlanabilir ve hiçbir yere kaydedilmez.
 
 Fonksiyonlar oturumu kendi kodunda doğrular; panelde "Verify JWT with legacy secret" kapalı. Gizli anahtarları Supabase kendi ortamından verir, depoda yer almaz.
 
