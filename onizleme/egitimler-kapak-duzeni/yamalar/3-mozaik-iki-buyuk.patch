@@ -1,0 +1,421 @@
+diff --git a/akademi-kaynak/3-mentor.js b/akademi-kaynak/3-mentor.js
+index 0dbe85f..8aea810 100644
+--- a/akademi-kaynak/3-mentor.js
++++ b/akademi-kaynak/3-mentor.js
+@@ -78,13 +78,53 @@ function trLine(id){
+   const done=rs.filter(r=>r.st==='done');if(done.length)return[gdot(done[0].g),done.map(r=>GRM[r.g].n).join(', ')+' tamamladı'];
+   return[null,'Ofiste henüz uygulanmadı'];
+ }
++/* ---------- Kolaj önizlemesi: sırasız, büyüklü küçüklü mozaik (m mozaik; 0 bugünkü) ---------- */
++let egV=(()=>{try{const v=new URLSearchParams(location.search).get('v')||'';return /^[m0]$/.test(v)?v:'m';}catch(e){return 'm';}})();
++const kjSt=id=>{const s=trStates(id);return s.has('live')?'live':s.has('plan')?'plan':s.has('done')?'done':'none';};
++const kjAd=t=>t.t+'. '+trLine(t.id)[1];
++const kjDurum=id=>{const [dot,txt]=trLine(id);return [dot,h('span',null,txt)].filter(Boolean);};
++const kjTanitim=t=>openSession(null,'prev',t.id,0);
++const kjOynat=(t,yazili)=>h('button',{class:'kj-o'+(yazili?' kj-o-y':''),type:'button','aria-label':t.t+': tanıtım videosunu izle',title:'Tanıtımı izle',onclick:()=>kjTanitim(t)},ic('play'),yazili?h('span',null,'Tanıtımı izle'):null);
++// Yatay kapak: solda renkli alan ve yazı, sağda fotoğraf
++function kjGenis(t,amac){
++  return h('span',{class:'kw',style:'--tn:'+t.tn+(t.pos?';--pos:'+t.pos:''),'aria-hidden':'true'},
++    h('img',{src:t.img,alt:'',loading:'lazy',decoding:'async'}),
++    h('span',{class:'kw-b'},h('span',{class:'kw-lt'},poster(t).querySelector('.lt')),amac?h('span',{class:'kj-a'},t.r):null));
++}
++function kjDik(t,amac){const p=poster(t);if(amac)p.querySelector('.pc-in').append(h('span',{class:'kj-a'},t.r));return p;}
++/* Mozaik: 10 sütunluk kare ızgarada boşluksuz, asimetrik dizilim. Üst sırada yalnız iki büyük kapak var.
++   Biçimler: xl yatay 6×5, l dik 4×5, m yatay 4×3, sd dik 2×3.
++   Kimin büyük olacağı bu listeden değişir; kartlar sırayla .kz-n1 … .kz-n10 alanlarına oturur. */
++const KJ_MOZ=[['dfi','xl'],['kb','l'],['dd','sd'],['byu','sd'],['mb','m'],['iu','sd'],['pa','m'],['fsbo','sd'],['au','sd'],['cl','sd']];
++function kjMozaik(uy){
++  return h('div',{class:'kz'},KJ_MOZ.map(([id,b],i)=>{
++    const t=TRM[id],yatay=b==='xl'||b==='m',buyuk=b[0]!=='s',st=kjSt(id),p=prevPct(id);
++    return h('div',{class:'kz-t kzb-'+b+' kz-n'+(i+1)+(uy(t)?'':' kj-x')},
++      h('button',{class:'kz-m',type:'button','aria-label':kjAd(t),onclick:()=>go('egitim',id)},
++        yatay?kjGenis(t,buyuk):kjDik(t,buyuk),
++        h('span',{class:'kj-u'},
++          st!=='none'?h('span',{class:'kj-d kj-d-'+st},kjDurum(id)):null,
++          h('span',{class:'kj-u2'},buyuk?h('span',{class:'dm'},t.ch.length+' bölüm'):null,buyuk&&p===100?h('span',{class:'kj-ok',title:'Ön izlemeniz tamam'},ic('tick')):null)),
++        buyuk?null:h('span',{class:'kz-h'},h('b',null,t.t),h('span',null,t.r),h('span',{class:'kz-hs'},kjDurum(id)),p===100?h('span',{class:'kz-hs'},ic('tick'),'Ön izlemeniz tamam'):p>0?h('span',{class:'kz-hs'},'Ön izleme: %'+p):null),
++        p>0&&p<100?h('span',{class:'kz-p',title:'Ön izleme: %'+p},h('i',{style:'width:'+p+'%'})):null),
++      kjOynat(t,buyuk));
++  }));
++}
++function kjSecici(){
++  const O=[['m','Mozaik'],['0','Bugünkü']];
++  return h('div',{class:'kj-sec',role:'group','aria-label':'Önizleme: yerleşim seçimi'},h('span',null,'Önizleme'),
++    O.map(([k,l])=>h('button',{type:'button','aria-pressed':String(egV===k),onclick:()=>{egV=k;rerender();window.scrollTo(0,0);}},l)));
++}
+ VIEWS.mentor.egitimler=()=>{
+-  const root=h('div');
++  const root=h('div'),yeni=egV!=='0';
+   root.append(ph('Eğitimler','Aboneliğinizdeki on eğitim. Aralarında zorunlu sıra yok; her eğitimin bölümleri sırayla ilerler.'));
+   const cnt=k=>TR.filter(t=>trStates(t.id).has(k)).length;
+   root.append(h('div',{class:'bar-row'},seg([['all','Tümü',TR.length],['live','Devam eden',cnt('live')],['plan','Planlanan',cnt('plan')],['done','Tamamlanan',cnt('done')],['none','Uygulanmadı',cnt('none')]],egF,k=>{egF=k;rerender();},'Eğitim filtresi')));
+-  const L=TR.filter(t=>egF==='all'||trStates(t.id).has(egF));
+-  root.append(L.length?h('div',{class:'tg'},L.map(trCard)):empty('Bu filtrede eğitim yok'));
++  const uy=t=>egF==='all'||trStates(t.id).has(egF);
++  const L=TR.filter(uy);
++  if(yeni)root.append(h('div',{class:'kj'},kjMozaik(uy)));
++  else root.append(L.length?h('div',{class:'tg'},L.map(trCard)):empty('Bu filtrede eğitim yok'));
++  root.append(kjSecici());
+   root.append(h('div',{style:'margin-top:52px'},
+     h('div',{class:'ph',style:'margin-bottom:20px'},h('div',null,h('h2',{class:'h3'},'Klasik Eğitimler'),h('p',null,'Satışın Şifreleri ve Gayrimenkulün Usta Satışçıları akademide iki bonus eğitim olarak açık.'))),
+     h('div',{class:'tg'},CLS.map(c=>h('button',{class:'tc',type:'button',onclick:()=>openClassic(c)},poster(c),h('span',{class:'tc-t'},c.t),h('span',{class:'tc-s'},'Bonus eğitim'))))));
+diff --git a/akademi-kaynak/5-session.js b/akademi-kaynak/5-session.js
+index 6f86b06..7d57470 100644
+--- a/akademi-kaynak/5-session.js
++++ b/akademi-kaynak/5-session.js
+@@ -2,7 +2,7 @@
+ /* =================== OTURUM MODU =================== */
+ let SS=null,sesTimer=null;
+ const VSPEED=4;
+-function openSession(runId,mode,trid){
++function openSession(runId,mode,trid,ilk){
+   closeDrawer();closeModal();
+   const r=runId?RM(runId):null,t=TRM[r?r.tr:trid],F=flow(t);
+   let range;
+@@ -11,7 +11,7 @@ function openSession(runId,mode,trid){
+   else range=daySplit(t,r.tpl)[r.dd]||F.map((_,i)=>i);
+   vmStop();
+   SS={r,t,F,mode,range,idx:range[0],done:new Set(),prog:0,playing:false,free:mode==='prev',att:{},cch:{},docs:{not:0,koc:0,akt:0},justDone:false,dirty:false,vfail:0};
+-  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
++  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=ilk!=null?ilk:nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
+   else{
+     if(!r.tel)for(let k=0;k<r.dd;k++)(daySplit(t,r.tpl)[k]||[]).forEach(i=>SS.done.add(i));
+     r.mem.forEach(c=>{if(!COM[c].left)SS.att[c]=1;});
+diff --git a/akademi-kaynak/a.css b/akademi-kaynak/a.css
+index a2de821..edd69bb 100644
+--- a/akademi-kaynak/a.css
++++ b/akademi-kaynak/a.css
+@@ -922,3 +922,125 @@ body.lock .toast{bottom:92px}
+   .lg-yok a{padding:4px 0}
+   .oc input{width:24px;height:24px;margin-top:0}
+ }
++
++/* =================== EĞİTİMLER: KOLAJ ÖNİZLEMESİ ===================
++   Sırasız, büyüklü küçüklü mozaik (.kz). Parçalar: yatay kapak (.kw), amaç cümlesi (.kj-a),
++   durum etiketi (.kj-d), tanıtım düğmesi (.kj-o), küçük kapakta üstüne gelince çıkan bilgi (.kz-h). */
++.kj{container-type:inline-size;container-name:kj}
++.kj-x{opacity:.22;filter:grayscale(1)}
++
++/* Yatay kapak: solda renkli alan ve yazı, sağda fotoğraf */
++.kw{position:relative;display:block;height:100%;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(100deg,color-mix(in srgb,var(--tn,#000) 80%,#000) 0%,#0E0E10 64%)}
++.kw>img{position:absolute;top:0;right:0;width:66%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%);z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 48%);transition:transform .9s var(--ease)}
++.kw::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 56%,rgba(0,0,0,.55) 100%)}
++.kw-b{position:absolute;left:5%;bottom:9%;width:48%;display:grid;gap:10px;justify-items:center;text-align:center}
++.kw-lt{width:100%;container-type:inline-size}
++.kw-lt .lt .k{font-size:max(6.5px,3.2cqi)}
++
++/* Amaç cümlesi (kapağın üstünde) */
++.kj-a{display:block;color:rgba(255,255,255,.84);font:500 13.5px/1.4 var(--fb);letter-spacing:0;text-transform:none;text-wrap:balance}
++.pc-in .kj-a{font-size:max(11px,3.5cqi);margin-top:3.4cqi;max-width:30ch}
++
++/* Kapağın üst satırı: durum etiketi, bölüm sayısı, ön izleme işareti */
++.kj-u{position:absolute;z-index:1;top:12px;left:12px;right:12px;display:flex;align-items:flex-start;gap:8px}
++.kj-d{display:inline-flex;align-items:center;gap:6px;min-width:0;height:24px;padding:0 9px;border-radius:12px;background:rgba(12,12,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 11px/1 var(--fb);transition:opacity .2s}
++.kj-d>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
++.kj-d .gd{width:7px;height:7px}
++.kj-d-live{background:var(--red)}
++.kj-d-live .gd{background:#fff}
++.kj-u2{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;min-height:24px}
++.kj-u .dm{font-size:10px}
++.kj-ok{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(12,12,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
++.kj-ok svg.i{width:13px;height:13px}
++
++/* Tanıtım düğmesi */
++.kj-o{position:absolute;z-index:2;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#000;display:grid;place-items:center;opacity:0;transition:opacity .2s,transform .25s var(--ease);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
++.kj-o:hover{transform:scale(1.06)}
++.kj-o svg.i{width:15px;height:15px}
++.kz-t:hover .kj-o,.kj-o:focus-visible{opacity:1}
++.kj-o-y{display:inline-flex;align-items:center;gap:7px;width:auto;height:38px;padding:0 15px 0 12px;border-radius:999px;opacity:1;font:600 13px/1 var(--fb)}
++
++/* Mozaik: kare birimli 10 sütun; bilgiler kapağın üstünde */
++.kz{--kg:12px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:calc((100cqw - 9*var(--kg))/10);gap:var(--kg)}
++.kz-t{position:relative;min-width:0;min-height:0}
++.kz-m{position:absolute;inset:0;display:block;padding:0;border:0;background:#151517;border-radius:16px;overflow:hidden;color:#fff;text-align:left}
++.kz-m>.pc,.kz-m>.kw{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
++.kz .pc-top{display:none}
++.kz-m:hover .pc>img,.kz-m:hover .kw>img{transform:scale(1.045)}
++/* en büyük yatay kapak */
++.kzb-xl .kw-b{left:5%;bottom:9%;width:44%;gap:16px}
++.kzb-xl .kj-a{font-size:16px}
++.kzb-xl .kj-u,.kzb-l .kj-u{top:16px;left:16px;right:16px}
++.kzb-xl .kj-u .dm,.kzb-l .kj-u .dm{font-size:11px}
++.kzb-xl .kj-d,.kzb-l .kj-d{height:26px;font-size:12px}
++.kz-t.kzb-xl .kj-o{right:18px;bottom:18px;height:42px;padding:0 18px 0 14px;font-size:14px}
++/* büyük dik kapak: yazı biraz küçülür, tanıtım düğmesi yazının altında ortada */
++.kzb-l .pc-in{padding-bottom:calc(4cqi + 58px)}
++.kzb-l .lt{transform:scale(.7);transform-origin:50% 100%}
++.kzb-l .pc-in .kj-a{margin-top:2.4cqi;font-size:15px}
++.kz-t.kzb-l .kj-o{left:50%;right:auto;bottom:18px;height:42px;padding:0 18px 0 14px;font-size:14px;transform:translateX(-50%)}
++.kz-t.kzb-l .kj-o:hover{transform:translateX(-50%) scale(1.06)}
++/* küçük kapak: oynat düğmesi ortada, bilgi üstüne gelince */
++.kz-t.kzb-sd .kj-o{right:auto;bottom:auto;left:50%;top:30%;margin:-19px 0 0 -19px}
++.kz-h{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:14px 14px 15px;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.93) 50%);opacity:0;transition:opacity .22s}
++.kz-t:hover .kz-h,.kz-m:focus-visible .kz-h{opacity:1}
++.kzb-sd .pc-in{transition:opacity .22s}
++.kzb-sd:hover .pc-in,.kzb-sd .kz-m:focus-visible .pc-in,.kzb-sd:hover .kj-d,.kzb-sd .kz-m:focus-visible .kj-d{opacity:0}
++.kz-h b{font:600 14.5px/1.25 var(--fb);letter-spacing:-.01em}
++.kz-h>span{font-size:12.5px;line-height:1.38;color:rgba(255,255,255,.82)}
++.kz-h>.kz-hs{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.66)}
++.kz-hs .gd{width:7px;height:7px}
++.kz-hs svg.i{width:13px;height:13px}
++.kz-p{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.26)}
++.kz-p i{display:block;height:100%;background:#fff}
++/* yerleşim: satır / sütun / satır sonu / sütun sonu */
++.kz-n1{grid-area:1/1/6/7}
++.kz-n2{grid-area:1/7/6/11}
++.kz-n3{grid-area:6/1/9/3}
++.kz-n4{grid-area:6/3/9/5}
++.kz-n5{grid-area:6/5/9/9}
++.kz-n6{grid-area:6/9/9/11}
++.kz-n7{grid-area:9/1/12/5}
++.kz-n8{grid-area:9/5/12/7}
++.kz-n9{grid-area:9/7/12/9}
++.kz-n10{grid-area:9/9/12/11}
++
++/* Önizleme seçicisi (yalnız önizlemede) */
++.kj-sec{position:fixed;z-index:70;left:calc(50% + var(--side)/2);bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:5px 5px 5px 16px;border-radius:999px;background:#000;color:#fff;font:500 13px/1 var(--fb);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);white-space:nowrap;max-width:calc(100vw - 20px);overflow-x:auto}
++.kj-sec>span{margin-right:8px;color:rgba(255,255,255,.62)}
++.kj-sec button{height:32px;padding:0 13px;border-radius:999px;border:0;background:none;color:#fff;font:500 13px/1 var(--fb);flex:none}
++.kj-sec button:hover{background:rgba(255,255,255,.14)}
++.kj-sec button[aria-pressed=true]{background:#fff;color:#000}
++
++@container kj (max-width:940px){
++  .kz{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:calc((100cqw - 7*var(--kg))/8)}
++  .kz-n1{grid-area:1/1/6/9}
++  .kz-n2{grid-area:6/1/12/5}
++  .kz-n3{grid-area:6/5/9/7}
++  .kz-n4{grid-area:6/7/9/9}
++  .kz-n6{grid-area:9/5/12/7}
++  .kz-n10{grid-area:9/7/12/9}
++  .kz-n5{grid-area:12/1/15/5}
++  .kz-n8{grid-area:12/5/15/7}
++  .kz-n9{grid-area:12/7/15/9}
++  .kz-n7{grid-area:15/1/19/9}
++}
++@container kj (max-width:560px){
++  .kz{--kg:10px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc((100cqw - 3*var(--kg))/4)}
++  .kz-n1{grid-area:1/1/4/5}
++  .kz-n2{grid-area:4/1/9/5}
++  .kz-n3{grid-area:9/1/12/3}
++  .kz-n4{grid-area:9/3/12/5}
++  .kz-n5{grid-area:12/1/15/5}
++  .kz-n6{grid-area:15/1/18/3}
++  .kz-n10{grid-area:15/3/18/5}
++  .kz-n7{grid-area:18/1/21/5}
++  .kz-n8{grid-area:21/1/24/3}
++  .kz-n9{grid-area:21/3/24/5}
++  .kzb-xl .kw-b{width:48%;gap:8px}
++  .kzb-xl .kj-a{font-size:13px}
++  .kz-t.kzb-xl .kj-o,.kz-t.kzb-l .kj-o{height:38px;padding:0 15px 0 12px;font-size:13px}
++  .kz-t.kzb-xl .kj-o{right:12px;bottom:12px}
++}
++@media (max-width:1040px){.kj-sec{left:50%}}
++@media print{.kj-sec{display:none}}
+diff --git a/site/akademi.html b/site/akademi.html
+index 63ce117..fadac79 100644
+--- a/site/akademi.html
++++ b/site/akademi.html
+@@ -936,6 +936,128 @@ body.lock .toast{bottom:92px}
+   .oc input{width:24px;height:24px;margin-top:0}
+ }
+ 
++/* =================== EĞİTİMLER: KOLAJ ÖNİZLEMESİ ===================
++   Sırasız, büyüklü küçüklü mozaik (.kz). Parçalar: yatay kapak (.kw), amaç cümlesi (.kj-a),
++   durum etiketi (.kj-d), tanıtım düğmesi (.kj-o), küçük kapakta üstüne gelince çıkan bilgi (.kz-h). */
++.kj{container-type:inline-size;container-name:kj}
++.kj-x{opacity:.22;filter:grayscale(1)}
++
++/* Yatay kapak: solda renkli alan ve yazı, sağda fotoğraf */
++.kw{position:relative;display:block;height:100%;border-radius:16px;overflow:hidden;color:#fff;isolation:isolate;background:linear-gradient(100deg,color-mix(in srgb,var(--tn,#000) 80%,#000) 0%,#0E0E10 64%)}
++.kw>img{position:absolute;top:0;right:0;width:66%;height:100%;object-fit:cover;object-position:var(--pos,50% 20%);z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 48%);mask-image:linear-gradient(90deg,transparent 0,#000 48%);transition:transform .9s var(--ease)}
++.kw::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 56%,rgba(0,0,0,.55) 100%)}
++.kw-b{position:absolute;left:5%;bottom:9%;width:48%;display:grid;gap:10px;justify-items:center;text-align:center}
++.kw-lt{width:100%;container-type:inline-size}
++.kw-lt .lt .k{font-size:max(6.5px,3.2cqi)}
++
++/* Amaç cümlesi (kapağın üstünde) */
++.kj-a{display:block;color:rgba(255,255,255,.84);font:500 13.5px/1.4 var(--fb);letter-spacing:0;text-transform:none;text-wrap:balance}
++.pc-in .kj-a{font-size:max(11px,3.5cqi);margin-top:3.4cqi;max-width:30ch}
++
++/* Kapağın üst satırı: durum etiketi, bölüm sayısı, ön izleme işareti */
++.kj-u{position:absolute;z-index:1;top:12px;left:12px;right:12px;display:flex;align-items:flex-start;gap:8px}
++.kj-d{display:inline-flex;align-items:center;gap:6px;min-width:0;height:24px;padding:0 9px;border-radius:12px;background:rgba(12,12,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 11px/1 var(--fb);transition:opacity .2s}
++.kj-d>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
++.kj-d .gd{width:7px;height:7px}
++.kj-d-live{background:var(--red)}
++.kj-d-live .gd{background:#fff}
++.kj-u2{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;min-height:24px}
++.kj-u .dm{font-size:10px}
++.kj-ok{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(12,12,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff}
++.kj-ok svg.i{width:13px;height:13px}
++
++/* Tanıtım düğmesi */
++.kj-o{position:absolute;z-index:2;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#000;display:grid;place-items:center;opacity:0;transition:opacity .2s,transform .25s var(--ease);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
++.kj-o:hover{transform:scale(1.06)}
++.kj-o svg.i{width:15px;height:15px}
++.kz-t:hover .kj-o,.kj-o:focus-visible{opacity:1}
++.kj-o-y{display:inline-flex;align-items:center;gap:7px;width:auto;height:38px;padding:0 15px 0 12px;border-radius:999px;opacity:1;font:600 13px/1 var(--fb)}
++
++/* Mozaik: kare birimli 10 sütun; bilgiler kapağın üstünde */
++.kz{--kg:12px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:calc((100cqw - 9*var(--kg))/10);gap:var(--kg)}
++.kz-t{position:relative;min-width:0;min-height:0}
++.kz-m{position:absolute;inset:0;display:block;padding:0;border:0;background:#151517;border-radius:16px;overflow:hidden;color:#fff;text-align:left}
++.kz-m>.pc,.kz-m>.kw{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
++.kz .pc-top{display:none}
++.kz-m:hover .pc>img,.kz-m:hover .kw>img{transform:scale(1.045)}
++/* en büyük yatay kapak */
++.kzb-xl .kw-b{left:5%;bottom:9%;width:44%;gap:16px}
++.kzb-xl .kj-a{font-size:16px}
++.kzb-xl .kj-u,.kzb-l .kj-u{top:16px;left:16px;right:16px}
++.kzb-xl .kj-u .dm,.kzb-l .kj-u .dm{font-size:11px}
++.kzb-xl .kj-d,.kzb-l .kj-d{height:26px;font-size:12px}
++.kz-t.kzb-xl .kj-o{right:18px;bottom:18px;height:42px;padding:0 18px 0 14px;font-size:14px}
++/* büyük dik kapak: yazı biraz küçülür, tanıtım düğmesi yazının altında ortada */
++.kzb-l .pc-in{padding-bottom:calc(4cqi + 58px)}
++.kzb-l .lt{transform:scale(.7);transform-origin:50% 100%}
++.kzb-l .pc-in .kj-a{margin-top:2.4cqi;font-size:15px}
++.kz-t.kzb-l .kj-o{left:50%;right:auto;bottom:18px;height:42px;padding:0 18px 0 14px;font-size:14px;transform:translateX(-50%)}
++.kz-t.kzb-l .kj-o:hover{transform:translateX(-50%) scale(1.06)}
++/* küçük kapak: oynat düğmesi ortada, bilgi üstüne gelince */
++.kz-t.kzb-sd .kj-o{right:auto;bottom:auto;left:50%;top:30%;margin:-19px 0 0 -19px}
++.kz-h{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:14px 14px 15px;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,.93) 50%);opacity:0;transition:opacity .22s}
++.kz-t:hover .kz-h,.kz-m:focus-visible .kz-h{opacity:1}
++.kzb-sd .pc-in{transition:opacity .22s}
++.kzb-sd:hover .pc-in,.kzb-sd .kz-m:focus-visible .pc-in,.kzb-sd:hover .kj-d,.kzb-sd .kz-m:focus-visible .kj-d{opacity:0}
++.kz-h b{font:600 14.5px/1.25 var(--fb);letter-spacing:-.01em}
++.kz-h>span{font-size:12.5px;line-height:1.38;color:rgba(255,255,255,.82)}
++.kz-h>.kz-hs{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.66)}
++.kz-hs .gd{width:7px;height:7px}
++.kz-hs svg.i{width:13px;height:13px}
++.kz-p{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.26)}
++.kz-p i{display:block;height:100%;background:#fff}
++/* yerleşim: satır / sütun / satır sonu / sütun sonu */
++.kz-n1{grid-area:1/1/6/7}
++.kz-n2{grid-area:1/7/6/11}
++.kz-n3{grid-area:6/1/9/3}
++.kz-n4{grid-area:6/3/9/5}
++.kz-n5{grid-area:6/5/9/9}
++.kz-n6{grid-area:6/9/9/11}
++.kz-n7{grid-area:9/1/12/5}
++.kz-n8{grid-area:9/5/12/7}
++.kz-n9{grid-area:9/7/12/9}
++.kz-n10{grid-area:9/9/12/11}
++
++/* Önizleme seçicisi (yalnız önizlemede) */
++.kj-sec{position:fixed;z-index:70;left:calc(50% + var(--side)/2);bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:5px 5px 5px 16px;border-radius:999px;background:#000;color:#fff;font:500 13px/1 var(--fb);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);white-space:nowrap;max-width:calc(100vw - 20px);overflow-x:auto}
++.kj-sec>span{margin-right:8px;color:rgba(255,255,255,.62)}
++.kj-sec button{height:32px;padding:0 13px;border-radius:999px;border:0;background:none;color:#fff;font:500 13px/1 var(--fb);flex:none}
++.kj-sec button:hover{background:rgba(255,255,255,.14)}
++.kj-sec button[aria-pressed=true]{background:#fff;color:#000}
++
++@container kj (max-width:940px){
++  .kz{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:calc((100cqw - 7*var(--kg))/8)}
++  .kz-n1{grid-area:1/1/6/9}
++  .kz-n2{grid-area:6/1/12/5}
++  .kz-n3{grid-area:6/5/9/7}
++  .kz-n4{grid-area:6/7/9/9}
++  .kz-n6{grid-area:9/5/12/7}
++  .kz-n10{grid-area:9/7/12/9}
++  .kz-n5{grid-area:12/1/15/5}
++  .kz-n8{grid-area:12/5/15/7}
++  .kz-n9{grid-area:12/7/15/9}
++  .kz-n7{grid-area:15/1/19/9}
++}
++@container kj (max-width:560px){
++  .kz{--kg:10px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:calc((100cqw - 3*var(--kg))/4)}
++  .kz-n1{grid-area:1/1/4/5}
++  .kz-n2{grid-area:4/1/9/5}
++  .kz-n3{grid-area:9/1/12/3}
++  .kz-n4{grid-area:9/3/12/5}
++  .kz-n5{grid-area:12/1/15/5}
++  .kz-n6{grid-area:15/1/18/3}
++  .kz-n10{grid-area:15/3/18/5}
++  .kz-n7{grid-area:18/1/21/5}
++  .kz-n8{grid-area:21/1/24/3}
++  .kz-n9{grid-area:21/3/24/5}
++  .kzb-xl .kw-b{width:48%;gap:8px}
++  .kzb-xl .kj-a{font-size:13px}
++  .kz-t.kzb-xl .kj-o,.kz-t.kzb-l .kj-o{height:38px;padding:0 15px 0 12px;font-size:13px}
++  .kz-t.kzb-xl .kj-o{right:12px;bottom:12px}
++}
++@media (max-width:1040px){.kj-sec{left:50%}}
++@media print{.kj-sec{display:none}}
++
+ </style>
+ </head>
+ <body>
+@@ -1743,13 +1865,53 @@ function trLine(id){
+   const done=rs.filter(r=>r.st==='done');if(done.length)return[gdot(done[0].g),done.map(r=>GRM[r.g].n).join(', ')+' tamamladı'];
+   return[null,'Ofiste henüz uygulanmadı'];
+ }
++/* ---------- Kolaj önizlemesi: sırasız, büyüklü küçüklü mozaik (m mozaik; 0 bugünkü) ---------- */
++let egV=(()=>{try{const v=new URLSearchParams(location.search).get('v')||'';return /^[m0]$/.test(v)?v:'m';}catch(e){return 'm';}})();
++const kjSt=id=>{const s=trStates(id);return s.has('live')?'live':s.has('plan')?'plan':s.has('done')?'done':'none';};
++const kjAd=t=>t.t+'. '+trLine(t.id)[1];
++const kjDurum=id=>{const [dot,txt]=trLine(id);return [dot,h('span',null,txt)].filter(Boolean);};
++const kjTanitim=t=>openSession(null,'prev',t.id,0);
++const kjOynat=(t,yazili)=>h('button',{class:'kj-o'+(yazili?' kj-o-y':''),type:'button','aria-label':t.t+': tanıtım videosunu izle',title:'Tanıtımı izle',onclick:()=>kjTanitim(t)},ic('play'),yazili?h('span',null,'Tanıtımı izle'):null);
++// Yatay kapak: solda renkli alan ve yazı, sağda fotoğraf
++function kjGenis(t,amac){
++  return h('span',{class:'kw',style:'--tn:'+t.tn+(t.pos?';--pos:'+t.pos:''),'aria-hidden':'true'},
++    h('img',{src:t.img,alt:'',loading:'lazy',decoding:'async'}),
++    h('span',{class:'kw-b'},h('span',{class:'kw-lt'},poster(t).querySelector('.lt')),amac?h('span',{class:'kj-a'},t.r):null));
++}
++function kjDik(t,amac){const p=poster(t);if(amac)p.querySelector('.pc-in').append(h('span',{class:'kj-a'},t.r));return p;}
++/* Mozaik: 10 sütunluk kare ızgarada boşluksuz, asimetrik dizilim. Üst sırada yalnız iki büyük kapak var.
++   Biçimler: xl yatay 6×5, l dik 4×5, m yatay 4×3, sd dik 2×3.
++   Kimin büyük olacağı bu listeden değişir; kartlar sırayla .kz-n1 … .kz-n10 alanlarına oturur. */
++const KJ_MOZ=[['dfi','xl'],['kb','l'],['dd','sd'],['byu','sd'],['mb','m'],['iu','sd'],['pa','m'],['fsbo','sd'],['au','sd'],['cl','sd']];
++function kjMozaik(uy){
++  return h('div',{class:'kz'},KJ_MOZ.map(([id,b],i)=>{
++    const t=TRM[id],yatay=b==='xl'||b==='m',buyuk=b[0]!=='s',st=kjSt(id),p=prevPct(id);
++    return h('div',{class:'kz-t kzb-'+b+' kz-n'+(i+1)+(uy(t)?'':' kj-x')},
++      h('button',{class:'kz-m',type:'button','aria-label':kjAd(t),onclick:()=>go('egitim',id)},
++        yatay?kjGenis(t,buyuk):kjDik(t,buyuk),
++        h('span',{class:'kj-u'},
++          st!=='none'?h('span',{class:'kj-d kj-d-'+st},kjDurum(id)):null,
++          h('span',{class:'kj-u2'},buyuk?h('span',{class:'dm'},t.ch.length+' bölüm'):null,buyuk&&p===100?h('span',{class:'kj-ok',title:'Ön izlemeniz tamam'},ic('tick')):null)),
++        buyuk?null:h('span',{class:'kz-h'},h('b',null,t.t),h('span',null,t.r),h('span',{class:'kz-hs'},kjDurum(id)),p===100?h('span',{class:'kz-hs'},ic('tick'),'Ön izlemeniz tamam'):p>0?h('span',{class:'kz-hs'},'Ön izleme: %'+p):null),
++        p>0&&p<100?h('span',{class:'kz-p',title:'Ön izleme: %'+p},h('i',{style:'width:'+p+'%'})):null),
++      kjOynat(t,buyuk));
++  }));
++}
++function kjSecici(){
++  const O=[['m','Mozaik'],['0','Bugünkü']];
++  return h('div',{class:'kj-sec',role:'group','aria-label':'Önizleme: yerleşim seçimi'},h('span',null,'Önizleme'),
++    O.map(([k,l])=>h('button',{type:'button','aria-pressed':String(egV===k),onclick:()=>{egV=k;rerender();window.scrollTo(0,0);}},l)));
++}
+ VIEWS.mentor.egitimler=()=>{
+-  const root=h('div');
++  const root=h('div'),yeni=egV!=='0';
+   root.append(ph('Eğitimler','Aboneliğinizdeki on eğitim. Aralarında zorunlu sıra yok; her eğitimin bölümleri sırayla ilerler.'));
+   const cnt=k=>TR.filter(t=>trStates(t.id).has(k)).length;
+   root.append(h('div',{class:'bar-row'},seg([['all','Tümü',TR.length],['live','Devam eden',cnt('live')],['plan','Planlanan',cnt('plan')],['done','Tamamlanan',cnt('done')],['none','Uygulanmadı',cnt('none')]],egF,k=>{egF=k;rerender();},'Eğitim filtresi')));
+-  const L=TR.filter(t=>egF==='all'||trStates(t.id).has(egF));
+-  root.append(L.length?h('div',{class:'tg'},L.map(trCard)):empty('Bu filtrede eğitim yok'));
++  const uy=t=>egF==='all'||trStates(t.id).has(egF);
++  const L=TR.filter(uy);
++  if(yeni)root.append(h('div',{class:'kj'},kjMozaik(uy)));
++  else root.append(L.length?h('div',{class:'tg'},L.map(trCard)):empty('Bu filtrede eğitim yok'));
++  root.append(kjSecici());
+   root.append(h('div',{style:'margin-top:52px'},
+     h('div',{class:'ph',style:'margin-bottom:20px'},h('div',null,h('h2',{class:'h3'},'Klasik Eğitimler'),h('p',null,'Satışın Şifreleri ve Gayrimenkulün Usta Satışçıları akademide iki bonus eğitim olarak açık.'))),
+     h('div',{class:'tg'},CLS.map(c=>h('button',{class:'tc',type:'button',onclick:()=>openClassic(c)},poster(c),h('span',{class:'tc-t'},c.t),h('span',{class:'tc-s'},'Bonus eğitim'))))));
+@@ -2492,7 +2654,7 @@ function openProvaModal(k){
+ /* =================== OTURUM MODU =================== */
+ let SS=null,sesTimer=null;
+ const VSPEED=4;
+-function openSession(runId,mode,trid){
++function openSession(runId,mode,trid,ilk){
+   closeDrawer();closeModal();
+   const r=runId?RM(runId):null,t=TRM[r?r.tr:trid],F=flow(t);
+   let range;
+@@ -2501,7 +2663,7 @@ function openSession(runId,mode,trid){
+   else range=daySplit(t,r.tpl)[r.dd]||F.map((_,i)=>i);
+   vmStop();
+   SS={r,t,F,mode,range,idx:range[0],done:new Set(),prog:0,playing:false,free:mode==='prev',att:{},cch:{},docs:{not:0,koc:0,akt:0},justDone:false,dirty:false,vfail:0};
+-  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
++  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=ilk!=null?ilk:nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
+   else{
+     if(!r.tel)for(let k=0;k<r.dd;k++)(daySplit(t,r.tpl)[k]||[]).forEach(i=>SS.done.add(i));
+     r.mem.forEach(c=>{if(!COM[c].left)SS.att[c]=1;});
