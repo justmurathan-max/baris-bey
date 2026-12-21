@@ -24,6 +24,7 @@ Barış Kılıçarslan'ın tanıtım sitesi ve giriş sonrası Masterclass Akade
 - `akademi-kaynak/`: akademinin parçaları.
   - `a.html` iskelet, `a.css` stiller, `1-core.js` … `7-init.js` uygulama.
   - `1-core.js` içindeki `VIM` listesi bölüm kodlarını Vimeo videolarına bağlar: `[video kimliği, süre (sn), sitede oynar mı]`.
+  - `3-mentor.js` içindeki `KJ_MOZ` listesi mentor panelindeki Eğitimler sayfasının mozaiğini kurar: `[eğitim, biçim]`. Kapaklar listedeki sırayla `a.css` içindeki `.kz-n1` … `.kz-n10` alanlarına oturur (masaüstü, tablet ve telefon için ayrı ayrı); biçim (`xl` en büyük yatay, `l` büyük dik, `mp` orta dik, `sk` küçük kare) o alanın boyuna göre yazılmıştır. Bir eğitimi büyütmek için listede iki eğitimin kodunu yer değiştirmek yeter.
 
 ## Akademiyi üretmek
 

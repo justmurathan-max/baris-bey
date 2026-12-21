@@ -2,7 +2,7 @@
 /* =================== OTURUM MODU =================== */
 let SS=null,sesTimer=null;
 const VSPEED=4;
-function openSession(runId,mode,trid){
+function openSession(runId,mode,trid,ilk){
   closeDrawer();closeModal();
   const r=runId?RM(runId):null,t=TRM[r?r.tr:trid],F=flow(t);
   let range;
@@ -11,7 +11,7 @@ function openSession(runId,mode,trid){
   else range=daySplit(t,r.tpl)[r.dd]||F.map((_,i)=>i);
   vmStop();
   SS={r,t,F,mode,range,idx:range[0],done:new Set(),prog:0,playing:false,free:mode==='prev',att:{},cch:{},docs:{not:0,koc:0,akt:0},justDone:false,dirty:false,vfail:0};
-  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
+  if(mode==='prev'){PREV[t.id].forEach(i=>SS.done.add(i));const nx=F.findIndex((_,i)=>!PREV[t.id].has(i));SS.idx=ilk!=null?ilk:nx<0?0:nx;SS.prog=SS.done.has(SS.idx)?1:0;}
   else{
     if(!r.tel)for(let k=0;k<r.dd;k++)(daySplit(t,r.tpl)[k]||[]).forEach(i=>SS.done.add(i));
     r.mem.forEach(c=>{if(!COM[c].left)SS.att[c]=1;});

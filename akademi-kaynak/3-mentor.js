@@ -78,23 +78,67 @@ function trLine(id){
   const done=rs.filter(r=>r.st==='done');if(done.length)return[gdot(done[0].g),done.map(r=>GRM[r.g].n).join(', ')+' tamamladı'];
   return[null,'Ofiste henüz uygulanmadı'];
 }
+/* ---------- Eğitimler sayfası: sırasız, büyüklü küçüklü mozaik ---------- */
+const kjSt=id=>{const s=trStates(id);return s.has('live')?'live':s.has('plan')?'plan':s.has('done')?'done':'none';};
+const kjDurum=id=>{const [dot,txt]=trLine(id);return [dot,h('span',null,txt)].filter(Boolean);};
+const kjTanitim=t=>openSession(null,'prev',t.id,0);
+// Görünen yazı ("Tanıtımı izle") erişilebilir adın başında durur
+const kjOynat=(t,yazili)=>h('button',{class:'kj-o'+(yazili?' kj-o-y':''),type:'button','aria-label':'Tanıtımı izle: '+t.t,title:'Tanıtımı izle',onclick:()=>kjTanitim(t)},ic('play'),yazili?h('span',null,'Tanıtımı izle'):null);
+// Yatay kapak: solda renkli alan ve yazı, sağda fotoğraf
+function kjGenis(t,amac){
+  return h('span',{class:'kw',style:'--tn:'+t.tn+(t.pos?';--pos:'+t.pos:''),'aria-hidden':'true'},
+    h('img',{src:t.img,alt:'',loading:'lazy',decoding:'async'}),
+    h('span',{class:'kw-b'},h('span',{class:'kw-lt'},poster(t).querySelector('.lt')),amac?h('span',{class:'kj-a'},t.r):null));
+}
+function kjDik(t,amac){const p=poster(t);if(amac)p.querySelector('.pc-in').append(h('span',{class:'kj-a'},t.r));return p;}
+/* Mozaik: 10 sütunluk kare ızgarada boşluksuz, asimetrik dizilim. Üst sırada yalnız iki büyük kapak var;
+   alt bölüm 3, 4 ve 3 sütunluk üç şerit, her şeridin kesim yeri farklı olduğu için kapaklar iç içe geçer.
+   Biçimler: xl yatay 6×5, l dik 4×5, mp dik 3×4, sk kare 3×3 (yatay kapak düzeniyle).
+   Boy kuralı: bölüm sayısına göre ilk dört eğitim büyük, sonraki ikisi orta, kalan dördü küçük.
+   Kartlar sırayla .kz-n1 … .kz-n10 alanlarına oturur; biçim o alanın boyuna göre yazılmıştır.
+   Bir eğitimi büyütmek ya da küçültmek için listede iki eğitimin kodunu yer değiştirmek yeter, biçimler yerinde kalır. */
+const KJ_MOZ=[['dfi','xl'],['kb','l'],['cl','mp'],['mb','l'],['fsbo','sk'],['au','sk'],['byu','sk'],['pa','l'],['iu','mp'],['dd','sk']];
+/* Tablet ve telefonda dizilim değişir. Klavye ve ekran okuyucu kapakları ekrandaki sırayla gezsin diye kapaklar,
+   ekrandaki yerlerine göre (üstten alta, soldan sağa) kaynakta yeniden sıralanır. Kapağın yeri sınıfından (.kz-nN)
+   geldiği için görüntü değişmez; a.css'te alanlar değişirse sıra kendiliğinden uyar. */
+function kjSirala(kz){
+  const T=[...kz.children],S=T.slice().sort((a,b)=>a.offsetTop-b.offsetTop||a.offsetLeft-b.offsetLeft);
+  if(!S.some((e,i)=>e!==T[i]))return;
+  const f=document.activeElement;
+  kz.append(...S);
+  if(f&&f!==document.activeElement&&kz.contains(f))f.focus({preventScroll:true});
+}
+const kjGozcu=typeof ResizeObserver==='function'?new ResizeObserver(es=>es.forEach(e=>kjSirala(e.target))):null;
+function kjMozaik(uy){
+  const kz=h('div',{class:'kz'},KJ_MOZ.map(([id,b],i)=>{
+    const t=TRM[id],yatay=b==='xl'||b==='sk',buyuk=b==='xl'||b==='l',st=kjSt(id),p=prevPct(id);
+    return h('div',{class:'kz-t kzb-'+b+' kz-n'+(i+1)+(uy(t)?'':' kj-x'),inert:!uy(t)},
+      h('button',{class:'kz-m',type:'button',onclick:()=>go('egitim',id)},
+        // Erişilebilir ad bu gizli satırdan gelir; kapağın üstündeki yazılar süs sayılır (aria-hidden)
+        h('span',{class:'sr'},t.t+'. '+t.ch.length+' bölüm. '+trLine(id)[1]+'.'+(p===100?' Ön izlemeniz tamam.':p>0?' Ön izleme: %'+p+'.':'')),
+        yatay?kjGenis(t,buyuk):kjDik(t,buyuk),
+        h('span',{class:'kj-u','aria-hidden':'true'},
+          st!=='none'?h('span',{class:'kj-d kj-d-'+st},kjDurum(id)):null,
+          h('span',{class:'kj-u2'},buyuk||b==='mp'?h('span',{class:'dm'},t.ch.length+' bölüm'):null,buyuk&&p===100?h('span',{class:'kj-ok',title:'Ön izlemeniz tamam'},ic('tick')):null)),
+        buyuk?null:h('span',{class:'kz-h','aria-hidden':'true'},h('b',null,t.t),h('span',null,t.r),h('span',{class:'kz-hs'},kjDurum(id)),p===100?h('span',{class:'kz-hs'},ic('tick'),'Ön izlemeniz tamam'):p>0?h('span',{class:'kz-hs'},'Ön izleme: %'+p):null),
+        p>0&&p<100?h('span',{class:'kz-p','aria-hidden':'true',title:'Ön izleme: %'+p},h('i',{style:'width:'+p+'%'})):null),
+      kjOynat(t,buyuk));
+  }));
+  if(kjGozcu)kjGozcu.observe(kz);
+  return kz;
+}
 VIEWS.mentor.egitimler=()=>{
   const root=h('div');
   root.append(ph('Eğitimler','Aboneliğinizdeki on eğitim. Aralarında zorunlu sıra yok; her eğitimin bölümleri sırayla ilerler.'));
   const cnt=k=>TR.filter(t=>trStates(t.id).has(k)).length;
   root.append(h('div',{class:'bar-row'},seg([['all','Tümü',TR.length],['live','Devam eden',cnt('live')],['plan','Planlanan',cnt('plan')],['done','Tamamlanan',cnt('done')],['none','Uygulanmadı',cnt('none')]],egF,k=>{egF=k;rerender();},'Eğitim filtresi')));
-  const L=TR.filter(t=>egF==='all'||trStates(t.id).has(egF));
-  root.append(L.length?h('div',{class:'tg'},L.map(trCard)):empty('Bu filtrede eğitim yok'));
+  // Süzgeç kapakları kaldırmaz: uymayanlar soluklaşır ve tıklanamaz, mozaik yerinde kalır
+  root.append(h('div',{class:'kj'},kjMozaik(t=>egF==='all'||trStates(t.id).has(egF))));
   root.append(h('div',{style:'margin-top:52px'},
     h('div',{class:'ph',style:'margin-bottom:20px'},h('div',null,h('h2',{class:'h3'},'Klasik Eğitimler'),h('p',null,'Satışın Şifreleri ve Gayrimenkulün Usta Satışçıları akademide iki bonus eğitim olarak açık.'))),
     h('div',{class:'tg'},CLS.map(c=>h('button',{class:'tc',type:'button',onclick:()=>openClassic(c)},poster(c),h('span',{class:'tc-t'},c.t),h('span',{class:'tc-s'},'Bonus eğitim'))))));
   return root;
 };
-function trCard(t){
-  const [dot,txt]=trLine(t.id),p=prevPct(t.id);
-  return h('button',{class:'tc',type:'button',onclick:()=>go('egitim',t.id)},poster(t),h('span',{class:'tc-t'},t.t),h('span',{class:'tc-s'},dot,txt),
-    p>0&&p<100?h('span',{class:'tc-p'},bar(p,'Ön izleme'),'%'+p+' izlendi'):p===100?h('span',{class:'tc-s',style:'color:var(--okT)'},ic('tick'),'Ön izlemeniz tamam'):null);
-}
 function openClassic(c){
   drawer({t:c.t,s:'Klasik Eğitimler, akademide bonus',body:[h('div',{style:'width:180px'},poster(c)),
     h('p',{style:'margin:0;line-height:1.55'},c.d+'. Akademi üyeleri grup oturumunda izleyebilir; ayrı satışı mağazada sürer.'),
