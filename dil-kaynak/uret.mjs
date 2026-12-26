@@ -29,7 +29,7 @@ import * as acorn from 'acorn';
 
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(KOK, 'site');
-const SITE_URL = 'https://baris-kilicarslan-akademi.vercel.app'; // alan adı taşınınca https://bariskilicarslan.com
+const SITE_URL = 'https://bariskilicarslanakademi.com'; // ana alan adı taşınınca https://bariskilicarslan.com
 const DILLER = [
   { kod: 'en', ad: 'English', yer: 'en_US', simdi: 'Current' },
   { kod: 'es', ad: 'Español', yer: 'es_ES', simdi: 'Actual' },

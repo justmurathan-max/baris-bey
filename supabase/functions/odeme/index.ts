@@ -18,6 +18,8 @@ import { SURUM } from './katalog.ts';
 import * as L from './lib.ts';
 
 const SITES = [
+  'https://bariskilicarslanakademi.com',
+  'https://www.bariskilicarslanakademi.com',
   'https://baris-kilicarslan-akademi.vercel.app',
   'https://bariskilicarslan.com',
   'https://www.bariskilicarslan.com',

@@ -5,6 +5,8 @@
 // Sırlar: CRM_ANAHTAR (özel bağlantı anahtarı; yetkiler: kişi okuma, kişi yazma, özel değer okuma), CRM_KONUM.
 
 const SITES = [
+  'https://bariskilicarslanakademi.com',
+  'https://www.bariskilicarslanakademi.com',
   'https://baris-kilicarslan-akademi.vercel.app',
   'https://bariskilicarslan.com',
   'https://www.bariskilicarslan.com',
