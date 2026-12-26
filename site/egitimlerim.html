@@ -135,6 +135,8 @@ const uzun=s=>{const m=Math.round(s/60),x=Math.floor(m/60);return x?x+' saat'+(m
 const oku=k=>{try{return localStorage.getItem('bk-egt:'+k);}catch(e){return null;}};
 const yaz=(k,v)=>{try{localStorage.setItem('bk-egt:'+k,v);}catch(e){}};
 
+// Eski alıcılar, dersler ve klasik-giris Supabase'e yüklenince true yapılır; o zamana kadar form yerine not görünür.
+const HAZIR=false;
 let SB=null,MAIL='',D=null,cerceve=null,simdi=0;
 // D={uid,ad,urunler,dersler,bitti:Set,urun,ders}
 
@@ -244,6 +246,12 @@ addEventListener('message',e=>{
 });
 
 (async()=>{
+  if(!HAZIR){
+    girisGoster();$('#f1').hidden=true;
+    $('#acik').textContent='Eğitimleriniz yeni sitemize taşınıyor. Girişler açıldığında bu sayfadan, şifre gerekmeden, e-postanıza gelen kodla gireceksiniz. Satın aldığınız eğitimler sizin için saklanıyor.';
+    $('.dip').firstChild.textContent='Bu arada bir sorunuz olursa: ';
+    return;
+  }
   if(!window.supabase){girisGoster('Sayfa yüklenemedi. Yenileyip tekrar deneyin.',1);return;}
   // Ayrı saklama anahtarı: akademi oturumuyla karışmaz.
   SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'bk-egitimlerim',flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});

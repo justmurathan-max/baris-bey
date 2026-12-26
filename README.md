@@ -17,7 +17,7 @@ Barış Kılıçarslan'ın tanıtım sitesi ve giriş sonrası Masterclass Akade
   - `js/qr.js`: sertifikalardaki QR için qrcode-generator (1.4.4, MIT), npm'den olduğu gibi.
   - `js/cerez.js`: çerez bildirimi ve izne bağlı ziyaret istatistiği (aşağıda "KVKK, çerez ve formlar").
   - `fonts/`: yazı tipleri ve sayfa gruplarının `@font-face` dosyaları. Elle düzenlenmez; `font-kaynak/` ile üretilir.
-  - `vercel.json`: güvenlik başlıkları, yönlendirmeler; `robots.txt` ile birlikte taslağı arama motorlarına kapatır.
+  - `vercel.json`: güvenlik başlıkları, yönlendirmeler. Site ana adreste arama motorlarına açık; yedek adresler (`bariskilicarslanakademi.com`, `vercel.app`) burada kapalı, akademi, ödeme, sertifika, `/egitimlerim` ve `/7-ocak` kendi sayfalarındaki `noindex` ile kapalı. `robots.txt` ve `sitemap.xml` ana adresi gösterir.
 - `satis-kaynak/`: satıcı bilgileri (`satici.json`), ürün ve fiyatlar (`urunler.json`), yasal metinler (`metinler/*.md`) ve bunlardan sayfaları üreten `build.py`.
 - `dil-kaynak/`: dil sayfalarını üreten `uret.mjs` ve çeviriler (`ceviri/*.txt`).
 - `font-kaynak/`: yazı tiplerini `site/fonts/` içine yazan `uret.py` (Fontsource paketlerinden, Google Fonts'un aynı sürümleri).
@@ -48,7 +48,7 @@ node dil-kaynak/uret.mjs --eksik # çevirisi olmayan metinler dil-kaynak/eksik.t
 - Çevirisi olmayan metin varsa komut sayfaları yine yazar ama eksikleri listeler ve hata koduyla biter. `satis-kaynak/build.py` de sonunda bu komutu çalıştırır.
 - Sözleşmeler, ödeme sayfası, akademi ve sertifika doğrulama Türkçe kalır; dil sayfalarında bunu söyleyen kısa notlar görünür (`data-yabanci`).
 - Dil sayfalarından gelen form kayıtlarına sayfanın dili yazılır (`meta.dil`); merkez panelinde "İngilizce sayfadan" gibi görünür.
-- Alan adı (bugün `bariskilicarslanakademi.com`) değişince birlikte değişecekler: `uret.mjs` içindeki `SITE_URL`; Türkçe sayfadaki `canonical`, `hreflang`, `og:url`, `og:image`; `7-ocak.html` içindeki `og:image`; fonksiyonlardaki izinli site listesi (`SITES`, Supabase'e yeniden yüklenir).
+- Alan adı (bugün `bariskilicarslan.com`) değişirse birlikte değişecekler: `robots.txt` ve `sitemap.xml`; `uret.mjs` içindeki `SITE_URL`; Türkçe sayfadaki `canonical`, `hreflang`, `og:url`, `og:image`; `7-ocak.html` içindeki `og:image`; fonksiyonlardaki izinli site listesi (`SITES`, Supabase'e yeniden yüklenir).
 
 ## Yayın
 
