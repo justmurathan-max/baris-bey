@@ -174,7 +174,7 @@ button{cursor:pointer}
 
 /* =================== HERO =================== */
 .hero{position:sticky;top:var(--hero-ust,0px);z-index:0;background:#fff;padding:var(--edge) var(--edge) 0}
-.hc{position:relative;height:calc(100svh - var(--hd) - var(--edge));min-height:620px;max-height:960px;border-radius:32px;overflow:hidden;background:#141416;color:#fff;isolation:isolate;transform:scale(calc(1 - var(--k,0)*.05));transform-origin:50% 30%}
+.hc{position:relative;height:calc(var(--ekran,100svh) - var(--hd) - var(--edge));min-height:620px;max-height:960px;border-radius:32px;overflow:hidden;background:#141416;color:#fff;isolation:isolate;transform:scale(calc(1 - var(--k,0)*.05));transform-origin:50% 30%}
 /* İkinci sayfa birincinin üstüne biner: kahraman yalnız ilk iki sayfanın içinde (.kat1) yerinde kalır.
    Üstten geçen bölümler de sticky (top yok, yapışmaz) ve ayrı katman: Safari yukarı kayarken
    yapışık kahramanı bunların üstüne çizmesin (WebKit'in bilinen z-index hatası). */
@@ -241,7 +241,7 @@ button{cursor:pointer}
 @media (max-width:640px){
   .hero{padding:8px 8px 0}
   .hero+*{border-radius:24px 24px 0 0}
-  .hc{height:min(78svh,660px);min-height:540px;border-radius:24px}
+  .hc{height:min(calc(var(--ekran,100svh)*.78),660px);min-height:540px;border-radius:24px}
   .hs-c{left:20px;right:20px;bottom:26px}
   .hs-c .h1{font-size:clamp(34px,10vw,46px)}
   .hdots{left:14px;top:10px;bottom:auto;transform:none}
@@ -467,6 +467,24 @@ button{cursor:pointer}
 .rel-c{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#FDE7E8;color:#B3161E;font:600 12.5px/1 var(--fb)}
 @media (max-width:1000px){.ai-g{grid-template-columns:1fr}}
 @media (max-width:520px){.sc-cols{grid-template-columns:1fr}.cs{height:640px;border-radius:24px}#provaForm{flex-wrap:wrap}#provaForm textarea{flex:1 1 calc(100% - 60px)}.cmp .end{order:3;flex:1 1 100%;margin:0}}
+
+/* Telefonda yazarken sohbet bütün ekranı kaplar (.tam) ve klavyenin üstünde kalan alana sığar; alan darsa (.kisa) yalnız konuşma ve yazma kutusu kalır */
+.cs-x{display:none;width:44px;height:44px;margin:-6px -6px -6px 0;border:0;border-radius:50%;background:var(--g0);color:#000;place-items:center;flex:none}
+.cs-x svg{width:16px;height:16px}
+.cs.tam{position:fixed;left:0;right:0;top:0;z-index:80;height:100vh;height:100dvh;border:0;border-radius:0;box-shadow:0 0 0 100vmax #fff;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+html.rv-on .cs.tam{opacity:1;transform:none;transition:none}
+.cs.tam .cs-x{display:grid}
+.cs.tam .cs-st{display:none}
+.cs.tam .cs-h{padding:12px 16px}
+.cs.tam .msgs{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cs.tam.yazi{padding-bottom:0}
+.cs.kisa .cs-tabs,.cs.kisa .chips{display:none}
+.cs.kisa .cs-h{padding-block:8px}
+.cs.kisa .cs-av{width:36px;height:36px}
+.cs.kisa .msgs{padding:14px 16px}
+.cs.kisa .cmp{padding:8px 12px}
+.cs.kisa #provaForm .end{order:-1;height:40px}
+.cs.kisa #provaForm .end:disabled{display:none}
 
 /* =================== AKADEMİ =================== */
 .ak-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px);align-items:end}
@@ -815,7 +833,45 @@ button{cursor:pointer}
 .kc:hover .kc-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1200px){.kt-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1000px){.kt-g{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-h{grid-template-columns:1fr}}
-@media (max-width:640px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-r,.kc .pc-top .dm+.dm{display:none}}
+/* Telefonda mozaik: fotoğraf açık durur, yazı altındaki renkli alanda; büyük, küçük ve yatay kapaklar iç içe.
+   --u bir sütunun eni; sıra boyları ona göre. Kapağın yeri kartın sırasıyla verilir: 1 büyük, 6 yatay, gerisi iki sütunda iç içe */
+@media (max-width:640px){
+  .kt-g{--u:calc((100vw - 2*var(--gut) - 10px)/2);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:calc(var(--u)*1.36);
+    grid-template-rows:calc(var(--u)*2.16) calc(var(--u)*1.36) calc(var(--u)*.3) calc(var(--u)*1.36) calc(var(--u)*1.14) calc(var(--u)*1.36) calc(var(--u)*.3) calc(var(--u)*1.36)}
+  .kc{position:relative;display:flex;flex-direction:column;gap:0;min-height:0;border-radius:18px;overflow:hidden;background:var(--tn,#111);background:color-mix(in srgb,var(--tn,#111) 72%,#0a0a0a);color:#fff}
+  .kc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .kc-r{display:none}
+  .kc .pc{flex:1;min-height:0;display:flex;flex-direction:column;aspect-ratio:auto;border-radius:0;background:none;overflow:visible}
+  .kc .pc::before,.kc .pc::after,.kc .pc-top,.kc .lt .k{display:none}
+  .kc .pc>img{position:static;display:block;flex:1;height:0;min-height:0;object-position:50% 12%}
+  .kc .pc:hover>img{transform:none}
+  .kc .pc-in{position:static;display:block;flex:none;justify-items:start;text-align:left;padding:0;margin:13px 13px 14px;container-type:inline-size}
+  .kc .lt{justify-items:start}
+  .kc .lt .w{padding-left:.06em;letter-spacing:.1em;font-size:9px!important;line-height:1}
+  .kc .lt .w[style*="2.1em"]{margin-top:1.5em!important}
+  .kc .lt .w[style*="1.15em"]{margin-top:.8em!important}
+  .kc:nth-child(1){grid-column:1/3;grid-row:1}
+  .kc:nth-child(2){grid-column:1;grid-row:2/4}
+  .kc:nth-child(3){grid-column:2;grid-row:2}
+  .kc:nth-child(4){grid-column:1;grid-row:4}
+  .kc:nth-child(5){grid-column:2;grid-row:3/5}
+  .kc:nth-child(6){grid-column:1/3;grid-row:5}
+  .kc:nth-child(7){grid-column:1;grid-row:6}
+  .kc:nth-child(8){grid-column:2;grid-row:6/8}
+  .kc:nth-child(9){grid-column:1;grid-row:7/9}
+  .kc:nth-child(10){grid-column:2;grid-row:8}
+  .kc:nth-child(1) .kc-r,.kc:nth-child(6) .kc-r{display:block;position:absolute;margin:0;font-size:13.5px;line-height:1.4;color:rgba(255,255,255,.78)}
+  .kc:nth-child(1) .lt .w,.kc:nth-child(6) .lt .w{font-size:11px!important}
+  .kc:nth-child(1) .lt .w[style*="2.1em"]{margin-top:1.75em!important}
+  .kc:nth-child(1) .pc-in{width:52%;margin:18px 0 20px 18px}
+  .kc:nth-child(1) .kc-r{right:18px;bottom:20px;width:34%}
+  .kc:nth-child(6) .pc{flex-direction:row-reverse}
+  .kc:nth-child(6) .pc>img{flex:0 0 48%;width:48%;height:100%}
+  .kc:nth-child(6) .pc-in{flex:1;margin:20px 12px 0 18px}
+  .kc:nth-child(6) .kc-r{left:18px;bottom:18px;width:44%;font-size:13px;line-height:1.38}
+  .kc:nth-child(8) .lt .w{font-size:min(9px,5.6cqi)!important;letter-spacing:.07em}
+}
+@media (max-width:340px){.kc:nth-child(6) .kc-r{display:none}}
 
 /* Eğitim penceresi */
 .tr-res{margin:0;font:500 clamp(20px,1.7vw,26px)/1.22 var(--fd);letter-spacing:-.022em}
@@ -1265,6 +1321,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
       <div class="cs-h">
         <div class="cs-who"><img loading="lazy" decoding="async" class="cs-av" src="../img/foto/ai-avatar.webp" alt=""><div><b>Barış AI</b><span>Mit dem Trainingsansatz von Barış Kılıçarslan</span></div></div>
         <span class="cs-st" id="aiStatus" data-mode="wait"><i></i><span>Verbinde</span></span>
+        <button class="cs-x" id="csKapat" type="button" aria-label="Chat schließen"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="cs-tabs" role="tablist" aria-label="Modus">
         <button class="cs-tab" type="button" role="tab" data-tab="sor" aria-selected="true">Barış fragen</button>
@@ -1900,6 +1957,46 @@ function thinking(b,label){b.classList.add('thinking');b.replaceChildren();var s
 function noteIn(b,msg){b.append(el('div','err',msg));}
 function exTag(b,txt){b.prepend(el('span','ex',txt));var list=b.closest('.msgs');if(list)kaydir(list,b.closest('.msg'));}
 
+/* ----- Telefon: yazarken sohbet tam ekran -----
+   Kutuya dokununca sohbet kartı ekranı kaplar; klavye açıkken görünen alana (visualViewport) göre boyunu ayarlar, konuşma hep klavyenin üstünde kalır.
+   Klavye kapanınca tam ekran sürer, çarpıya basınca sayfada kaldığı yere döner. */
+(function(){
+  var cs=$('.cs'),x=$('#csKapat'),vv=window.visualViewport,dar=window.matchMedia&&matchMedia('(max-width:760px) and (hover:none) and (pointer:coarse)');
+  if(!cs||!x||!vv||!dar)return;
+  var yer=null,y0=0,yazi=false;
+  /* Konuşma alanı daralınca (klavye açılınca, kutu büyüyünce) son mesaj görünür kalsın; yukarı kaydırıp okuyanı sona çekmesin */
+  if(window.ResizeObserver)$$('.msgs',cs).forEach(function(l){
+    var eski=0;
+    new ResizeObserver(function(){var dipte=l.scrollHeight-l.scrollTop-eski<40;eski=l.clientHeight;if(yer&&dipte&&l.offsetParent&&l.lastElementChild)kaydir(l,l.lastElementChild);}).observe(l);
+  });
+  function boyla(){
+    if(!yer)return;
+    var h=yazi?vv.height:0;
+    cs.style.top=yazi?vv.offsetTop+'px':'';cs.style.height=yazi?h+'px':'';
+    cs.classList.toggle('yazi',yazi);cs.classList.toggle('kisa',yazi&&h<580);
+  }
+  function ac(){
+    if(yer)return;
+    y0=window.scrollY||0;yer=el('div');yer.style.height=cs.offsetHeight+'px';cs.after(yer);
+    cs.classList.add('tam');cs.setAttribute('role','dialog');cs.setAttribute('aria-modal','true');document.body.classList.add('lock');
+  }
+  function kapat(){
+    if(!yer)return;
+    if(cs.contains(document.activeElement))document.activeElement.blur();
+    yazi=false;cs.classList.remove('tam','kisa','yazi');cs.style.top=cs.style.height='';cs.removeAttribute('role');cs.removeAttribute('aria-modal');
+    yer.remove();yer=null;document.body.classList.remove('lock');
+    /* klavye kapanırken sayfa oynayabilir: parmak değmediyse bir kez daha yerine al */
+    var don=function(){window.scrollTo({top:y0,behavior:'instant'});},birak=false,dk=function(){birak=true;};
+    don();window.addEventListener('touchstart',dk,{once:true,passive:true});setTimeout(function(){window.removeEventListener('touchstart',dk);if(!birak&&!yer)don();},340);
+  }
+  cs.addEventListener('focusin',function(e){if(e.target.tagName!=='TEXTAREA'||!dar.matches)return;ac();yazi=true;boyla();});
+  cs.addEventListener('focusout',function(e){if(e.target.tagName!=='TEXTAREA')return;setTimeout(function(){var a=document.activeElement;if(a&&a.tagName==='TEXTAREA'&&cs.contains(a))return;yazi=false;boyla();},60);});
+  x.addEventListener('click',kapat);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')kapat();});
+  vv.addEventListener('resize',boyla);vv.addEventListener('scroll',boyla);
+  if(dar.addEventListener)dar.addEventListener('change',function(){if(!dar.matches)kapat();});
+})();
+
 /* ----- Barış'a sor ----- */
 var FALLBACK_SOR=[
   {k:/provision|honorar|rabatt|nachlass|prozent/g,a:'Verteidige nicht die Provision, sprich über das Ergebnis. Den Eigentümer interessiert nicht der Prozentsatz, sondern was am Ende bei ihm ankommt und wie lange der Verkauf dauert. Frag zuerst: "Wie sieht für Sie ein erfolgreicher Verkauf aus, zu welchem Preis und in welcher Zeit?"\nWenn du die Antwort hast, verknüpfe deinen Plan mit diesem Ergebnis: "Lassen Sie uns über die Provision sprechen, aber vorher über etwas anderes: Wie verkaufen wir dieses Haus an den richtigen Käufer, zum richtigen Preis, so schnell wie möglich? Wenn mein Plan dieses Ergebnis nicht bringt, ist die Provision bedeutungslos."\nWer mit einem Rabatt beginnt, senkt auch den eigenen Wert.\nPassendes Kapitel: Satışın Şifreleri, Das Ergebnis verkaufen'},
@@ -2129,7 +2226,7 @@ function poster(t,i){
 }
 var katGrid=$('#katGrid');
 TR.forEach(function(t,i){
-  var b=el('button','kc');b.type='button';b.setAttribute('data-train',t.id);
+  var b=el('button','kc');b.type='button';b.setAttribute('data-train',t.id);b.style.setProperty('--tn',t.tn); /* telefondaki mozaikte yazı alanının rengi */
   b.append(poster(t,i),el('span','kc-t',t.t),el('span','kc-r',t.r));katGrid.append(b);
 });
 function openTrain(id){
@@ -2263,24 +2360,27 @@ var io=new IntersectionObserver(function(es){
 },{threshold:0.6});
 hazir.forEach(function(h){io.observe(h.b);});
 })();</script>
-<script>/* Birinci sayfa yerinde kalır, ikinci sayfa üstüne biner. Kahraman ekrandan uzunsa önce sonuna kadar kayar, sonra durur. */
+<script>/* Birinci sayfa yerinde kalır, ikinci sayfa üstüne biner. Kahraman ekrandan uzunsa önce sonuna kadar kayar, sonra durur.
+   Dokunmatik ekranda kaydırınca adres çubuğu küçülür ve ekran boyu değişir. Ölçü o sırada yenilenirse kahraman geri doğru oynuyordu (takılma):
+   boy ilk açılışta bir kez alınır, yalnız genişlik değişince (telefon dönünce) yenilenir. Küçülme ve kararma da orada kapalı, kaydırırken kod çalışmaz. */
 (function(){
 var hero=document.querySelector('.hero'),sh=hero&&hero.nextElementSibling;if(!hero||!sh)return;
-var rm=false,ust=0,boy=1,gor=1,bek=false;
-try{rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+var rm=false,dok=false,en=0,ekran=0,ust=0,boy=1,gor=1,bek=false;
+try{rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;dok=window.matchMedia&&matchMedia('(hover: none) and (pointer: coarse)').matches;}catch(e){}
 function boya(){
-  bek=false;if(rm)return;
+  bek=false;if(rm||dok)return;
   var k=(ust+boy-sh.getBoundingClientRect().top)/gor;k=k<0?0:k>1?1:k;
   hero.style.setProperty('--k',k.toFixed(3));
 }
 function olc(){
-  var vh=window.innerHeight;boy=hero.offsetHeight;
+  if(dok&&window.innerWidth!==en){en=window.innerWidth;ekran=window.innerHeight;hero.style.setProperty('--ekran',ekran+'px');}
+  var vh=dok?ekran:window.innerHeight;boy=hero.offsetHeight;
   // Üst menü kayınca boşluk kalmasın: kahraman ekranın en üstünde durur
   ust=Math.min(0,vh-boy);hero.style.setProperty('--hero-ust',ust+'px');
   gor=Math.max(1,Math.min(boy,vh-ust));boya();
 }
-window.addEventListener('scroll',function(){if(!bek){bek=true;requestAnimationFrame(boya);}},{passive:true});
-window.addEventListener('resize',olc);window.addEventListener('load',olc);olc();
+if(!dok)window.addEventListener('scroll',function(){if(!bek){bek=true;requestAnimationFrame(boya);}},{passive:true});
+window.addEventListener('resize',function(){if(!dok||window.innerWidth!==en)olc();});window.addEventListener('load',olc);olc();
 })();</script>
 
 <script src="../js/tally-cal.js" defer></script>

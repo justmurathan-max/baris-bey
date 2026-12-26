@@ -362,6 +362,38 @@ function yazmaKutusu(oz){
   t.bosalt=()=>{t.value='';t.style.height='';t.style.overflowY='';};
   return t;
 }
+// Telefon: yazarken sohbet tam ekran. Kutuya dokununca sohbet kartı ekranı kaplar; klavye açıkken görünen alana
+// (visualViewport) göre boyunu ayarlar, konuşma hep klavyenin üstünde kalır. Klavye kapanınca sürer, çarpı sayfaya döndürür.
+(()=>{
+  const vv=window.visualViewport,dar=matchMedia('(max-width:760px) and (hover:none) and (pointer:coarse)');
+  if(!vv)return;
+  let kart=null,yer=null,x=null,goz=null,y0=0,yazi=false;
+  const kutuMu=e=>e&&e.matches&&e.matches('.chat textarea,.chat input');
+  const boyla=()=>{
+    if(!kart)return;if(!kart.isConnected){kapat();return;}
+    kart.style.top=yazi?vv.offsetTop+'px':'';kart.style.height=yazi?vv.height+'px':'';
+    kart.classList.toggle('yazi',yazi);kart.classList.toggle('kisa',yazi&&vv.height<580);};
+  const ac=k=>{
+    kart=k;y0=window.scrollY||0;yer=h('div',{style:'height:'+k.offsetHeight+'px'});k.after(yer);
+    x=h('button',{class:'icb',type:'button','aria-label':'Sohbeti kapat',onclick:()=>kapat()},ic('x'));k.querySelector('.chat-h').append(x);
+    k.classList.add('tam');k.setAttribute('role','dialog');k.setAttribute('aria-modal','true');document.documentElement.classList.add('sohbet-tam');
+    // Konuşma alanı daralınca son mesaj görünür kalsın; yukarı kaydırıp okuyanı sona çekmesin
+    const l=k.querySelector('.msgs');let eski=l.clientHeight;
+    if(window.ResizeObserver){goz=new ResizeObserver(()=>{const dipte=l.scrollHeight-l.scrollTop-eski<40;eski=l.clientHeight;if(kart===k&&dipte)l.scrollTop=l.scrollHeight;});goz.observe(l);}};
+  const kapat=()=>{
+    if(!kart)return;const k=kart;kart=null;yazi=false;
+    if(k.contains(document.activeElement))document.activeElement.blur();
+    if(goz){goz.disconnect();goz=null;}
+    k.classList.remove('tam','kisa','yazi');k.style.top=k.style.height='';k.removeAttribute('role');k.removeAttribute('aria-modal');
+    x.remove();yer.remove();document.documentElement.classList.remove('sohbet-tam');window.scrollTo({top:y0,behavior:'instant'});};
+  document.addEventListener('focusin',e=>{if(!kutuMu(e.target)||!dar.matches)return;const k=e.target.closest('.chat');if(kart&&kart!==k)kapat();if(!kart)ac(k);yazi=true;boyla();});
+  document.addEventListener('focusout',e=>{if(!kart||!kutuMu(e.target))return;setTimeout(()=>{if(kart&&!kutuMu(document.activeElement)){yazi=false;boyla();}},60);});
+  // "Yeni prova" gibi düğmeler kartı yeniden çizer: eski kart sayfadan çıktıysa tam ekran da biter
+  document.addEventListener('click',()=>{if(kart)setTimeout(()=>{if(kart&&!kart.isConnected)kapat();},0);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')kapat();});
+  vv.addEventListener('resize',boyla);vv.addEventListener('scroll',boyla);
+  if(dar.addEventListener)dar.addEventListener('change',()=>{if(!dar.matches)kapat();});
+})();
 // Gönder düğmesine basınca telefonun klavyesi kapanmasın.
 const gonderDugmesi=()=>h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder',onmousedown:e=>e.preventDefault()},ic('send'));
 function chatBox(onEnd){
@@ -428,7 +460,7 @@ function chatBox(onEnd){
   drawMsgs();updB();
   // İlk çizimde kutu henüz sayfada değil; yerleşince kaydırma yinelenir.
   requestAnimationFrame(()=>kaydir(false));
-  return h('section',{class:'pn chat'},head,msgs,h('div',{style:'display:flex;gap:8px;align-items:center;padding:0 14px'},h('span',{class:'sm mu',style:'flex:1;padding-top:10px'},'En az iki cevaptan sonra bitirin. Önce siz, sonra Barış AI değerlendirir.'),h('div',{style:'padding-top:10px'},endB)),form);
+  return h('section',{class:'pn chat'},head,msgs,h('div',{class:'chat-n'},h('span',{class:'sm mu'},'En az iki cevaptan sonra bitirin. Önce siz, sonra Barış AI değerlendirir.'),endB),form);
 }
 
 /* ---------- Barış'a sor ---------- */

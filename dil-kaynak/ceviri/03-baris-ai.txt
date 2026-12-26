@@ -666,3 +666,8 @@ tr: Görüşme burada bitiyor. Son sözünü yaz ya da “Bitir ve puanla” de.
 en: The conversation ends here. Write your last word or choose “Finish and score.”
 es: La conversación termina aquí. Escribe tu última respuesta o elige “Terminar y puntuar”.
 de: Das Gespräch endet hier. Schreib dein Schlusswort oder wähle „Beenden und bewerten“.
+
+tr: Sohbeti kapat
+en: Close chat
+es: Cerrar el chat
+de: Chat schließen
