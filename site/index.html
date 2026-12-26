@@ -430,17 +430,19 @@ button{cursor:pointer}
 .chips button:disabled{opacity:.45;cursor:default}
 .chips.scen{padding-top:14px}
 @media (min-width:1001px){.chips{flex-wrap:wrap}}
-.cmp{display:flex;gap:8px;align-items:center;padding:12px;border-top:1px solid rgba(0,0,0,.08)}
-.cmp input{flex:1;min-width:0;height:52px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:var(--g0);color:var(--tx);padding:0 20px;font:400 15px var(--fb);outline:none;transition:border-color .2s}
-.cmp input:focus{border-color:rgba(0,0,0,.45)}
-.cmp input::placeholder{color:#8B8B93}
-.cmp input:disabled{opacity:.5}
+.cmp{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid rgba(0,0,0,.08)}
+.cmp textarea{flex:1;min-width:0;height:52px;margin:0;border-radius:26px;border:1px solid rgba(0,0,0,.12);background:var(--g0);color:var(--tx);padding:14px 20px;font:400 16px/1.4 var(--fb);outline:none;resize:none;overflow-y:hidden;overscroll-behavior:contain;transition:border-color .2s}
+.cmp textarea:focus{border-color:rgba(0,0,0,.45)}
+.cmp textarea::placeholder{color:#6F6F77}
+.cmp textarea:disabled{opacity:.5}
 .send,.stop{width:52px;height:52px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
 .send{background:#000;color:#fff}
 .stop{background:var(--g1);color:#000}
 .send svg,.stop svg{width:18px;height:18px}
 .send:disabled{opacity:.3;cursor:default}
-.cmp .end{flex:none}
+.cmp .end{flex:none;margin-bottom:4px}
+.bitis{align-self:center;max-width:34ch;padding:4px 0;color:var(--mu);font-size:14px;line-height:1.45;text-align:center}
+.sc-cols.tek{grid-template-columns:1fr}
 .pv-in{margin:auto 0;padding:24px;border-radius:22px;background:var(--g0);display:grid;gap:12px;justify-items:start}
 .pv-in .who{font:600 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .pv-in h3{margin:0;font:500 26px/1.1 var(--fd);letter-spacing:-.03em}
@@ -463,7 +465,7 @@ button{cursor:pointer}
 .sc-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .rel-c{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#FDE7E8;color:#B3161E;font:600 12.5px/1 var(--fb)}
 @media (max-width:1000px){.ai-g{grid-template-columns:1fr}}
-@media (max-width:520px){.sc-cols{grid-template-columns:1fr}.cs{height:640px;border-radius:24px}.cmp .end{padding:0 12px}}
+@media (max-width:520px){.sc-cols{grid-template-columns:1fr}.cs{height:640px;border-radius:24px}#provaForm{flex-wrap:wrap}#provaForm textarea{flex:1 1 calc(100% - 60px)}.cmp .end{order:3;flex:1 1 100%;margin:0}}
 
 /* =================== AKADEMİ =================== */
 .ak-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px);align-items:end}
@@ -812,7 +814,7 @@ button{cursor:pointer}
 .kc:hover .kc-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1200px){.kt-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1000px){.kt-g{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-h{grid-template-columns:1fr}}
-@media (max-width:640px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-r{display:none}}
+@media (max-width:640px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-r,.kc .pc-top .dm+.dm{display:none}}
 
 /* Eğitim penceresi */
 .tr-res{margin:0;font:500 clamp(20px,1.7vw,26px)/1.22 var(--fd);letter-spacing:-.022em}
@@ -834,7 +836,8 @@ button{cursor:pointer}
 .tr-doc b{display:block;font:600 14.5px/1.25 var(--fb)}
 .tr-doc small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
 .mdg .pc{position:sticky;top:0}
-@media (max-width:760px){.mdg .pc{position:relative;aspect-ratio:4/3}}
+/* Dar ekranda pencerenin üstünde yalnız fotoğraf: kapaktaki yazı bu genişlikte yüzü örtüyordu, başlık hemen altında zaten yazıyor */
+@media (max-width:760px){.mdg .pc{position:relative;aspect-ratio:4/3}.mdg .pc-in,.mdg .pc-top,.mdg .pc::before,.mdg .pd-img .lt{display:none}.mdg .pc::after,.mdg .pd-img.ph::after{background:none}}
 @media (max-width:560px){.tr-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .lg-n{margin:16px 0 0;color:var(--mu);font-size:14px;line-height:1.5}
@@ -893,6 +896,8 @@ html.rv-on .rv:not(.rv-w){opacity:0;transform:translateY(28px);transition:opacit
 html.rv-on .rv.rv-in:not(.rv-w){opacity:1;transform:none}
 html.rv-on .rv-w .w>span{transition:transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0s) + var(--wi) * 55ms)}
 html.rv-on .rv-w:not(.rv-in) .w>span{transform:translateY(112%)}
+/* Telefonda 16 pikselden küçük yazılı kutuya dokununca sayfa kendiliğinden yakınlaşıyor (iPhone); dokunmatikte kutular 16 piksel */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -1199,8 +1204,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <h3 class="h3">Satışın Şifreleri</h3>
         <p>Satmaktan çok satın aldırmaya odaklı set: Sonucu Satmak, Önce Kendine Sat, Ethos, Logos, Pathos ve Kendini Satmak. Önce 17 dakikalık tanıtımı izle, sonra karar ver.</p>
         <ul class="ck"><li><svg aria-hidden="true"><use href="#i-k"/></svg>9,5 saat video ve 9,5 saat sesli anlatım</li><li><svg aria-hidden="true"><use href="#i-k"/></svg>13 koçluk videosu ve PDF eğitim notları</li><li><svg aria-hidden="true"><use href="#i-k"/></svg>İmzalı kitap, 5 iş günü içinde kargoda</li></ul>
-        <p class="vsl-f"><b class="vsl-fy" data-u="ss">9.797 TL</b><small>KDV dâhil</small></p>
-        <div class="vsl-cta"><a class="btn btn-k" href="odeme.html?urun=ss">Satın al</a><button class="btn btn-ok" type="button" data-open="m-apply">Ekip olarak başla</button></div>
+        <!--URETILEN:vsl--><div class="vsl-cta"><button class="btn btn-k" type="button" data-prod="ss">İncele</button><button class="btn btn-ok" type="button" data-open="m-apply">Ekip olarak başla</button></div><!--/URETILEN:vsl-->
       </div>
     </div>
     <div class="kt-h">
@@ -1277,7 +1281,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         </div>
         <form class="cmp" id="sorForm" autocomplete="off">
           <label class="sr" for="sorInput">Sorun</label>
-          <input id="sorInput" type="text" placeholder="Sorunu yaz..." maxlength="600">
+          <textarea id="sorInput" rows="1" placeholder="Sorunu yaz..." maxlength="600"></textarea>
           <button class="stop" id="sorStop" type="button" hidden aria-label="Durdur"><svg aria-hidden="true"><use href="#i-q"/></svg></button>
           <button class="send" type="submit" aria-label="Gönder"><svg aria-hidden="true"><use href="#i-u"/></svg></button>
         </form>
@@ -1292,7 +1296,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <div class="msgs" id="provaMsgs" aria-live="polite"></div>
         <form class="cmp" id="provaForm" autocomplete="off">
           <label class="sr" for="provaInput">Cevabın</label>
-          <input id="provaInput" type="text" placeholder="Danışman olarak cevap ver..." maxlength="600" disabled>
+          <textarea id="provaInput" rows="1" placeholder="Danışman olarak cevap ver..." maxlength="600"></textarea>
           <button class="stop" id="provaStop" type="button" hidden aria-label="Durdur"><svg aria-hidden="true"><use href="#i-q"/></svg></button>
           <button class="btn btn-ok btn-sm end" id="provaEnd" type="button" disabled>Bitir ve puanla</button>
           <button class="send" type="submit" aria-label="Gönder"><svg aria-hidden="true"><use href="#i-u"/></svg></button>
@@ -1384,11 +1388,11 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <span class="pd-n"><b>Satışın Şifreleri ile Sonucu Satmak</b><span>Kitap · İknanın 12 şifresi</span><em class="pd-p" data-u="kitap">Yakında satışta</em><i>İncele<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="ss" data-cat="online">
-        <span class="pd-img ph" style="--pos:50% 26%"><img loading="lazy" decoding="async" src="img/hero-armsup.webp" alt=""><span class="badge">Çok satan</span><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="s" style="font-size:44px;font-size:15cqi">Satışın</span><span class="c" style="font-size:54px;font-size:18.5cqi">ŞİFRELERİ</span></span></span>
-        <span class="pd-n"><b>Satışın Şifreleri</b><span>Online eğitim seti · 9,5 saat</span><em class="pd-p" data-u="ss">9.797 TL</em><i>İncele<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
+        <span class="pd-img ph" style="--pos:50% 0%"><img loading="lazy" decoding="async" src="img/foto/set-ss.webp" alt=""><span class="badge">Çok satan</span><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="s" style="font-size:44px;font-size:15cqi">Satışın</span><span class="c" style="font-size:54px;font-size:18.5cqi">ŞİFRELERİ</span></span></span>
+        <span class="pd-n"><b>Satışın Şifreleri</b><span>Online eğitim seti · 9,5 saat</span><em class="pd-p" data-u="ss">Yakında satışta</em><i>İncele<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="gus" data-cat="online">
-        <span class="pd-img ph dim" style="--pos:30% 50%"><img loading="lazy" decoding="async" src="img/banner.webp" alt=""><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="w" style="font-size:14px;font-size:5cqi">GAYRİMENKULÜN</span><span class="c" style="font-size:86px;font-size:30cqi">USTA</span><span class="s" style="font-size:38px;font-size:13cqi">Satışçıları</span></span></span>
+        <span class="pd-img ph" style="--pos:50% 0%"><img loading="lazy" decoding="async" src="img/foto/set-gus.webp" alt=""><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="w" style="font-size:14px;font-size:5cqi">GAYRİMENKULÜN</span><span class="c" style="font-size:86px;font-size:30cqi">USTA</span><span class="s" style="font-size:38px;font-size:13cqi">Satışçıları</span></span></span>
         <span class="pd-n"><b>Gayrimenkulün Usta Satışçıları</b><span>Online eğitim seti · 6 röportaj</span><em class="pd-p" data-u="gus">9.797 TL</em><i>İncele<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="akademi" data-cat="akademi">
@@ -1746,7 +1750,7 @@ var PROGS={
 function fillCk(ul,arr){ul.replaceChildren();arr.forEach(function(x){var li=el('li');li.append(ico('i-k',18),document.createTextNode(x));ul.append(li);});}
 function openProg(k){var p=PROGS[k];if(!p)return;var im=$('#mp-img');im.src=p.img;im.style.objectPosition=p.pos;$('#mp-k').textContent=p.k;$('#mp-t').textContent=p.t;$('#mp-d').textContent=p.d;fillCk($('#mp-ul'),p.ul);$('#mp-cta').setAttribute('data-corp',p.topic);openModal('m-prog');}
 var EPS=[['Ayça Aral','Paylaşım Şampiyonu Olmanın Sırları','50 dk'],['Ulvi Kocailik','Ticari Gayrimenkulde Başarının Sırları','1 saat'],['Can Alisbah','Cesur Gayrimenkul Danışmanlığı','56 dk'],['Erhan Vardar','Kapalı Bölge Uzmanlığı ile Başarıda Süreklilik',''],['Evren Topal','İlişki Kurma ve Dijital Pazarlama Ustalığı',''],['Evrim Kırmızıtaş','Büyük İşler İçin Büyük Düşünmek','']];
-/*URETILEN:fiyat*/var FIYAT={"ss":{"f":9797,"t":"9.797 TL"},"gus":{"f":9797,"t":"9.797 TL"},"kitap":null};/*/URETILEN:fiyat*/
+/*URETILEN:fiyat*/var FIYAT={"ss":null,"gus":{"f":9797,"t":"9.797 TL"},"kitap":null};/*/URETILEN:fiyat*/
 var PROD={
   kitap:{k:'Kitap',t:'Satışın Şifreleri ile Sonucu Satmak',d:'İçgüdüsel, mantıksal ve duygusal iknanın 12 şifresi. Satmaktan çok satın aldırmak üzerine, sahada denenmiş ve keyifle okunan bir satış kitabı.',ul:['İmzalı kitap','Satışın Şifreleri online setiyle birlikte gelir'],q:[['Bu kitap satış şampiyonu olmak isteyenler için yazılmış.','Hasan Can','Dünya Gayrimenkul Şampiyonu, RE/MAX'],['Satış konusunda en iyisi olmak istiyorsanız sadece çalışmak yeterli değil. Fark yaratan detaylarla satışta başarının sırlarını öğrenmek istiyorsanız elinizdeki eğlenceli kitabı okuyun derim.','Bülent Diker','Türkiye Satış Birincisi Ekibin Lideri, Borusan Oto']],c1:'Satın al',c2:null},
   ss:{k:'Online eğitim seti',t:'Satışın Şifreleri',d:'Satmaktan çok satın aldırmaya odaklı set. Sonucu Satmak, Önce Kendine Sat, Ethos, Logos, Pathos ve Kendini Satmak bölümleri.',ul:['9,5 saat video anlatım','9,5 saat sesli anlatım','13 koçluk videosu','PDF eğitim notları ve imzalı kitap'],c1:'Hemen başla',c2:'Ekip olarak başla'},
@@ -1837,7 +1841,7 @@ function evRow(ev,past){
 var samplePromise=(window.claude&&typeof window.claude.use==='function')?window.claude.use('sample').then(function(s){return s||null;},function(){return null;}):Promise.resolve(null);
 var sampleOff=false,statusEl=$('#aiStatus');
 function setStatus(mode){statusEl.dataset.mode=mode;statusEl.querySelector('span').textContent=mode==='live'?'Canlı':(mode==='demo'?'Örnek mod':'Bağlanıyor');}
-samplePromise.then(function(s){setStatus(s?'live':'demo');});
+samplePromise.then(function(s){setStatus(s?'live':'demo');if(!s&&provaBekle)resetProva();});
 function getSample(){if(sampleOff)return Promise.resolve(null);return samplePromise.then(function(s){return s||null;});}
 var OFF={not_granted:1,sampling_disabled:1,not_declared:1,capability_disabled:1,capability_removed:1};
 function errText(code){switch(code){
@@ -1871,29 +1875,43 @@ Kurallar:
 - Emlak satışı dışındaki konularda kapsam dışı olduğunu tek cümleyle söyle.
 - Başlık, emoji, tablo ve uzun tire kullanma.`;
 
-function addMsg(list,who,text,label){var row=el('div','msg '+who);if(label)row.append(el('div','msg-l',label));var b=el('div','bub');row.append(b);list.append(row);if(text)renderText(b,text);list.scrollTop=list.scrollHeight;return b;}
+/* Son mesaj görünsün; konuşma alanından uzunsa başından başlasın */
+function kaydir(list,row){var alt=list.scrollHeight-list.clientHeight,ust=row?list.scrollTop+row.getBoundingClientRect().top-list.getBoundingClientRect().top-14:alt;list.scrollTop=Math.max(0,Math.min(alt,ust));}
+function addMsg(list,who,text,label){var row=el('div','msg '+who);if(label)row.append(el('div','msg-l',label));var b=el('div','bub');row.append(b);list.append(row);if(text)renderText(b,text);kaydir(list,row);return b;}
+/* Yazma kutusu: yazı uzadıkça büyür. Fareyle kullanılan cihazda Enter gönderir, Shift+Enter satır açar; telefonda Enter satır açar, gönderme düğmeyle. */
+var FARE=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+function kutuBoyu(t){if(!t.offsetParent)return;t.style.height='auto';var h=t.scrollHeight+2;t.style.height=Math.min(h,190)+'px';t.style.overflowY=h>190?'auto':'hidden';}
+function kutuBosalt(t){t.value='';t.style.height='';t.style.overflowY='';}
+function yazmaKutusu(t,form,gonder){
+  t.addEventListener('input',function(){kutuBoyu(t);});
+  t.addEventListener('keydown',function(e){if(e.key==='Enter'&&FARE&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}});
+  /* düğmeye basınca telefonun klavyesi kapanmasın */
+  gonder.addEventListener('mousedown',function(e){e.preventDefault();});
+}
 function isRel(t){return t.toLocaleLowerCase('tr').indexOf('ilgili bölüm')===0;}
 function renderText(b,text){
   b.classList.remove('thinking');b.replaceChildren();
   var clean=String(text).replace(/\*\*/g,'').replace(/\s*[—–]\s*/g,', ').trim();
   clean.split(/\n+/).forEach(function(line){var t=line.trim();if(!t)return;var e;if(isRel(t)){e=el('div','rel',t);}else if(/^[-•*]\s+/.test(t)){e=el('div','li',t.replace(/^[-•*]\s+/,''));}else{e=el('p',null,t);}b.append(e);});
-  var list=b.closest('.msgs');if(list)list.scrollTop=list.scrollHeight;
+  var list=b.closest('.msgs');if(list)kaydir(list,b.closest('.msg'));
 }
 function thinking(b,label){b.classList.add('thinking');b.replaceChildren();var s=el('span','dots');s.setAttribute('role','status');s.setAttribute('aria-label',label||'Düşünüyor');for(var i=0;i<3;i++)s.append(el('i'));b.append(s);}
 function noteIn(b,msg){b.append(el('div','err',msg));}
-function exTag(b,txt){b.prepend(el('span','ex',txt));}
+function exTag(b,txt){b.prepend(el('span','ex',txt));var list=b.closest('.msgs');if(list)kaydir(list,b.closest('.msg'));}
 
 /* ----- Barış'a sor ----- */
 var FALLBACK_SOR=[
-  {k:'komisyon',a:'Komisyonu savunma, sonucu konuş. Ev sahibinin derdi yüzde değil; eline geçecek para ve satışın süresi. Önce sor: "Sizin için başarılı bir satış nasıl görünüyor, hangi fiyata ve ne kadar sürede?"\nCevabı aldıktan sonra planını o sonuca bağla: "Komisyonu konuşalım ama önce şunu konuşalım: bu evi doğru alıcıya, doğru fiyata, en kısa sürede nasıl satarız? Planım bu sonucu getirmiyorsa komisyonun hiçbir anlamı yok."\nİndirimle başlarsan değerini de indirirsin.\nİlgili bölüm: Satışın Şifreleri, Sonucu Satmak'},
-  {k:'emlakçıya',a:'Üç emlakçı, ev sahibinin aklındaki "ne kadar çok vitrin o kadar iyi" düşüncesi. Onu yanlış çıkarmaya çalışma, önce sor: "Üç ofise vereli kaç ciddi alıcı geldi?"\nSonra mantığı göster: aynı ev üç farklı fiyatla ilanda, alıcı pazarlık payı görüyor. "Tek yetkiyle size haftalık rapor, net bir pazarlama planı ve ilk 30 günde ölçülebilir hareket sözü veriyorum. Olmazsa yetkiyi geri alırsınız."\nGüveni söz değil, plan kurar.\nİlgili bölüm: Satışın Şifreleri, Logos'},
-  {k:'eşimle',a:'"Eşimle konuşayım" çoğu zaman "kafamda bir soru kaldı" demek. Hemen bırakma, nazikçe aç: "Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur; fiyat mı, konum mu, başka bir şey mi?"\nAsıl itiraz çıkınca onu cevapla. Sonra bir sonraki adımı netleştir: "Yarın akşam eşinizle birlikte bir kez daha gelelim mi? Yedi mi uygun, sekiz mi?"\nKararı sen vermiyorsun, kararı kolaylaştırıyorsun.\nİlgili bölüm: Satışın Şifreleri, Pathos'},
-  {k:'güven',a:'İlk telefonda güven, ne kadar konuştuğunla değil ne kadar dinlediğinle kurulur. İlk 30 saniyede kim olduğunu ve neden aradığını net söyle, sonra soruya geç: "Evinizi satma kararınızı tetikleyen ne oldu?"\nCevabı not al, kendi cümlenle geri söyle. Bölgendeki gerçek bir satıştan kısa bir örnek ver, rakam uydurma.\nGörüşmeyi tek bir net adımla bitir: "Perşembe 11’de evi görmeye gelebilir miyim?"\nİlgili bölüm: Satışın Şifreleri, Ethos'}
+  {k:/komisyon|hizmet bedel|indirim|yüzde/g,a:'Komisyonu savunma, sonucu konuş. Ev sahibinin derdi yüzde değil; eline geçecek para ve satışın süresi. Önce sor: "Sizin için başarılı bir satış nasıl görünüyor, hangi fiyata ve ne kadar sürede?"\nCevabı aldıktan sonra planını o sonuca bağla: "Komisyonu konuşalım ama önce şunu konuşalım: bu evi doğru alıcıya, doğru fiyata, en kısa sürede nasıl satarız? Planım bu sonucu getirmiyorsa komisyonun hiçbir anlamı yok."\nİndirimle başlarsan değerini de indirirsin.\nİlgili bölüm: Satışın Şifreleri, Sonucu Satmak'},
+  {k:/emlakçı|tek yetki|yetki|sözleşme|başka ofis|üç ofis/g,a:'Üç emlakçı, ev sahibinin aklındaki "ne kadar çok vitrin o kadar iyi" düşüncesi. Onu yanlış çıkarmaya çalışma, önce sor: "Üç ofise vereli kaç ciddi alıcı geldi?"\nSonra mantığı göster: aynı ev üç farklı fiyatla ilanda, alıcı pazarlık payı görüyor. "Tek yetkiyle size haftalık rapor, net bir pazarlama planı ve ilk 30 günde ölçülebilir hareket sözü veriyorum. Olmazsa yetkiyi geri alırsınız."\nGüveni söz değil, plan kurar.\nİlgili bölüm: Satışın Şifreleri, Logos'},
+  {k:/eşim|eşiyle|düşün|döneceğ|kararsız|karar ver/g,a:'"Eşimle konuşayım" çoğu zaman "kafamda bir soru kaldı" demek. Hemen bırakma, nazikçe aç: "Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur; fiyat mı, konum mu, başka bir şey mi?"\nAsıl itiraz çıkınca onu cevapla. Sonra bir sonraki adımı netleştir: "Yarın akşam eşinizle birlikte bir kez daha gelelim mi? Yedi mi uygun, sekiz mi?"\nKararı sen vermiyorsun, kararı kolaylaştırıyorsun.\nİlgili bölüm: Satışın Şifreleri, Pathos'},
+  {k:/güven|telefon|ilk arama|randevu/g,a:'İlk telefonda güven, ne kadar konuştuğunla değil ne kadar dinlediğinle kurulur. İlk 30 saniyede kim olduğunu ve neden aradığını net söyle, sonra soruya geç: "Evinizi satma kararınızı tetikleyen ne oldu?"\nCevabı not al, kendi cümlenle geri söyle. Bölgendeki gerçek bir satıştan kısa bir örnek ver, rakam uydurma.\nGörüşmeyi tek bir net adımla bitir: "Perşembe 11’de evi görmeye gelebilir miyim?"\nİlgili bölüm: Satışın Şifreleri, Ethos'},
+  {k:/fiyat|pahalı|emsal|değerleme|yüksek isti/g,a:'Kendi fikrini değil, piyasanın fikrini konuş. Önce analizi nasıl yaptığını söyle: "Evinizin aynısı yok ama rakipleri var; evinize bakan alıcı bu evlere de bakacak."\nSatışta olan, satılamayan ve satılmış evleri yorum katmadan göster. "Başkası daha yükseğe satarım dedi" derse: "Evinizi emlakçılar değil, bu bölgenin alıcıları alacak."\nPortföyü almak için yüksek fiyatı kabul etme.\nİlgili bölüm: Satışın Şifreleri, Logos'}
 ];
 var sorList=$('#sorMsgs'),sorForm=$('#sorForm'),sorInput=$('#sorInput'),sorStop=$('#sorStop'),sorSend=sorForm.querySelector('button[type=submit]');
 var sorTurns=[],sorCtl=null,sorBusy=false;
 function setSorBusy(on){sorBusy=on;sorSend.hidden=on;sorStop.hidden=!on;$$('#sorChips button').forEach(function(c){c.disabled=on;});}
-function fallbackSor(b,q){var low=q.toLocaleLowerCase('tr'),hit=null;FALLBACK_SOR.forEach(function(f){if(!hit&&low.indexOf(f.k)>-1)hit=f;});if(hit){renderText(b,hit.a);exTag(b,'Örnek cevap');}else{renderText(b,'Bu görünümde canlı yapay zekâ kapalı. Aşağıdaki hazır sorulardan birini seçersen örnek cevabı gösteririm. Canlı denemek için sayfayı Claude içinde aç.');exTag(b,'Örnek mod');}}
+/* Örnek mod: sorudaki kelimelere en çok uyan hazır cevap */
+function fallbackSor(b,q){var low=q.toLocaleLowerCase('tr'),hit=null,en=0;FALLBACK_SOR.forEach(function(f){var n=(low.match(f.k)||[]).length;if(n>en){en=n;hit=f;}});if(hit){renderText(b,hit.a);exTag(b,'Örnek cevap');}else{renderText(b,'Bu soru için hazır bir örnek cevabım yok. Burada komisyon, tek yetki, fiyat, kararsız alıcı ve ilk telefon konularında örnek gösterebiliyorum.\nMasterclass Akademi’de Barış AI kendi sorularını da cevaplayacak.');exTag(b,'Örnek mod');}}
 function ask(q){
   if(sorBusy)return;
   addMsg(sorList,'me',q);
@@ -1914,16 +1932,25 @@ function ask(q){
     }).then(function(){setSorBusy(false);sorCtl=null;});
   });
 }
-sorForm.addEventListener('submit',function(e){e.preventDefault();var q=sorInput.value.trim();if(!q||sorBusy)return;sorInput.value='';ask(q);});
+yazmaKutusu(sorInput,sorForm,sorSend);
+sorForm.addEventListener('submit',function(e){e.preventDefault();var q=sorInput.value.trim();if(!q||sorBusy)return;kutuBosalt(sorInput);ask(q);});
 $$('#sorChips button').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent.trim());});});
 sorStop.addEventListener('click',function(){if(sorCtl)sorCtl.abort();});
 
 /* ----- Prova ----- */
 var SCEN={
-  komisyon:{ad:'Komisyonu düşür diyen ev sahibi',kisi:'Ayten Hanım',rol:`Ayten Hanım. Kadıköy'de 3+1 dairesini satmak isteyen, 55 yaşında, pratik ve pazarlıkçı bir ev sahibi.`,durum:`Danışmanla ilk yüz yüze görüşme. Başka bir ofis daha düşük komisyon teklif etmiş, komisyonu yüksek buluyor.`},
-  tekyetki:{ad:'Evi üç emlakçıya veren ev sahibi',kisi:'Murat Bey',rol:`Murat Bey. Ataşehir'de 2+1 dairesini aynı anda üç emlakçıya vermiş, 48 yaşında, işi yoğun ve aceleci bir ev sahibi.`,durum:`Danışman onu tek yetki istemek için aradı. Murat Bey ne kadar çok emlakçı o kadar iyi diye düşünüyor.`},
-  fiyat:{ad:'Fiyatı yüksek isteyen ev sahibi',kisi:'Selin Hanım',rol:`Selin Hanım. Çocukluğunun geçtiği müstakil evi satan, eviyle duygusal bağı güçlü, 42 yaşında bir ev sahibi.`,durum:`Değerleme görüşmesi. Selin Hanım bölgedeki emsallerin belirgin şekilde üstünde bir fiyat istiyor ve bunu evin hatıralarıyla savunuyor.`},
-  kararsiz:{ad:'"Eşimle konuşayım" diyen alıcı',kisi:'Kerem Bey',rol:`Kerem Bey. Evi beğenmiş ama karar vermekte zorlanan, 35 yaşında, temkinli bir alıcı.`,durum:`İkinci gösterimden sonra ofiste konuşuyorlar. Kerem Bey "eşimle konuşup döneceğim" diyerek görüşmeyi bitirmek istiyor.`}
+  komisyon:{ad:'Komisyonu düşür diyen ev sahibi',kisi:'Ayten Hanım',rol:`Ayten Hanım. Kadıköy'de 3+1 dairesini satmak isteyen, 55 yaşında, pratik ve pazarlıkçı bir ev sahibi.`,durum:`Danışmanla ilk yüz yüze görüşme. Başka bir ofis daha düşük komisyon teklif etmiş, komisyonu yüksek buluyor.`,
+    ac:['Bakın, açık konuşayım. Karşı sokaktaki ofis daha düşük komisyonla satarım dedi. Siz neden daha fazlasını istiyorsunuz?',['Bayramdan önce satılsın istiyorum, oğlumun düğünü var. Fiyat da konuştuğumuz rakamın altına düşmesin.','Güzel konuşuyorsunuz ama diğer ofis de aynı şeyleri söyledi. Farkınız ne?'],['Peki beni ne sıklıkla bilgilendireceksiniz? Geçen sefer haftalarca ses çıkmadı.','Yine de biraz indirim yaparsanız size veririm.'],'Peki, anladım. Ne zaman başlıyoruz, ne imzalıyoruz?'],
+    oc:'Aynı bedeli alsaydım neden öbür ofisi değil de beni tercih ederdiniz?',bo:'Sonucu Satmak'},
+  tekyetki:{ad:'Evi üç emlakçıya veren ev sahibi',kisi:'Murat Bey',rol:`Murat Bey. Ataşehir'de 2+1 dairesini aynı anda üç emlakçıya vermiş, 48 yaşında, işi yoğun ve aceleci bir ev sahibi.`,durum:`Danışman onu tek yetki istemek için aradı. Murat Bey ne kadar çok emlakçı o kadar iyi diye düşünüyor.`,
+    ac:['Evimi üç ofise verdim zaten. Ne kadar çok emlakçı, o kadar çok alıcı. Size neden tek yetki vereyim?',['Üç haftadır ilanda. Arayan çok ama ciddi kimse gelmedi açıkçası.','Herkes böyle söylüyor. Ben riske girmek istemem.'],['Bir ay içinde sonuç görmezsem ne olacak?','Diğer ofisler de çalışıyor. Sizin farkınız ne?'],'Tamam, sözleşmeye bir bakalım. Ne zaman gelirsiniz?'],
+    oc:'Elinizde ikisi yetkisiz, biri sözleşmeli üç ev olsa zamanınızı önce hangisine ayırırdınız?',bo:'Logos'},
+  fiyat:{ad:'Fiyatı yüksek isteyen ev sahibi',kisi:'Selin Hanım',rol:`Selin Hanım. Çocukluğunun geçtiği müstakil evi satan, eviyle duygusal bağı güçlü, 42 yaşında bir ev sahibi.`,durum:`Değerleme görüşmesi. Selin Hanım bölgedeki emsallerin belirgin şekilde üstünde bir fiyat istiyor ve bunu evin hatıralarıyla savunuyor.`,
+    ac:['Bu evde çocukluğum geçti. Bölgedeki diğer evlerle kıyaslanamaz, bu fiyatın altına inmem.',['Yaz gelmeden satmak istiyorum, başka şehre taşınacağım.','Başka bir ofis bu fiyattan satarım dedi. Siz satamaz mısınız?'],['Peki, ama ilk ay benim fiyatımla denesek olmaz mı?','Bence siz bu evin değerini anlamıyorsunuz.'],'Tamam, birlikte bakalım. Ne zaman gelirsiniz?'],
+    oc:'Evinizin aynısı yok ama rakipleri var. Son satılan evlere birlikte bakalım, fiyata siz karar verin.',bo:'Logos'},
+  kararsiz:{ad:'"Eşimle konuşayım" diyen alıcı',kisi:'Kerem Bey',rol:`Kerem Bey. Evi beğenmiş ama karar vermekte zorlanan, 35 yaşında, temkinli bir alıcı.`,durum:`İkinci gösterimden sonra ofiste konuşuyorlar. Kerem Bey "eşimle konuşup döneceğim" diyerek görüşmeyi bitirmek istiyor.`,
+    ac:['Ev güzel, beğendim ama eşimle konuşup size dönerim.',['Açıkçası fiyat biraz zorluyor, eşim de oradan soracak.','Anlıyorum ama acele etmek istemiyoruz.'],['Yarın akşam eşimle birlikte bir kez daha bakabilir miyiz?','Biz yine de bir düşünelim.'],'Tamam, o zaman yarın görüşelim.'],
+    oc:'Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur?',bo:'Pathos'}
 };
 function provaRules(sc){return `Bir emlak satış provası yapıyoruz. Sen müşteriyi oynuyorsun, karşındaki kişi bir emlak danışmanı.
 
@@ -1949,55 +1976,76 @@ Sadece şu biçimde tek bir JSON nesnesi döndür:
 {"puan": 0 ile 100 arası tam sayı, "ozet": "tek cümle", "guclu": ["en fazla 2 kısa madde"], "gelistir": ["en fazla 2 kısa madde"], "ornek_cumle": "danışmanın bir dahaki sefere söyleyebileceği tek cümle", "ilgili_bolum": "Sonucu Satmak, Önce Kendine Sat, Ethos, Logos, Pathos ya da Kendini Satmak"}
 
 Türkçe yaz, danışmana "sen" diye hitap et, uzun tire kullanma. Danışman çok az konuştuysa bunu söyle ve puanı düşük tut.`;}
-var FALLBACK_PROVA=[
-  ['ai','Bakın, açık konuşayım. Karşı sokaktaki ofis daha düşük komisyonla satarım dedi. Siz neden daha fazlasını istiyorsunuz?'],
-  ['me','Çok yerinde bir soru Ayten Hanım. Komisyona geçmeden şunu sorabilir miyim: bu satış sizin için ne zaman ve hangi rakamla başarılı olur?'],
-  ['ai','Bayramdan önce satılsın istiyorum, oğlumun düğünü var. Fiyat da konuştuğumuz rakamın altına düşmesin.'],
-  ['me','O zaman benim işim bayramdan önce o rakamı size getirmek. Size haftalık rapor, net bir fiyat stratejisi ve ilk iki haftanın gösterim takvimini sunuyorum. Komisyon bu sonucun karşılığı.'],
-  ['ai','Haftalık rapor dediğiniz ne olacak, bir örnek gösterebilir misiniz?']
-];
-var FALLBACK_SCORE={puan:78,ozet:'İtirazı sonuca bağladın, müşterinin asıl isteğini ortaya çıkardın.',guclu:['Komisyona girmeden müşterinin hedefini sordun.','Teklifini somut bir planla destekledin.'],gelistir:['Bayram tarihinden geriye doğru takvim kurmadın.','Bir sonraki adımı, yani imza ya da ziyaret gününü önermedin.'],ornek_cumle:'Yarın 11’de rapor örneğiyle gelip yetki sözleşmesini birlikte okuyalım mı?',ilgili_bolum:'Sonucu Satmak'};
+/* Örnek prova: canlı yapay zekâ yokken müşteri hazır cümlelerle konuşur. Puan, cevaplardaki işaretlere bakan kaba bir ölçüdür. */
+var ISARET={deger:/sonuç|değer|plan|rapor|hedef|strateji|pazarlama|emsal|analiz|takvim|sunum|alıcı/,adim:/yarın|bugün|pazartesi|salı|çarşamba|perşembe|cuma|hafta|saat|randevu|imza|sözleşme|görüşelim|gelelim|geleyim|buluşalım|başlayalım|göndereyim|arayayım/,kaygi:/anlıyorum|çok doğal|haklısınız|yerinde bir|anlaşılır|çok normal|en doğal|elbette|tabii/,indirim:/indirim yap|düşürür|düşürebilir|düşürelim|ineriz|inerim|inebilir|yarı yarıya/};
+function ornekPuan(){
+  var sc=SCEN[provaKey],low=provaTurns.filter(function(t){return t.role==='user';}).map(function(t){return t.content;}).join(' ').toLocaleLowerCase('tr');
+  var kel=low.split(/\s+/).filter(Boolean).length,s=/\?/.test(low),v=ISARET.deger.test(low),a=ISARET.adim.test(low),k=ISARET.kaygi.test(low),ind=ISARET.indirim.test(low);
+  var p=28+Math.min(kel,90)/90*14+(s?16:0)+(v?14:0)+(a?15:0)+(k?11:0)-(ind?18:0),g=[],e=[];
+  if(kel<12)p=Math.min(p,42);if(ind)p=Math.min(p,52);p=Math.max(20,Math.min(96,Math.round(p)));
+  if(ind)e.push('İndirimle başlama, önce değeri anlat.');
+  if(kel<12)e.push('Cevapların kısa kaldı, iki üç cümleyle aç.');
+  if(s)g.push('Soru sorup müşterinin asıl isteğini açtın.');else e.push('Önce bir soru sor: müşterinin hedefi ve kaygısı ne?');
+  if(a)g.push('Görüşmeyi net bir sonraki adıma bağladın.');else e.push('Görüşmeyi tarihli bir sonraki adımla bitir.');
+  if(v)g.push('Cevabını sonuca ve somut bir plana bağladın.');else e.push('Cevabını somut bir plana ya da sonuca bağla.');
+  if(k)g.push('Kaygıyı kabul ettin, savunmaya geçmedin.');else e.push('Önce kaygıyı kabul et, sonra cevap ver.');
+  return {puan:p,ozet:p>=75?'İtirazı karşıladın, müşteriyi bir sonraki adıma taşıdın.':p>=55?'İyi bir başlangıç, eksik kalan birkaç nokta var.':'Müşteri henüz ikna olmadı. Önce dinle, sonra sonucu konuş.',guclu:g.slice(0,2),gelistir:e.slice(0,2),ornek_cumle:sc.oc,ilgili_bolum:sc.bo};
+}
 var pList=$('#provaMsgs'),pForm=$('#provaForm'),pInput=$('#provaInput'),pStop=$('#provaStop'),pEnd=$('#provaEnd'),pSend=pForm.querySelector('button[type=submit]');
-var provaKey='komisyon',provaTurns=[],provaCtl=null,provaBusy=false,provaLive=false;
+/* provaBekle: başlamadı · provaLive: konuşma sürüyor · ikisi de değilse puanlandı. provaNo: yeni provada eski zamanlayıcılar çalışmasın. */
+var provaKey='komisyon',provaTurns=[],provaCtl=null,provaBusy=false,provaLive=false,provaBekle=true,provaOrnek=false,provaAdim=0,provaNo=0;
 function updateEnd(){var mine=provaTurns.filter(function(t){return t.role==='user';}).length;pEnd.disabled=provaBusy||!provaLive||mine<2;}
-function setProvaBusy(on){provaBusy=on;pSend.disabled=on||!provaLive;pSend.hidden=on;pStop.hidden=!on;pInput.disabled=on||!provaLive;$$('#scenChips button').forEach(function(c){c.disabled=on;});updateEnd();}
+/* Müşteri cevap verirken kutu kapanmaz: yazmaya devam edilir, yalnız gönderme bekler */
+function setProvaBusy(on){var dur=on&&!provaOrnek;provaBusy=on;pSend.disabled=on||!provaLive;pSend.hidden=dur;pStop.hidden=!dur;pInput.disabled=!on&&!provaLive&&!provaBekle;$$('#scenChips button').forEach(function(c){c.disabled=on;});updateEnd();}
 function markScen(k){provaKey=k;$$('#scenChips button').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.s===k));});}
 function selectScen(k){markScen(k);resetProva();}
 function resetProva(){
   if(provaCtl)provaCtl.abort();
-  provaTurns=[];provaLive=false;pList.replaceChildren();
+  provaNo++;provaTurns=[];provaLive=false;provaBekle=true;provaOrnek=statusEl.dataset.mode==='demo';provaAdim=0;kutuBosalt(pInput);pList.replaceChildren();
   var sc=SCEN[provaKey],box=el('div','pv-in');
   var btn=el('button','btn btn-k btn-sm','Provayı başlat');btn.type='button';btn.addEventListener('click',startProva);
-  box.append(el('span','who',sc.kisi+' · yapay zekâ müşteriyi oynuyor'),el('h3',null,sc.ad),el('p',null,sc.durum+' Sen danışmansın. En az iki cevap ver, sonra “Bitir ve puanla” de.'),btn);
+  box.append(el('span','who',sc.kisi+(provaOrnek?' · örnek prova':' · yapay zekâ müşteriyi oynuyor')),el('h3',null,sc.ad),el('p',null,sc.durum+' Sen danışmansın. En az iki cevap ver, sonra “Bitir ve puanla” de.'),btn);
   pList.append(box);setProvaBusy(false);
 }
 function startProva(){
-  if(provaBusy)return;
-  pList.replaceChildren();provaTurns=[];
+  if(provaBusy||provaLive)return;
+  provaBekle=false;pList.replaceChildren();provaTurns=[];
   var sc=SCEN[provaKey];
   var b=addMsg(pList,'ai','',sc.kisi+' · müşteri');thinking(b,'Müşteri hazırlanıyor');
   setProvaBusy(true);
   getSample().then(function(s){
-    if(!s){setTimeout(function(){b.closest('.msg').remove();playFallbackProva();},550);return;}
+    if(!s){ornekBasla(b);return;}
     provaCtl=new AbortController();
     s([{role:'user',content:provaRules(sc)}],{cache:false,signal:provaCtl.signal,modelTier:'quick',onText:function(u){renderText(b,u.text);}}).then(function(r){
       renderText(b,r.text);provaTurns.push({role:'assistant',content:r.text});provaLive=true;
-    },function(e){var res=handleErr(e);if(res==='off'){b.closest('.msg').remove();playFallbackProva();return;}b.replaceChildren();noteIn(b,res==='cancelled'?'Prova durduruldu.':errText(res));}).then(function(){provaCtl=null;setProvaBusy(false);if(provaLive)pInput.focus();});
+    },function(e){var res=handleErr(e);if(res==='off'){ornekBasla(b,true);return;}b.replaceChildren();noteIn(b,res==='cancelled'?'Prova durduruldu.':errText(res));}).then(function(){provaCtl=null;setProvaBusy(false);if(provaLive)pInput.focus();});
   });
 }
-function playFallbackProva(){
-  markScen('komisyon');pList.replaceChildren();
-  FALLBACK_PROVA.forEach(function(m){addMsg(pList,m[0],m[1],m[0]==='ai'?'Ayten Hanım · müşteri':'Danışman');});
-  var first=pList.querySelector('.bub');if(first)exTag(first,'Örnek prova');
-  showScore(FALLBACK_SCORE,true);provaLive=false;setProvaBusy(false);
+function ornekSoz(b,soru){var a=SCEN[provaKey].ac[provaAdim],s=typeof a==='string'?a:a[soru?0:1];renderText(b,s);provaTurns.push({role:'assistant',content:s});provaAdim++;}
+function ornekBasla(b,hemen){
+  var no=provaNo;provaOrnek=true;
+  function ac(){if(no!==provaNo)return;ornekSoz(b,false);exTag(b,'Örnek prova');provaLive=true;setProvaBusy(false);if(FARE)pInput.focus();}
+  if(hemen)ac();else setTimeout(ac,700);
 }
+function ornekCevap(b,msg){
+  var no=provaNo;
+  if(provaAdim>=SCEN[provaKey].ac.length){b.closest('.msg').remove();setProvaBusy(false);puanla();return;}
+  setTimeout(function(){
+    if(no!==provaNo)return;ornekSoz(b,/\?/.test(msg));setProvaBusy(false);
+    if(provaAdim>=SCEN[provaKey].ac.length){var n=el('p','bitis','Görüşme burada bitiyor. Son sözünü yaz ya da “Bitir ve puanla” de.');pList.append(n);kaydir(pList,n);}
+    if(FARE)pInput.focus();
+  },900);
+}
+yazmaKutusu(pInput,pForm,pSend);
+/* Kutuya dokunmak provayı başlatır */
+pInput.addEventListener('focus',function(){if(provaBekle)startProva();});
 pForm.addEventListener('submit',function(e){
-  e.preventDefault();if(provaBusy||!provaLive)return;var msg=pInput.value.trim();if(!msg)return;pInput.value='';
+  e.preventDefault();if(provaBusy||!provaLive)return;var msg=pInput.value.trim();if(!msg)return;kutuBosalt(pInput);
   addMsg(pList,'me',msg,'Sen · danışman');provaTurns.push({role:'user',content:msg});
   var sc=SCEN[provaKey];var b=addMsg(pList,'ai','',sc.kisi+' · müşteri');thinking(b,'Müşteri düşünüyor');
   setProvaBusy(true);
   getSample().then(function(s){
-    if(!s){b.closest('.msg').remove();setProvaBusy(false);return;}
+    if(!s){ornekCevap(b,msg);return;}
     provaCtl=new AbortController();
     var input=[{role:'user',content:provaRules(sc)}].concat(provaTurns.slice(-16));
     if(input[1]&&input[1].role==='user')input.splice(1,0,{role:'assistant',content:'(Görüşme devam ediyor.)'});
@@ -2016,25 +2064,26 @@ function showScore(d,example){
   var top=el('div','sc-top'),ring=el('div','ring'),pv=clampInt(d.puan);ring.style.setProperty('--p',pv);ring.append(el('b',null,String(pv)));
   var tx=el('div');tx.append(el('h4',null,'Prova puanın'),el('p',null,String(d.ozet||'')));top.append(ring,tx);card.append(top);
   var cols=el('div','sc-cols');
-  [['g','Güçlü yönlerin',strArr(d.guclu)],['d','Geliştir',strArr(d.gelistir)]].forEach(function(c){var box=el('div',c[0]);var ul=el('ul');c[2].forEach(function(x){ul.append(el('li',null,x));});box.append(el('h5',null,c[1]),ul);cols.append(box);});
-  card.append(cols);
+  [['g','Güçlü yönlerin',strArr(d.guclu)],['d','Geliştir',strArr(d.gelistir)]].forEach(function(c){if(!c[2].length)return;var box=el('div',c[0]);var ul=el('ul');c[2].forEach(function(x){ul.append(el('li',null,x));});box.append(el('h5',null,c[1]),ul);cols.append(box);});
+  if(cols.children.length===1)cols.classList.add('tek');if(cols.children.length)card.append(cols);
   if(d.ornek_cumle){var tr=el('div','sc-try');tr.append(el('b',null,'Bir dahaki sefere şunu dene'),el('span',null,'“'+String(d.ornek_cumle).replace(/^["“]|["”]$/g,'')+'”'));card.append(tr);}
   var foot=el('div','sc-f');
   if(d.ilgili_bolum)foot.append(el('span','rel-c','İlgili bölüm: '+String(d.ilgili_bolum)));
   var again=el('button','btn btn-ok btn-sm','Yeni prova');again.type='button';again.addEventListener('click',resetProva);foot.append(again);card.append(foot);
-  pList.append(card);pList.scrollTop=pList.scrollHeight;
+  pList.append(card);kaydir(pList,card);
 }
-pEnd.addEventListener('click',function(){
+pEnd.addEventListener('click',puanla);
+function puanla(){
   if(provaBusy)return;
   var sc=SCEN[provaKey];
   var tr=provaTurns.map(function(t){return (t.role==='assistant'?'Müşteri: ':'Danışman: ')+t.content;}).join('\n');
-  var wait=el('div','msg ai'),wb=el('div','bub');wait.append(wb);pList.append(wait);thinking(wb,'Değerlendiriliyor');wb.append(el('p',null,'Barış AI provanı değerlendiriyor...'));pList.scrollTop=pList.scrollHeight;
+  var wait=el('div','msg ai'),wb=el('div','bub');wait.append(wb);pList.append(wait);thinking(wb,'Değerlendiriliyor');wb.append(el('p',null,'Barış AI provanı değerlendiriyor...'));kaydir(pList,wait);
   setProvaBusy(true);pEnd.disabled=true;
   getSample().then(function(s){
-    if(!s){wait.remove();showScore(FALLBACK_SCORE,true);setProvaBusy(false);return;}
-    s.json(evalPrompt(sc,tr),{modelTier:'default'}).then(function(d){wait.remove();if(!d||typeof d!=='object'){pList.append(wait);wb.replaceChildren();noteIn(wb,errText('invalid_json'));return;}showScore(d,false);provaLive=false;},function(e){var res=handleErr(e);if(res==='off'){wait.remove();showScore(FALLBACK_SCORE,true);return;}wb.replaceChildren();noteIn(wb,errText(res));}).then(function(){setProvaBusy(false);});
+    if(!s){var no=provaNo;setTimeout(function(){if(no!==provaNo)return;wait.remove();provaLive=false;showScore(ornekPuan(),true);kutuBosalt(pInput);setProvaBusy(false);},700);return;}
+    s.json(evalPrompt(sc,tr),{modelTier:'default'}).then(function(d){wait.remove();if(!d||typeof d!=='object'){pList.append(wait);wb.replaceChildren();noteIn(wb,errText('invalid_json'));return;}showScore(d,false);provaLive=false;},function(e){var res=handleErr(e);if(res==='off'){wait.remove();provaLive=false;showScore(ornekPuan(),true);return;}wb.replaceChildren();noteIn(wb,errText(res));}).then(function(){setProvaBusy(false);});
   });
-});
+}
 resetProva();
 
 /* ----- Sekmeler ----- */
@@ -2045,25 +2094,25 @@ csTabs.forEach(function(t){t.addEventListener('click',function(){setTab(t.datase
 /* =================== AKADEMİ: EĞİTİM KATALOĞU =================== */
 function chs(str){return str.split(';').map(function(x){return x.split('|');});}
 var TR=[
-  {id:'kb',t:'Kişisel Başarı Prensiplerinde Ustalık',img:'img/hero-armsup.webp',pos:'50% 16%',tn:'#5A0A12',lt:[['s','Kişisel',15],['c','BAŞARI',27],['w','PRENSİPLERİ',4.4]],r:'Hedefini koy, korkunu yönet, özgüvenle sahaya çık.',
+  {id:'kb',t:'Kişisel Başarı Prensiplerinde Ustalık',img:'img/foto/egitim-kb.webp',pos:'50% 12%',tn:'#3B080C',lt:[['s','Kişisel',15],['c','BAŞARI',27],['w','PRENSİPLERİ',4.4]],r:'Hedefini koy, korkunu yönet, özgüvenle sahaya çık.',
    ch:chs('KB01|Giriş;KB02|Kişisel Motivasyon, Kişisel İlerleme;KB03|İçsel Hedef Belirleme Sanatı 1;KB04|İçsel Hedef Belirleme Sanatı 2;KB05|Kişisel Gelişim Metodolojilerinin Önemi;KB06|Özgüven Gelişimi;KB07|3B Gelişim;KB08|Rahatlık Bölgesi Gelişimi;KB09|Korku Yönetimi Gelişimi;KB10|Geri Bildirimde Gelişmek;KB11|Çevre Yönetiminde Gelişmek;KB14|Kişisel Dönüşüm: Mantalite Eğitimleri;KB15|İki Çeşit Mantalite;KB16|Mantalitenin Yapı Taşları: Başarı İnançları;KB17|İnanç Değişiminin 5 Adımı')},
-  {id:'mb',t:'Kişisel Marka ve Müşteri Bulmada Ustalık',img:'img/foto/kapak-marka.webp',pos:'50% 12%',tn:'#0B1E5C',lt:[['s','Kişisel Marka ve',10.5],['c','MÜŞTERİ',23],['w','BULMA USTALIĞI',4.2]],r:'Müşteri havuzunu büyüt, adayları randevuya çevir.',
+  {id:'mb',t:'Kişisel Marka ve Müşteri Bulmada Ustalık',img:'img/foto/egitim-mb.webp',pos:'50% 8%',tn:'#0A1244',lt:[['s','Kişisel Marka ve',10.5],['c','MÜŞTERİ',23],['w','BULMA USTALIĞI',4.2]],r:'Müşteri havuzunu büyüt, adayları randevuya çevir.',
    ch:chs('MB01|Geniş Müşteri Havuzu Oluşturmanın Önemi;MB02|Alıcı ve Satıcı Tipleri: Kolay ve Zor Müşteri;MB03|Geniş Müşteri Havuzu Oluşturmanın 2 Yöntemi;KP01|Kişisel Markamızın 4 K’sı;KP02|Müşteri Bulma Kaynakları;KP03|Kişisel Pazarlamada Tanıtımlar ve Sunulan Değerler;KP04-01|Etki Çevresi Kaynağı;KP04-02|Etki Çevresi: Değer Sunarken Dengeyi Yakalamak;SM01|Sosyal Medyada Konumlanma;KP05|Eski Müşterilerimiz;KP06|Dernekler ve Kulüpler;KP07|Yeni İnsanlarla Tanışmak;RD01|Adayları Randevuya Çevirmek İçin İlk Temas Prensipleri;RD02|Randevuya Çevirmede Başarının Mental Sırları')},
-  {id:'dd',t:'Dolu Danışman Olmada Ustalık',img:'img/collection.webp',pos:'50% 12%',tn:'#4A3205',lt:[['s','Dolu',16],['c','DANIŞMAN',20],['w','OLMADA USTALIK',4.2]],r:'Portföy sunumuna hazır git, ilk görüşmede fark yarat.',
+  {id:'dd',t:'Dolu Danışman Olmada Ustalık',img:'img/foto/egitim-dd.webp',pos:'50% 8%',tn:'#3A2A0C',lt:[['s','Dolu',16],['c','DANIŞMAN',20],['w','OLMADA USTALIK',4.2]],r:'Portföy sunumuna hazır git, ilk görüşmede fark yarat.',
    ch:chs('D01|Portföy Sunumu Hazırlıkları;D02|Ön Portföy Paketi;D02-01|Rakip Pazar Analizi;D04|Raporlama ve İletişim Planı')},
-  {id:'fsbo',t:'Sahibinden Satılıklarda Ustalık',img:'img/mic.webp',pos:'50% 12%',tn:'#3A0A0E',lt:[['s','Sahibinden',14],['c','SATILIKLAR',16.5],['w','USTALIK',4.6]],r:'Sahibinden satılık ilanını telefonda randevuya çevir.',
+  {id:'fsbo',t:'Sahibinden Satılıklarda Ustalık',img:'img/foto/egitim-fsbo.webp',pos:'50% 8%',tn:'#3B080C',lt:[['s','Sahibinden',14],['c','SATILIKLAR',16.5],['w','USTALIK',4.6]],r:'Sahibinden satılık ilanını telefonda randevuya çevir.',
    ch:chs('FSBO 01|Sahibinden Satılıklar Neden Sahibinden Satılık;FSBO 02|Sahibinden Satılıkların Problemleri;FSBO 03|Sahibinden Satılıklarda Farklı FSBO Grupları;FSBO 03-01|FSBO’larla Telefon Görüşmesi;FSBO 04|Telefon Görüşmesinde Çıkabilecek 3 Sonuç;FSBO 05|Telefon Görüşmesinde İtirazlar;FSBO 06|Telefonu Açma Teknikleri;FSBO 07|Alternatif Randevu Alma Yöntemleri;FSBO 08|FSBO Özetleri ve Hareket Planı')},
-  {id:'pa',t:'Portföy Almada Ustalık',img:'img/stage.webp',pos:'34% 24%',tn:'#5C0810',lt:[['c','PORTFÖY',23],['w','ALMADA USTALIK',4.2]],r:'İlk görüşmede güveni kur, sözleşmeyi iste ve al.',
+  {id:'pa',t:'Portföy Almada Ustalık',img:'img/foto/egitim-pa.webp',pos:'50% 10%',tn:'#3A2A0C',lt:[['c','PORTFÖY',23],['w','ALMADA USTALIK',4.2]],r:'İlk görüşmede güveni kur, sözleşmeyi iste ve al.',
    ch:chs('PA01|Portföy Almada Ustalık: Giriş;PA02|Birinci Görüşmede Güven ve Yakınlık;PA03|Mülk Analizi;PA04|Birinci Görüşme İtirazları;PA05|Portföy Almada İkinci Görüşme;PA06|Portföy Sunumu Sıralaması: Timeline Detayları;PA07|Portföy Sunumunda Fiyatı ve Pazarlama Planını Sunmak;PA08|Portföy Sunumunda İletişim Planını Sunmak;PA09|Satıcı Kapanışı: Sözleşmeyi İstemek;PA10|Sözleşmeyi Alma Yöntemleri;PA11|Koçluk Soruları')},
-  {id:'iu',t:'İtirazlarda Ustalık',img:'img/upgrade.webp',pos:'50% 10%',tn:'#1D1D22',lt:[['s','İtirazlarda',14],['c','USTALIK',23]],r:'İtirazı karşıla, değerini koru, işlemi kapat.',
+  {id:'iu',t:'İtirazlarda Ustalık',img:'img/foto/egitim-iu.webp',pos:'50% 18%',tn:'#3B080C',lt:[['s','İtirazlarda',14],['c','USTALIK',23]],r:'İtirazı karşıla, değerini koru, işlemi kapat.',
    ch:chs('İU 01|İtirazlarda Ustalığın Temeli;İU 02|İtirazları Yönetmenin 3 Prensibi;İU 03|Değerde Güçlü Olmak;İU 04|Duruşta Güçlü Olmak;İU 05|Diyaloglarda Güçlü Olmak;İU 06|Hizmet Bedeli İçin Güçlü Diyalog Yöntemleri;İU 07|Gayrimenkul Danışmanlığında 2 Farklı Rekabet;İU 08|“Düşünmek İstiyoruz” İtirazı;İU 09|Sözleşme İtirazlarında Ustalık;İU 10|Koçluk Soruları')},
-  {id:'au',t:'Alıcılarda Ustalık',img:'img/banner.webp',pos:'21% 46%',tn:'#0D2A1A',lt:[['s','Alıcılarda',14],['c','USTALIK',23]],r:'Alıcıyı doğru analiz et, teklife ve sonuca ulaştır.',
+  {id:'au',t:'Alıcılarda Ustalık',img:'img/foto/egitim-au.webp',pos:'50% 16%',tn:'#3A2A0C',lt:[['s','Alıcılarda',14],['c','USTALIK',23]],r:'Alıcıyı doğru analiz et, teklife ve sonuca ulaştır.',
    ch:chs('AU 01|Alıcılara Giriş ve Alıcı Deneyimi Süreci;AU 02|Alıcı Tipleri ve Alıcılarda Öncelik Yönetimi;AU 03|Alıcı Analizinde Ustalık;AU 04|Alıcı Telefon Görüşmesinde Ustalık;AU 05|Alıcılarda İlk Yüz Yüze Görüşmede Ustalık;AU 06|Alıcı Ön Sunumunda Ustalık;AU 07|Yer Göstermelerde Ustalık;AU 08|Teklif Sürecinde Ustalık;AU 09|Koçluk Soruları ve Hareket Planı')},
-  {id:'dfi',t:'Doğru Fiyatlı Portföy Almada Ustalık',img:'img/foto/kapak-dogru-fiyat.webp',pos:'50% 15%',tn:'#08153A',lt:[['s','Doğru',16],['c','FİYAT',28],['w','PORTFÖY ALMADA USTALIK',3.4]],r:'Doğru fiyatla sözleşme al, satılan portföy topla.',
+  {id:'dfi',t:'Doğru Fiyatlı Portföy Almada Ustalık',img:'img/foto/egitim-dfi.webp',pos:'50% 6%',tn:'#0A1244',lt:[['s','Doğru',16],['c','FİYAT',28],['w','PORTFÖY ALMADA USTALIK',3.4]],r:'Doğru fiyatla sözleşme al, satılan portföy topla.',
    ch:chs('DFI 01|Doğru Fiyata İknada Ustalık;DFI 02|Fiyatı Etkileyen Alıcı ve Satıcı Pazarı;DFI 03|Sebep Sonuç İlişkisi;DFI 04|Fiyatı Etkileyen Faktörler;DFI 05|Fiyatı Belirlemede Ustalık;DFI 06|Alternatif Rakip Pazar Analizi Yöntemleri;DFI 07|Fiyat Sunumunda Ustalık;DFI 08|Fiyat Karşılamada Ustalık;DFI 09|“Masrafımız Çok” İtirazı;DFI 10|“Başkaları Daha Yükseğe Satarız Dedi” İtirazı;DFI 11|“Vaktimiz Var, Biraz Yüksek Fiyattan Deneyelim” İtirazı;DFI 12|Pazarlık Payı İtirazı;DFI 13|“Ne Kadar Sürede Satılır?” İtirazı;DFI 14|Fiyat Düzeltme Stratejileri;DFI 15|Fiyatı Kabullenmenin Psikolojik Yolculuğu;DFI 16|Fiyata İknada En Etkili Teknik;DFI 17|Hareket Planı')},
-  {id:'cl',t:'İşlem Kapanışta Ustalık',img:'img/roportaj-3.webp',pos:'16% 50%',tn:'#3B2405',lt:[['s','İşlem',16],['c','KAPANIŞ',23],['w','USTALIK',4.6]],r:'Kapanışı ilk görüşmeden kur, işlemi sonuca bağla.',
+  {id:'cl',t:'İşlem Kapanışta Ustalık',img:'img/foto/egitim-cl.webp',pos:'50% 8%',tn:'#3A2A0C',lt:[['s','İşlem',16],['c','KAPANIŞ',23],['w','USTALIK',4.6]],r:'Kapanışı ilk görüşmeden kur, işlemi sonuca bağla.',
    ch:chs('CLOSING 01|Kapanış Çizgisi;CLOSING 02|Kapanışta Ustalık Mantalitesi;CLOSING 03|Üç Farklı Kapanış;CLOSING 04|Kapanış Açılışla Başlar;CLOSING 05|Kapanış Süreçle Devam Eder;CLOSING 06|Taktiksel Empatide Rüya ve Kabus Sınırlar;CLOSING 07|Mesaj Ustası ve Kapanış Ustası;CLOSING 08|Teklif ve Kontra Teklif Yönetimi;CLOSING 09|Alternatif Kapanış Teknikleri;CLOSING 10|Baskı Kapanışı, Geri Bildirim Kapanışı;CLOSING 11|Koçluk Soruları, Hareket Planı')},
-  {id:'byu',t:'Beyin Yönetiminde Ustalık',img:'img/foto/kapak-beyin.webp',pos:'50% 15%',tn:'#000',lt:[['s','Beyin',16],['c','YÖNETİMİ',20],['w','USTALIK',4.6]],r:'Dikkatini koru, gününü yönet, üretkenliğini artır.',
+  {id:'byu',t:'Beyin Yönetiminde Ustalık',img:'img/foto/egitim-byu.webp',pos:'50% 8%',tn:'#0A1244',lt:[['s','Beyin',16],['c','YÖNETİMİ',20],['w','USTALIK',4.6]],r:'Dikkatini koru, gününü yönet, üretkenliğini artır.',
    ch:chs('BYU 01|Beynimizi Keşfediyoruz;BYU 02|Yeni Dünyanın Dijital Rahatsızlıkları ve Dikkat Dağıtıcıları;BYU 03|Üretkenliğin 4 Ana Kuralı;BYU 04|Süper Güçlerimiz ve Kriptonitlerimiz;BYU 05|Sıradışı Üretkenlik İçin Yap, Vazgeç, Delege Et Modeli;BYU 06|Üretkenlik Planımda Sabah ve Akşam Rutinleri;BYU 07|Beynimizi Yönetme Uygulamaları ve Formları;BYU 08|Koçluk Soruları')}
 ];
 function pad2(n){return String(n).padStart(2,'0');}
@@ -2234,5 +2283,5 @@ window.addEventListener('resize',olc);window.addEventListener('load',olc);olc();
 })();</script>
 
 <script src="js/tally-cal.js" defer></script>
-<script src="js/cerez.js" defer></script>
+<script src="js/cerez.js" defer data-yer="sag"></script>
 </body></html>

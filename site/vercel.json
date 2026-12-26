@@ -169,7 +169,7 @@
     },
     {
       "source": "/urun/satisin-sifreleri-online-egitim(/?)",
-      "destination": "/odeme?urun=ss",
+      "destination": "/#vsl",
       "permanent": false
     },
     {

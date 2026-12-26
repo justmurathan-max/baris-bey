@@ -343,14 +343,15 @@ function satinAlYabanci(html, kod) {
   const s = SIPARIS[kod];
   if (!s) return html;
   const posta = JSON.parse(fs.readFileSync(path.join(KOK, 'satis-kaynak', 'satici.json'), 'utf8')).eposta;
-  let n = 0;
+  let n = 0, beklenen = 2;
   const say = (re, yeni) => { const once = html; html = html.replace(re, yeni); if (html !== once) n++; };
-  say(/<a class="btn btn-k" href="\.\.\/odeme\.html\?urun=ss">[^<]*<\/a>/,
-    `<a class="btn btn-k" href="mailto:${posta}?subject=${encodeURIComponent(s.konu + ': Satışın Şifreleri')}">${s.etiket}</a>`);
+  // Satışın Şifreleri'nin fiyatı yokken "Satın al" bağlantısı da yok (satis-kaynak/build.py)
+  if (/odeme\.html\?urun=ss"/.test(html)) { beklenen++; say(/<a class="btn btn-k" href="\.\.\/odeme\.html\?urun=ss">[^<]*<\/a>/,
+    `<a class="btn btn-k" href="mailto:${posta}?subject=${encodeURIComponent(s.konu + ': Satışın Şifreleri')}">${s.etiket}</a>`); }
   say(/location\.href='\.\.\/odeme\.html\?urun='\+encodeURIComponent\(curProd\)/,
     `location.href='mailto:${posta}?subject='+encodeURIComponent('${s.konu}: '+((PROD[curProd]&&PROD[curProd].t)||curProd))`);
   say(/c1\.textContent=p\.apply\|\|f\?p\.c1:/, `c1.textContent=p.apply?p.c1:f?'${s.etiket}':`);
-  if (n !== 3) throw new Error(`[${kod}] satın alma bağlantıları bulunamadı (${n}/3); ana sayfadaki ödeme bağlantıları değişmiş olabilir`);
+  if (n !== beklenen) throw new Error(`[${kod}] satın alma bağlantıları bulunamadı (${n}/${beklenen}); ana sayfadaki ödeme bağlantıları değişmiş olabilir`);
   if (/odeme\.html/.test(html)) throw new Error(`[${kod}] sayfada hâlâ ödeme sayfasına bağlantı var`);
   return html;
 }

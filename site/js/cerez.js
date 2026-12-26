@@ -17,6 +17,8 @@
   var dil = String(document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   var T = METIN[dil] || METIN.tr;
   var kutu = null;
+  // data-yer="sag": geniş ekranda bildirim sağ altta durur (anasayfada başlık, ana düğmeler ve sohbet solda)
+  var SAGDA = !!(document.currentScript && document.currentScript.getAttribute('data-yer') === 'sag');
 
   function oku() {
     try {
@@ -65,7 +67,8 @@
       '.bk-cz{position:fixed;left:16px;bottom:16px;z-index:60;width:min(420px,calc(100vw - 32px));box-sizing:border-box;padding:18px 18px 16px;' +
       'background:#fff;color:#0B0B0C;border:1px solid rgba(0,0,0,.12);border-radius:18px;box-shadow:0 18px 50px -18px rgba(0,0,0,.45);' +
       'font:400 14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}' +
-      '.bk-cz[hidden]{display:none}' +
+      '.bk-cz[hidden],.bk-cz.bk-cz-yazi{display:none}' +
+      '.bk-cz.bk-cz-sag{left:auto;right:16px}' +
       '.bk-cz b{display:block;margin:0 0 6px;font:600 15px/1.3 "Inter",system-ui,sans-serif}' +
       '.bk-cz p{margin:0;color:#3A3A40}' +
       '.bk-cz .bk-cz-d{margin-top:6px;color:#5E5E66;font-size:13px}' +
@@ -74,7 +77,8 @@
       '.bk-cz-b button{flex:1 1 0;height:44px;padding:0 14px;border:0;border-radius:999px;background:#0B0B0C;color:#fff;font:600 14px/1 "Inter",system-ui,sans-serif;cursor:pointer}' +
       '.bk-cz-b button:hover{background:#2A2A2E}' +
       '.bk-cz button:focus-visible,.bk-cz a:focus-visible{outline:2px solid #3653FF;outline-offset:3px}' +
-      '@media (max-width:560px){.bk-cz{left:12px;right:12px;bottom:12px;width:auto;padding:16px 16px 14px}}' +
+      '@media (max-width:560px){.bk-cz,.bk-cz.bk-cz-sag{left:10px;right:10px;bottom:10px;width:auto;padding:13px 14px 12px;border-radius:16px;font-size:13px;line-height:1.42}' +
+      '.bk-cz b{margin-bottom:4px;font-size:14px}.bk-cz-b{margin-top:10px}}' +
       '@media (prefers-reduced-motion:no-preference){.bk-cz{animation:bkCzIn .35s cubic-bezier(.2,.7,.2,1)}@keyframes bkCzIn{from{opacity:0;transform:translateY(12px)}}}' +
       '@media print{.bk-cz{display:none!important}}';
     document.head.appendChild(c);
@@ -84,7 +88,7 @@
     stil();
     if (!kutu) {
       kutu = document.createElement('section');
-      kutu.className = 'bk-cz';
+      kutu.className = SAGDA ? 'bk-cz bk-cz-sag' : 'bk-cz';
       kutu.setAttribute('role', 'region');
       kutu.setAttribute('aria-label', T.a);
       kutu.setAttribute('translate', 'no');
@@ -113,6 +117,14 @@
     kutu.hidden = false;
     if (odaklan) { var ilk = kutu.querySelector('button'); if (ilk) try { ilk.focus(); } catch (e) {} }
   }
+
+  // Bir kutuya yazılırken bildirim çekilir: telefonda klavyeyle birlikte yazma alanını kapatmasın. Yazma bitince geri gelir.
+  function yaziyor() {
+    var a = document.activeElement;
+    return !!(a && (a.tagName === 'TEXTAREA' || a.tagName === 'SELECT' || (a.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|range|file)$/.test(a.type))));
+  }
+  document.addEventListener('focusin', function () { if (kutu && yaziyor()) kutu.classList.add('bk-cz-yazi'); });
+  document.addEventListener('focusout', function () { setTimeout(function () { if (kutu && !yaziyor()) kutu.classList.remove('bk-cz-yazi'); }, 250); });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-cerez-ayar]') : null;

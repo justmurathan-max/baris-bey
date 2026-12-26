@@ -283,7 +283,8 @@ const SCN={
 };
 // Eğitim sırasıyla senaryo grupları
 const SCG=TR.map(t=>[t,Object.keys(SCN).filter(k=>SCN[k].tr===t.id)]).filter(x=>x[1].length);
-const PV={sc:'komisyon',msgs:[],turn:0,busy:false,puan:false,score:null,oz:null};
+// bitti: örnek modda müşterinin hazır cümleleri bitti; yalnız puanlama kalır.
+const PV={sc:'komisyon',msgs:[],turn:0,busy:false,puan:false,score:null,oz:null,bitti:false};
 // Öz değerlendirme: grup, Barış AI'ın puanını görmeden önce kendini dört başlıkta 1-5 arası değerlendirir.
 // Barış AI aynı başlıklara kendi puanını verir; puan kartında ikisi yan yana görünür.
 // PV.oz: yok (başlamadı), {acik:true,v,not} (soruluyor), {acik:false,v,not} (verildi) ya da {atla:true}.
@@ -318,7 +319,7 @@ function aiCall(action){
   if(action==='score'&&ozVar())b.oz={o:Object.fromEntries(OZB.map((x,i)=>[x[0],PV.oz.v[i]])),not:PV.oz.not};
   return aiInvoke(b);
 }
-function pvStart(k){PV.sc=k;PV.msgs=[{w:'ai',t:SCN[k].ac[0][0]}];PV.turn=1;PV.busy=false;PV.puan=false;PV.score=null;PV.oz=null;}
+function pvStart(k){PV.sc=k;PV.msgs=[{w:'ai',t:SCN[k].ac[0][0]}];PV.turn=1;PV.busy=false;PV.puan=false;PV.score=null;PV.oz=null;PV.bitti=false;}
 pvStart('komisyon');
 const INDIRIM=/(indirim yap(arım|arız|abilirim|abiliriz|alım|ayım)|düşer(im|iz)|düşür(ürüm|ürüz|ebilirim|ebiliriz|elim|eyim)|yarı yarıya|iner(im|iz)|inebilir(im|iz))/;
 // Örnek modda "Barış AI soruyor": grubun bir cümlesi ve üzerine düşündüren tek soru. Canlı modda soruyu Barış AI yazar.
@@ -351,19 +352,32 @@ function evalProva(){
   const qs=(all.match(/\?/g)||[]).length,o={soru:qs>1?4:qs?3:1,kaygi:emp?4:2,deger:val&&!disc?4:2,adim:step?4:2};
   return{p,g:g.slice(0,2),d:d.slice(0,2),o,n:[ornekSoru(sc,mine)]};
 }
+// Yazma kutusu: yazı uzadıkça büyür. Fareyle kullanılan cihazda Enter gönderir, Shift+Enter satır açar;
+// telefonda Enter satır açar, gönderme düğmeyle.
+const FARE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+function yazmaKutusu(oz){
+  const t=h('textarea',{class:'inp',rows:'1',...oz});
+  t.addEventListener('input',()=>{t.style.height='auto';const y=t.scrollHeight+3;t.style.height=Math.min(y,190)+'px';t.style.overflowY=y>190?'auto':'hidden';});
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'&&FARE&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();t.form.requestSubmit();}});
+  t.bosalt=()=>{t.value='';t.style.height='';t.style.overflowY='';};
+  return t;
+}
+// Gönder düğmesine basınca telefonun klavyesi kapanmasın.
+const gonderDugmesi=()=>h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder',onmousedown:e=>e.preventDefault()},ic('send'));
 function chatBox(onEnd){
   const sc=SCN[PV.sc],who=sc.kisi+', '+sc.kim;
   const msgs=h('div',{class:'msgs',role:'log','aria-live':'polite','aria-label':'Prova konuşması',tabindex:'0'});
-  const inp=h('input',{class:'inp',type:'text',maxlength:'500',placeholder:'Grubun cevabını yazın','aria-label':'Grubun cevabı'});
+  const inp=yazmaKutusu({maxlength:'500',placeholder:'Grubun cevabını yazın','aria-label':'Grubun cevabı'});
   // Puanlama: öz değerlendirme verildikten ya da atlandıktan sonra çalışır.
   const puanla=()=>{
     if(aiLive()){PV.busy=true;PV.puan=true;drawMsgs();updB();aiCall('score').then(r=>{PV.busy=false;PV.puan=false;
       PV.score=r&&typeof r.p==='number'?{p:r.p,g:(r.g||[]).slice(0,2),d:(r.d||[]).slice(0,2),ornek:r.ornek||'',bolum:r.bolum||'',o:ozGecerli(r.o),n:(Array.isArray(r.n)?r.n:[]).filter(x=>x&&x.s&&x.q).slice(0,2),oz:r.oz||'',canli:true}:evalProva();drawMsgs(true);updB();});return;}
     PV.score=evalProva();drawMsgs(true);updB();};
   const endB=btn('btn-o btn-s','Bitir ve puanla',()=>{PV.oz={acik:true,v:[0,0,0,0],not:''};drawMsgs(true);updB();const b=msgs.querySelector('.oz .rate button');if(b)b.focus({preventScroll:true});});
-  const sendB=h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder'},ic('send'));
-  const kapali=()=>PV.busy||!!PV.score||!!(PV.oz&&PV.oz.acik);
-  const updB=()=>{const mine=PV.msgs.filter(m=>m.w==='me').length;endB.disabled=kapali()||mine<2;inp.disabled=kapali();sendB.disabled=kapali();};
+  const sendB=gonderDugmesi();
+  // Müşteri cevap verirken kutu kapanmaz: yazmaya devam edilir, yalnız gönderme bekler.
+  const sonuc=()=>!!PV.score||!!(PV.oz&&PV.oz.acik),kapali=()=>PV.busy||sonuc();
+  const updB=()=>{const mine=PV.msgs.filter(m=>m.w==='me').length;endB.disabled=kapali()||mine<2;inp.disabled=sonuc()||PV.puan||PV.bitti;sendB.disabled=kapali()||PV.bitti;};
   // Kutu ya da puan kartı açıksa başı görünsün; yoksa son mesaj. Konuşma alanının boyu sınırlıysa (geniş ekran)
   // kendi içinde, sınırsızsa (dar ekranda alan boyunca uzar) ve bir düğmeye basıldıysa sayfada kaydırılır.
   const kaydir=sayfa=>{const e=msgs.querySelector('.oz,.score');
@@ -398,15 +412,16 @@ function chatBox(onEnd){
   function drawMsgs(sayfa){msgs.replaceChildren();
     PV.msgs.forEach(m=>msgs.append(h('div',{class:'msg '+m.w},h('span',{class:'msg-l'},m.w==='ai'?who:'Grubun cevabı'),h('div',{class:'bub'},m.t))));
     if(PV.busy)msgs.append(h('div',{class:'msg ai'},h('span',{class:'msg-l'},PV.puan?'Barış AI değerlendiriyor':who),h('div',{class:'bub typing','aria-label':'Yazıyor'},h('i'),h('i'),h('i'))));
+    if(PV.bitti&&!sonuc()&&!PV.puan)msgs.append(h('p',{class:'bitis'},'Görüşme burada bitti. “Bitir ve puanla” deyin.'));
     if(PV.oz&&PV.oz.acik)msgs.append(ozPanel());
     if(PV.score)msgs.append(scoreCard());
     // Değerlendirme uzun: kutu açıkken, puan beklenirken ve kart görünürken konuşma alanı uzar.
     msgs.classList.toggle('uzun',!!(PV.score||PV.puan||(PV.oz&&PV.oz.acik)));
     kaydir(sayfa);}
-  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||kapali())return;inp.value='';PV.msgs.push({w:'me',t:v});PV.busy=true;drawMsgs();updB();
-    const asked=/\?/.test(v),step=sc.ac[Math.min(PV.turn,sc.ac.length-1)];
-    const fallback=()=>{PV.msgs.push({w:'ai',t:step.length>1?(asked?step[0]:step[1]):step[0]});PV.turn++;};
-    const finish=()=>{PV.busy=false;drawMsgs();updB();if(!PV.score)inp.focus();};
+  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||kapali()||PV.bitti)return;inp.bosalt();PV.msgs.push({w:'me',t:v});PV.busy=true;drawMsgs();updB();
+    const asked=/\?/.test(v),step=sc.ac[PV.turn];
+    const fallback=()=>{if(!step){PV.bitti=true;return;}PV.msgs.push({w:'ai',t:step.length>1?(asked?step[0]:step[1]):step[0]});PV.turn++;};
+    const finish=()=>{PV.busy=false;drawMsgs();updB();if(FARE&&!PV.score)inp.focus();};
     if(aiLive())aiCall('reply').then(r=>{if(r&&r.text){PV.msgs.push({w:'ai',t:r.text});PV.turn++;}else fallback();finish();});
     else setTimeout(()=>{fallback();finish();},900+Math.random()*500);}},inp,sendB);
   const head=h('div',{class:'chat-h'},h('span',{class:'li-i ink'},ic('spark')),h('div',{class:'t'},h('b',null,sc.ad),h('span',null,'Barış AI '+sc.kisi+(/Hanım$/.test(sc.kisi)?'’ı':'’i')+' oynar; grup cevabı birlikte kurar, mentor yazar.')),aiLive()?null:chip('ln',null,'Örnek mod'),btn('btn-g btn-xs',[ic('refresh'),'Yeni prova'],()=>{pvStart(PV.sc);onEnd();}));
@@ -417,13 +432,13 @@ function chatBox(onEnd){
 }
 
 /* ---------- Barış'a sor ---------- */
-// Örnek modda yalnız aşağıdaki hazır sorular cevaplanır; canlı modda cevabı Barış AI verir.
+// Örnek modda aşağıdaki hazır cevaplardan soruya en çok uyan gösterilir (son alan: soruda aranan kelimeler); canlı modda cevabı Barış AI verir.
 const SOR_HAZIR=[
-  ['Ev sahibi “komisyonu düşür” diyor. Ne demeliyim?','Önce değeri, sonra bedeli konuşun. İtirazı sakin kabul edin, sonra farkı ev sahibine söyletin: “Aynı bedeli alsaydım neden öbür ofisi değil de beni tercih ederdiniz?” Saydığı farklar bedelinizin nedenidir; aynısını ona geri sunun.\nİndirimle başlarsanız yalnız bedelinizi değil, alıcıya karşı evin fiyatını koruyacağınıza duyulan güveni de düşürürsünüz. Sonunda kararı ona bırakın: “Nasıl biriyle çalışmak isterseniz karar sizin.”\nİlgili bölüm: İtirazlarda Ustalık, İU 06 Hizmet Bedeli İçin Güçlü Diyalog Yöntemleri'],
-  ['Evi birkaç emlakçıya vermiş. Yetki belgesini nasıl isterim?','Ev sahibini beş dakikalığına sizin yerinize koyun: “Elinizde ikisi yetkisiz, biri sözleşmeli üç ev olsa bütçenizi, ciddi alıcınızı ve zamanınızı önce hangisine ayırırdınız?” Cevabı kendisi verir.\nArdından sözleşme süresince ne yapacağınızı ve ne sıklıkla bilgi vereceğinizi somut anlatın. Öbür ofisleri kötülemeyin, “hazır alıcım var” demeyin. “Yetki belgesinin benim kadar size de faydası var; karar sizin.”\nİlgili bölüm: İtirazlarda Ustalık, İU 09 Sözleşme İtirazlarında Ustalık'],
-  ['Ev sahibi fiyatı çok yüksek istiyor. Nasıl konuşurum?','Kendi fikrinizi değil, piyasanın fikrini konuşun. Önce analizi nasıl yaptığınızı söyleyin: “Evinizin aynısı yok ama rakipleri var; evinize bakan alıcı bu evlere de bakacak.”\nSatışta olan, satılamayan ve satılmış evleri yorum katmadan gösterin; aralığı piyasanın gösterdiği aralık diye sunun. “Başkası daha yükseğe satarım dedi” derse: “Evinizi emlakçılar değil, bu bölgenin alıcıları alacak.” Portföyü almak için yüksek fiyatı kabul etmeyin.\nİlgili bölüm: Doğru Fiyatlı Portföy Almada Ustalık, DFI 07 Fiyat Sunumunda Ustalık'],
-  ['Alıcı “eşimle konuşup döneceğim” dedi. Nasıl ilerlerim?','Doğal karşılayın, sonra asıl nedeni arayın: “Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur?” Çoğu zaman altından fiyat ya da tek bir kaygı çıkar.\nEşi sürece katın ve tarihi netleştirin: “Yarın akşam birlikte bir kez daha görelim mi?” Korkutmayın, evi savunmayın; alıcının kendi söylediği artılara dönün. Teklif istemek baskı kurmak değil, karar almaya yönlendirmektir.\nİlgili bölüm: Alıcılarda Ustalık, AU 08 Teklif Sürecinde Ustalık'],
-  ['Sahibinden satan biri “emlakçıyla çalışmam” diyor. Ne yapmalıyım?','Kızmayın; çoğu insan önce kendisi denemek ister. “En doğal hakkınız, umarım kısa sürede satarsınız” deyin ve bir şey istemeden önce değer sunun: güncel fiyat analizi, pazarlama planı.\nSonra sorun: “Ne kadar süre içinde satamazsanız destek almayı düşünürsünüz?” Telefonda fiyat, bedel ve sözleşme tartışmayın; “hazır alıcım var” demeyin. İzin alın ve söz verdiğiniz gün yeniden arayın.\nİlgili bölüm: Sahibinden Satılıklarda Ustalık, FSBO 05 Telefon Görüşmesinde İtirazlar']
+  ['Ev sahibi “komisyonu düşür” diyor. Ne demeliyim?','Önce değeri, sonra bedeli konuşun. İtirazı sakin kabul edin, sonra farkı ev sahibine söyletin: “Aynı bedeli alsaydım neden öbür ofisi değil de beni tercih ederdiniz?” Saydığı farklar bedelinizin nedenidir; aynısını ona geri sunun.\nİndirimle başlarsanız yalnız bedelinizi değil, alıcıya karşı evin fiyatını koruyacağınıza duyulan güveni de düşürürsünüz. Sonunda kararı ona bırakın: “Nasıl biriyle çalışmak isterseniz karar sizin.”\nİlgili bölüm: İtirazlarda Ustalık, İU 06 Hizmet Bedeli İçin Güçlü Diyalog Yöntemleri',/komisyon|hizmet bedel|indirim|yüzde/g],
+  ['Evi birkaç emlakçıya vermiş. Yetki belgesini nasıl isterim?','Ev sahibini beş dakikalığına sizin yerinize koyun: “Elinizde ikisi yetkisiz, biri sözleşmeli üç ev olsa bütçenizi, ciddi alıcınızı ve zamanınızı önce hangisine ayırırdınız?” Cevabı kendisi verir.\nArdından sözleşme süresince ne yapacağınızı ve ne sıklıkla bilgi vereceğinizi somut anlatın. Öbür ofisleri kötülemeyin, “hazır alıcım var” demeyin. “Yetki belgesinin benim kadar size de faydası var; karar sizin.”\nİlgili bölüm: İtirazlarda Ustalık, İU 09 Sözleşme İtirazlarında Ustalık',/emlakçı|yetki|sözleşme|başka ofis|üç ofis/g],
+  ['Ev sahibi fiyatı çok yüksek istiyor. Nasıl konuşurum?','Kendi fikrinizi değil, piyasanın fikrini konuşun. Önce analizi nasıl yaptığınızı söyleyin: “Evinizin aynısı yok ama rakipleri var; evinize bakan alıcı bu evlere de bakacak.”\nSatışta olan, satılamayan ve satılmış evleri yorum katmadan gösterin; aralığı piyasanın gösterdiği aralık diye sunun. “Başkası daha yükseğe satarım dedi” derse: “Evinizi emlakçılar değil, bu bölgenin alıcıları alacak.” Portföyü almak için yüksek fiyatı kabul etmeyin.\nİlgili bölüm: Doğru Fiyatlı Portföy Almada Ustalık, DFI 07 Fiyat Sunumunda Ustalık',/fiyat|pahalı|emsal|değerleme|yüksek isti/g],
+  ['Alıcı “eşimle konuşup döneceğim” dedi. Nasıl ilerlerim?','Doğal karşılayın, sonra asıl nedeni arayın: “Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur?” Çoğu zaman altından fiyat ya da tek bir kaygı çıkar.\nEşi sürece katın ve tarihi netleştirin: “Yarın akşam birlikte bir kez daha görelim mi?” Korkutmayın, evi savunmayın; alıcının kendi söylediği artılara dönün. Teklif istemek baskı kurmak değil, karar almaya yönlendirmektir.\nİlgili bölüm: Alıcılarda Ustalık, AU 08 Teklif Sürecinde Ustalık',/eşim|eşiyle|düşün|döneceğ|kararsız|alıcı/g],
+  ['Sahibinden satan biri “emlakçıyla çalışmam” diyor. Ne yapmalıyım?','Kızmayın; çoğu insan önce kendisi denemek ister. “En doğal hakkınız, umarım kısa sürede satarsınız” deyin ve bir şey istemeden önce değer sunun: güncel fiyat analizi, pazarlama planı.\nSonra sorun: “Ne kadar süre içinde satamazsanız destek almayı düşünürsünüz?” Telefonda fiyat, bedel ve sözleşme tartışmayın; “hazır alıcım var” demeyin. İzin alın ve söz verdiğiniz gün yeniden arayın.\nİlgili bölüm: Sahibinden Satılıklarda Ustalık, FSBO 05 Telefon Görüşmesinde İtirazlar',/sahibinden|kendim sat|kendi sat|emlakçıyla çalış|telefon/g]
 ];
 const SOR_ILK='Merhaba. Sahada takıldığınız yeri yazın; Barış Kılıçarslan’ın yöntemine göre cevaplayayım. Aşağıdaki sorulardan biriyle de başlayabilirsiniz.';
 const SOR={msgs:[{w:'ai',t:SOR_ILK}],busy:false};
@@ -432,19 +447,21 @@ function sorBub(t){
 }
 function askBox(){
   const msgs=h('div',{class:'msgs',role:'log','aria-live':'polite','aria-label':'Barış’a sor konuşması',tabindex:'0'});
-  const inp=h('input',{class:'inp',type:'text',maxlength:'600',placeholder:'Sorunuzu yazın','aria-label':'Sorunuz'});
-  const sendB=h('button',{class:'btn btn-k btn-s',type:'submit','aria-label':'Gönder'},ic('send'));
+  const inp=yazmaKutusu({maxlength:'600',placeholder:'Sorunuzu yazın','aria-label':'Sorunuz'});
+  const sendB=gonderDugmesi();
   const chips=h('div',{class:'sor-c'});
-  const upd=()=>{inp.disabled=SOR.busy;sendB.disabled=SOR.busy;chips.querySelectorAll('button').forEach(b=>{b.disabled=SOR.busy;});chips.hidden=SOR.msgs.some(m=>m.w==='me');};
+  const upd=()=>{sendB.disabled=SOR.busy;chips.querySelectorAll('button').forEach(b=>{b.disabled=SOR.busy;});chips.hidden=SOR.msgs.some(m=>m.w==='me');};
   function draw(){msgs.replaceChildren();
     SOR.msgs.forEach(m=>msgs.append(h('div',{class:'msg '+m.w},h('span',{class:'msg-l'},m.w==='ai'?(m.ex?'Barış AI, örnek cevap':'Barış AI'):'Siz'),m.w==='ai'?sorBub(m.t):h('div',{class:'bub'},m.t))));
     if(SOR.busy)msgs.append(h('div',{class:'msg ai'},h('span',{class:'msg-l'},'Barış AI'),h('div',{class:'bub typing','aria-label':'Yazıyor'},h('i'),h('i'),h('i'))));
-    msgs.scrollTop=msgs.scrollHeight;}
+    // Son mesaj görünsün; konuşma alanından uzunsa başından başlasın.
+    msgs.scrollTop=msgs.scrollHeight;const s=msgs.lastElementChild,f=s?s.getBoundingClientRect().top-msgs.getBoundingClientRect().top-14:0;if(f<0)msgs.scrollTop+=f;}
   function ask(q){
     if(SOR.busy||!q)return;
     SOR.msgs.push({w:'me',t:q});SOR.busy=true;draw();upd();
-    const done=m=>{SOR.msgs.push(m);SOR.busy=false;draw();upd();inp.focus();};
-    const hazir=()=>{const f=SOR_HAZIR.find(x=>x[0]===q);return f?{w:'ai',t:f[1],ex:true}:{w:'ai',t:'Örnek modda yalnız hazır sorular cevaplanır. Barış AI bağlandığında kendi sorunuzu da yazabilirsiniz.',ex:true,bos:true};};
+    const done=m=>{SOR.msgs.push(m);SOR.busy=false;draw();upd();if(FARE)inp.focus();};
+    const hazir=()=>{const low=q.toLocaleLowerCase('tr'),en=SOR_HAZIR.map(x=>[x,x[0]===q?99:(low.match(x[2])||[]).length]).sort((a,b)=>b[1]-a[1])[0];
+      return en[1]?{w:'ai',t:en[0][1],ex:true}:{w:'ai',t:'Bu soru için hazır bir örnek cevap yok. Şu an komisyon, yetki belgesi, fiyat, kararsız alıcı ve sahibinden satan konularında örnek görebilirsiniz. Barış AI bağlandığında kendi sorularınızı da cevaplayacak.',ex:true,bos:true};};
     if(!aiLive()){setTimeout(()=>done(hazir()),700);return;}
     // Sunucuya yalnız gerçek konuşma gider: karşılama ve örnek cevaplar gönderilmez.
     const hist=SOR.msgs.filter(m=>!m.ex&&m.t!==SOR_ILK).map(m=>({w:m.w,t:m.t})).slice(-12);
@@ -455,7 +472,7 @@ function askBox(){
     });
   }
   SOR_HAZIR.forEach(x=>chips.append(h('button',{type:'button',class:'sor-q',onclick:()=>ask(x[0])},x[0])));
-  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||SOR.busy)return;inp.value='';ask(v);}},inp,sendB);
+  const form=h('form',{class:'cmp',onsubmit:e=>{e.preventDefault();const v=inp.value.trim();if(!v||SOR.busy)return;inp.bosalt();ask(v);}},inp,sendB);
   const head=h('div',{class:'chat-h'},h('span',{class:'li-i ink'},ic('msg')),h('div',{class:'t'},h('b',null,'Barış’a sor'),h('span',null,'Sahada takılınan yeri yazın; Barış AI yöntemle cevaplar ve ilgili bölümü gösterir.')),aiLive()?null:chip('ln',null,'Örnek mod'),btn('btn-g btn-xs',[ic('refresh'),'Yeni sohbet'],()=>{if(SOR.busy)return;SOR.msgs=[{w:'ai',t:SOR_ILK}];draw();upd();}));
   draw();upd();
   return h('section',{class:'pn chat'},head,msgs,chips,form);

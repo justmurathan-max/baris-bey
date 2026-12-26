@@ -7,7 +7,8 @@ Yazdıkları:
   site/sozlesmeler/<ad>.html ve site/sozlesmeler/index.html
   site/odeme.html içindeki <!--URETILEN:veri--> bloğu (ürünler, satıcı, sözleşme şablonları)
   site/index.html içindeki <!--URETILEN:yasal--> (altbilgi), /*URETILEN:fiyat*/ (ürün fiyatları)
-                 ve mağaza kartlarındaki <em class="pd-p" data-u="..."> fiyatları
+                 ve mağaza kartlarındaki <em class="pd-p" data-u="..."> fiyatları,
+                 <!--URETILEN:vsl--> (Satışın Şifreleri bölümünün fiyatı ve düğmeleri)
   supabase/functions/odeme/katalog.ts (sunucunun fiyat listesi)
 
 Kullanım: python3 satis-kaynak/build.py
@@ -345,7 +346,15 @@ def main():
         a, n = re.subn(r'(<em class="pd-p" data-u="' + u['kod'] + r'">)(.*?)(</em>)', lambda m: m.group(1) + esc(fiyat_metni(u)) + m.group(3), a)
         if n != 1:
             sys.exit(f'index.html: {u["kod"]} fiyat yeri {n} kez bulundu')
-        a = re.sub(r'(<b class="vsl-fy" data-u="' + u['kod'] + r'">)(.*?)(</b>)', lambda m: m.group(1) + esc(fiyat_metni(u)) + m.group(3), a)
+    # Eğitimlerin başındaki Satışın Şifreleri bölümü: fiyat varsa "Satın al", yoksa ürün penceresini açan "İncele"
+    ss = next(u for u in URUNLER if u['kod'] == 'ss')
+    ekip = '<button class="btn btn-ok" type="button" data-open="m-apply">Ekip olarak başla</button>'
+    if ss.get('fiyat') is not None:
+        vsl = (f'<p class="vsl-f"><b class="vsl-fy">{esc(tl(ss["fiyat"]))}</b><small>KDV dâhil</small></p>'
+               f'<div class="vsl-cta"><a class="btn btn-k" href="odeme.html?urun=ss">Satın al</a>{ekip}</div>')
+    else:
+        vsl = f'<div class="vsl-cta"><button class="btn btn-k" type="button" data-prod="ss">İncele</button>{ekip}</div>'
+    a = blok_degistir(a, '<!--URETILEN:vsl-->', '<!--/URETILEN:vsl-->', vsl, 'index.html')
     ana.write_text(a, encoding='utf-8')
 
     # Sunucunun fiyat listesi

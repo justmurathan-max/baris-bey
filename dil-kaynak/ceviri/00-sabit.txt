@@ -251,9 +251,6 @@ tr: BARIŞ is perfect trainer for LUXURY HOME EXPERTS.
 =
 
 # Betikte metin gibi görünen ama kod parçasıyla çevrilen dizgiler
-atla: emlakçıya
-atla: eşimle
-atla: güven
 atla: Şub
 atla: Ağu
 atla: Tanıtım ve motivasyon, ardından
@@ -271,26 +268,37 @@ en: toLocaleLowerCase('en')
 es: toLocaleLowerCase('es')
 de: toLocaleLowerCase('de')
 
-# Barış AI örnek mod: sorudaki anahtar kelime, hazır soruların çevirisinde geçen kelime olmalı
-kod: {k:'komisyon',a:
-en: {k:'commission',a:
-es: {k:'comisión',a:
-de: {k:'provision',a:
+# Barış AI örnek mod: soruda geçen kelimelere göre hazır cevap; hazır soruların çevirileri kendi cevabını bulmalı
+kod: {k:/komisyon|hizmet bedel|indirim|yüzde/g,a:
+en: {k:/commission|\bfee|discount|percent/g,a:
+es: {k:/comisi[oó]n|honorario|descuento|porcentaje/g,a:
+de: {k:/provision|honorar|rabatt|nachlass|prozent/g,a:
 
-kod: {k:'emlakçıya',a:
-en: {k:'three agents',a:
-es: {k:'tres inmobiliarias',a:
-de: {k:'drei makler',a:
+kod: {k:/emlakçı|tek yetki|yetki|sözleşme|başka ofis|üç ofis/g,a:
+en: {k:/three agents|other agent|exclusive|listing agreement|contract|another office/g,a:
+es: {k:/tres inmobiliarias|otra inmobiliaria|exclusiva|contrato|otra oficina/g,a:
+de: {k:/drei makler|andere makler|alleinauftrag|exklusiv|vertrag|anderes büro/g,a:
 
-kod: {k:'eşimle',a:
-en: {k:'spouse',a:
-es: {k:'pareja',a:
-de: {k:'partner',a:
+kod: {k:/eşim|eşiyle|düşün|döneceğ|kararsız|karar ver/g,a:
+en: {k:/spouse|wife|husband|partner|think about it|get back to|undecided/g,a:
+es: {k:/pareja|esposa|esposo|marido|mujer|pensar|indecis/g,a:
+de: {k:/partner|ehefrau|ehemann|überlegen|melde mich|unentschlossen/g,a:
 
-kod: {k:'güven',a:
-en: {k:'trust',a:
-es: {k:'confianza',a:
-de: {k:'vertrauen',a:
+kod: {k:/güven|telefon|ilk arama|randevu/g,a:
+en: {k:/trust|phone|first call|appointment/g,a:
+es: {k:/confianza|tel[eé]fono|primera llamada|cita/g,a:
+de: {k:/vertrauen|telefon|anruf|termin/g,a:
+
+kod: {k:/fiyat|pahalı|emsal|değerleme|yüksek isti/g,a:
+en: {k:/price|expensive|comparable|valuation|too high|overpriced/g,a:
+es: {k:/precio|caro|comparable|tasaci[oó]n|valoraci[oó]n|demasiado alto/g,a:
+de: {k:/preis|teuer|vergleichsobjekt|bewertung|zu hoch/g,a:
+
+# Barış AI örnek prova: cevaplarda aranan işaretler (somut değer, sonraki adım, kaygıyı kabul, indirim)
+kod: var ISARET={deger:/sonuç|değer|plan|rapor|hedef|strateji|pazarlama|emsal|analiz|takvim|sunum|alıcı/,adim:/yarın|bugün|pazartesi|salı|çarşamba|perşembe|cuma|hafta|saat|randevu|imza|sözleşme|görüşelim|gelelim|geleyim|buluşalım|başlayalım|göndereyim|arayayım/,kaygi:/anlıyorum|çok doğal|haklısınız|yerinde bir|anlaşılır|çok normal|en doğal|elbette|tabii/,indirim:/indirim yap|düşürür|düşürebilir|düşürelim|ineriz|inerim|inebilir|yarı yarıya/};
+en: var ISARET={deger:/result|value|plan|report|goal|strategy|marketing|comparable|analysis|schedule|presentation|buyer/,adim:/tomorrow|today|monday|tuesday|wednesday|thursday|friday|week|o’clock|o'clock|appointment|sign|contract|agreement|let’s meet|let's meet|come by|let’s start|let's start|send you|call you/,kaygi:/i understand|i hear you|makes sense|you’re right|you're right|that’s fair|that's fair|of course|natural|understandable/,indirim:/give you a discount|lower my|lower our|lower the commission|reduce my|reduce our|reduce the commission|cut my|cut our|half and half/};
+es: var ISARET={deger:/resultado|valor|plan|informe|objetivo|estrategia|marketing|comparable|análisis|calendario|presentación|comprador/,adim:/mañana|hoy|lunes|martes|miércoles|jueves|viernes|semana|a las \d|cita|firm|contrato|nos vemos|quedamos|paso a verl|empecemos|empezamos|le envío|le llamo/,kaygi:/entiendo|comprendo|tiene razón|es natural|es normal|claro|por supuesto|es comprensible/,indirim:/hago un descuento|bajo la comisión|bajamos la comisión|puedo bajar|podemos bajar|reduzco|reducimos|mitad y mitad/};
+de: var ISARET={deger:/ergebnis|wert|plan|bericht|ziel|strategie|marketing|vergleich|analyse|zeitplan|präsentation|käufer/,adim:/morgen|heute|montag|dienstag|mittwoch|donnerstag|freitag|woche|\d uhr|termin|unterschr|vertrag|treffen wir|komme ich vorbei|fangen wir an|beginnen wir|schicke ihnen|rufe sie an/,kaygi:/verstehe|nachvollziehbar|sie haben recht|natürlich|verständlich|ganz normal|selbstverständlich/,indirim:/gebe ihnen rabatt|rabatt geben|provision senken|senke die|senken wir|reduziere|reduzieren wir|halbe halbe/};
 
 # Eğitim penceresindeki akış satırı (sayı cümlenin ortasında)
 kod: 'Tanıtım ve motivasyon, ardından '+n+' bölümlük ana eğitim'

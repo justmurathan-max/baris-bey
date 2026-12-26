@@ -192,11 +192,6 @@ en: Sample answer
 es: Respuesta de ejemplo
 de: Beispielantwort
 
-tr: Bu görünümde canlı yapay zekâ kapalı. Aşağıdaki hazır sorulardan birini seçersen örnek cevabı gösteririm. Canlı denemek için sayfayı Claude içinde aç.
-en: Live AI is off in this view. Pick one of the questions below and I’ll show you a sample answer. To try it live, open the page inside Claude.
-es: La IA en vivo está desactivada en esta vista. Elige una de las preguntas de abajo y te muestro una respuesta de ejemplo. Para probarla en vivo, abre la página dentro de Claude.
-de: Live-KI ist in dieser Ansicht aus. Wähl eine der Fragen unten, dann zeige ich dir eine Beispielantwort. Um es live zu testen, öffne die Seite in Claude.
-
 tr: Barış AI düşünüyor
 en: Barış AI is thinking
 es: Barış AI está pensando
@@ -330,61 +325,16 @@ en: Return only a single JSON object in this format:\n{"puan": integer from 0 to
 es: Devuelve solo un objeto JSON con este formato:\n{"puan": número entero de 0 a 100, "ozet": "una frase", "guclu": ["como máximo 2 puntos breves"], "gelistir": ["como máximo 2 puntos breves"], "ornek_cumle": "una frase que el asesor podría decir la próxima vez", "ilgili_bolum": "Vender el resultado, Véndete primero a ti mismo, Ethos, Logos, Pathos o Venderte a ti mismo"}\n\nEscribe los valores en español, tutea al asesor y no uses rayas largas. Si el asesor habló muy poco, dilo y mantén baja la puntuación.
 de: Gib nur ein einziges JSON-Objekt in diesem Format zurück:\n{"puan": ganze Zahl von 0 bis 100, "ozet": "ein Satz", "guclu": ["höchstens 2 kurze Punkte"], "gelistir": ["höchstens 2 kurze Punkte"], "ornek_cumle": "ein Satz, den der Makler beim nächsten Mal sagen könnte", "ilgili_bolum": "Das Ergebnis verkaufen, Verkauf es zuerst dir selbst, Ethos, Logos, Pathos oder Sich selbst verkaufen"}\n\nSchreib die Werte auf Deutsch, sprich den Makler mit "du" an und verwende keine langen Gedankenstriche. Wenn der Makler sehr wenig gesagt hat, sag das und halte die Punktzahl niedrig.
 
-# Örnek prova (canlı yapay zekâ kapalıyken)
+# Örnek prova (canlı yapay zekâ kapalıyken): müşterinin hazır cümleleri, örnek cümleler ve puan notları
 tr: Bakın, açık konuşayım. Karşı sokaktaki ofis daha düşük komisyonla satarım dedi. Siz neden daha fazlasını istiyorsunuz?
 en: Look, I’ll be frank. The office across the street said they’d sell it for a lower commission. Why are you asking for more?
 es: Mire, le voy a ser sincera. La oficina de enfrente me dijo que la vendía con una comisión más baja. ¿Por qué usted pide más?
 de: Hören Sie, ich sage es offen. Das Büro gegenüber hat gesagt, es verkauft mit einer niedrigeren Provision. Warum wollen Sie mehr?
 
-tr: Çok yerinde bir soru Ayten Hanım. Komisyona geçmeden şunu sorabilir miyim: bu satış sizin için ne zaman ve hangi rakamla başarılı olur?
-en: That’s a fair question, Ms. Ayten. Before we get to the commission, may I ask: when, and at what figure, would this sale be a success for you?
-es: Es una pregunta muy acertada, señora Ayten. Antes de hablar de la comisión, ¿puedo preguntarle algo? ¿Cuándo y con qué cifra sería un éxito esta venta para usted?
-de: Eine sehr berechtigte Frage, Frau Ayten. Bevor wir über die Provision sprechen, darf ich fragen: Wann und zu welchem Betrag wäre dieser Verkauf für Sie ein Erfolg?
-
 tr: Bayramdan önce satılsın istiyorum, oğlumun düğünü var. Fiyat da konuştuğumuz rakamın altına düşmesin.
 en: I want it sold before the holiday; my son is getting married. And the price shouldn’t drop below the figure we discussed.
 es: Quiero que se venda antes de las fiestas; se casa mi hijo. Y que el precio no baje de la cifra que hablamos.
 de: Ich will, dass sie vor den Feiertagen verkauft ist, mein Sohn heiratet. Und der Preis soll nicht unter den besprochenen Betrag fallen.
-
-tr: O zaman benim işim bayramdan önce o rakamı size getirmek. Size haftalık rapor, net bir fiyat stratejisi ve ilk iki haftanın gösterim takvimini sunuyorum. Komisyon bu sonucun karşılığı.
-en: Then my job is to bring you that figure before the holiday. I’m offering you a weekly report, a clear pricing strategy and a showing schedule for the first two weeks. The commission is what you pay for that result.
-es: Entonces mi trabajo es conseguirle esa cifra antes de las fiestas. Le ofrezco un informe semanal, una estrategia de precio clara y el calendario de visitas de las dos primeras semanas. La comisión es lo que paga por ese resultado.
-de: Dann ist es meine Aufgabe, Ihnen diesen Betrag vor den Feiertagen zu bringen. Ich biete Ihnen einen wöchentlichen Bericht, eine klare Preisstrategie und den Besichtigungsplan für die ersten zwei Wochen. Die Provision ist der Gegenwert für dieses Ergebnis.
-
-tr: Haftalık rapor dediğiniz ne olacak, bir örnek gösterebilir misiniz?
-en: What would this weekly report look like? Can you show me an example?
-es: ¿Y cómo sería ese informe semanal? ¿Me puede enseñar un ejemplo?
-de: Wie sieht dieser wöchentliche Bericht aus? Können Sie mir ein Beispiel zeigen?
-
-tr: İtirazı sonuca bağladın, müşterinin asıl isteğini ortaya çıkardın.
-en: You tied the objection to the result and brought out what the client really wants.
-es: Conectaste la objeción con el resultado y sacaste a la luz lo que de verdad quiere la clienta.
-de: Du hast den Einwand mit dem Ergebnis verknüpft und herausgearbeitet, was die Kundin wirklich will.
-
-tr: Komisyona girmeden müşterinin hedefini sordun.
-en: You asked about the client’s goal before getting into the commission.
-es: Preguntaste por el objetivo de la clienta antes de entrar en la comisión.
-de: Du hast nach dem Ziel der Kundin gefragt, bevor es um die Provision ging.
-
-tr: Teklifini somut bir planla destekledin.
-en: You backed up your offer with a concrete plan.
-es: Respaldaste tu propuesta con un plan concreto.
-de: Du hast dein Angebot mit einem konkreten Plan untermauert.
-
-tr: Bayram tarihinden geriye doğru takvim kurmadın.
-en: You didn’t build a timeline working back from the holiday date.
-es: No construiste un calendario hacia atrás desde la fecha de las fiestas.
-de: Du hast keinen Zeitplan rückwärts vom Feiertagstermin aufgebaut.
-
-tr: Bir sonraki adımı, yani imza ya da ziyaret gününü önermedin.
-en: You didn’t propose the next step, such as a date for signing or a visit.
-es: No propusiste el siguiente paso, es decir, el día de la firma o de la visita.
-de: Du hast den nächsten Schritt, also einen Termin für Unterschrift oder Besuch, nicht vorgeschlagen.
-
-tr: Yarın 11’de rapor örneğiyle gelip yetki sözleşmesini birlikte okuyalım mı?
-en: Shall I come by tomorrow at 11 with a sample report so we can go through the listing agreement together?
-es: ¿Le parece que mañana a las 11 venga con un informe de ejemplo y leamos juntos el contrato de exclusiva?
-de: Soll ich morgen um 11 Uhr mit einem Beispielbericht vorbeikommen, damit wir den Maklervertrag gemeinsam durchgehen?
 
 tr: Sonucu Satmak
 en: Selling the Result
@@ -420,11 +370,6 @@ tr: Prova durduruldu.
 en: Rehearsal stopped.
 es: Ensayo detenido.
 de: Übung gestoppt.
-
-tr: Ayten Hanım · müşteri
-en: Ms. Ayten · client
-es: Sra. Ayten · cliente
-de: Frau Ayten · Kundenrolle
 
 tr: Danışman
 en: Agent
@@ -505,3 +450,219 @@ tr: Barış AI provanı değerlendiriyor...
 en: Barış AI is evaluating your rehearsal...
 es: Barış AI está evaluando tu ensayo...
 de: Barış AI bewertet deine Übung...
+
+# Örnek mod: fiyat sorusu, hazır cevabı olmayan soru ve yazışılabilen prova (26 Aralık 2026)
+tr: Kendi fikrini değil, piyasanın fikrini konuş. Önce analizi nasıl yaptığını söyle: "Evinizin aynısı yok ama rakipleri var; evinize bakan alıcı bu evlere de bakacak."\nSatışta olan, satılamayan ve satılmış evleri yorum katmadan göster. "Başkası daha yükseğe satarım dedi" derse: "Evinizi emlakçılar değil, bu bölgenin alıcıları alacak."\nPortföyü almak için yüksek fiyatı kabul etme.\nİlgili bölüm: Satışın Şifreleri, Logos
+en: Talk about the market’s opinion, not your own. First explain how you did the analysis: "There’s no other home exactly like yours, but it has competitors; the buyer who looks at yours will look at these too."\nShow the homes that are listed, the ones that didn’t sell and the ones that sold, without comment. If they say "Someone else told me they’d sell it for more": "Agents won’t buy your home, the buyers in this area will."\nDon’t accept a high price just to win the listing.\nRelated section: Satışın Şifreleri, Logos
+es: Habla de la opinión del mercado, no de la tuya. Explica primero cómo hiciste el análisis: "No hay otra casa igual que la suya, pero tiene competencia; el comprador que mire la suya mirará también estas."\nMuestra las que están en venta, las que no se vendieron y las vendidas, sin comentarios. Si dice "otro me dijo que la vende más cara": "Su casa no la comprarán las inmobiliarias, sino los compradores de esta zona."\nNo aceptes un precio alto solo para conseguir la captación.\nSección relacionada: Satışın Şifreleri, Logos
+de: Sprich über die Meinung des Marktes, nicht über deine. Erklär zuerst, wie du die Analyse gemacht hast: "Ihr Haus gibt es kein zweites Mal, aber es hat Konkurrenz; wer sich Ihr Haus ansieht, sieht sich auch diese an."\nZeig die angebotenen, die nicht verkauften und die verkauften Objekte ohne Kommentar. Wenn es heißt "Ein anderer verkauft es teurer": "Ihr Haus kaufen nicht die Makler, sondern die Käufer in dieser Gegend."\nNimm keinen überhöhten Preis an, nur um den Auftrag zu bekommen.\nPassendes Kapitel: Satışın Şifreleri, Logos
+
+tr: Bu soru için hazır bir örnek cevabım yok. Burada komisyon, tek yetki, fiyat, kararsız alıcı ve ilk telefon konularında örnek gösterebiliyorum.\nMasterclass Akademi’de Barış AI kendi sorularını da cevaplayacak.
+en: I don’t have a sample answer for this question. Here I can show examples on commission, exclusive listings, price, undecided buyers and the first phone call.\nInside Masterclass Akademi, Barış AI will answer your own questions too.
+es: No tengo una respuesta de ejemplo para esta pregunta. Aquí puedo mostrarte ejemplos sobre comisión, exclusiva, precio, compradores indecisos y la primera llamada.\nEn Masterclass Akademi, Barış AI responderá también a tus propias preguntas.
+de: Für diese Frage habe ich keine Beispielantwort. Hier kann ich dir Beispiele zu Provision, Alleinauftrag, Preis, unentschlossenen Käufern und dem ersten Anruf zeigen.\nIn der Masterclass Akademi wird Barış AI auch deine eigenen Fragen beantworten.
+
+tr: Güzel konuşuyorsunuz ama diğer ofis de aynı şeyleri söyledi. Farkınız ne?
+en: You speak well, but the other office said the same things. What makes you different?
+es: Habla usted muy bien, pero la otra oficina me dijo lo mismo. ¿Qué le diferencia?
+de: Das klingt gut, aber das andere Büro hat dasselbe gesagt. Was unterscheidet Sie?
+
+tr: Peki beni ne sıklıkla bilgilendireceksiniz? Geçen sefer haftalarca ses çıkmadı.
+en: And how often will you keep me informed? Last time I didn’t hear a thing for weeks.
+es: ¿Y cada cuánto me va a informar? La última vez pasaron semanas sin noticias.
+de: Und wie oft halten Sie mich auf dem Laufenden? Beim letzten Mal habe ich wochenlang nichts gehört.
+
+tr: Yine de biraz indirim yaparsanız size veririm.
+en: Still, if you give me a small discount, I’ll list with you.
+es: Aun así, si me hace un pequeño descuento, se la doy a usted.
+de: Trotzdem: Wenn Sie mir etwas nachlassen, bekommen Sie den Auftrag.
+
+tr: Peki, anladım. Ne zaman başlıyoruz, ne imzalıyoruz?
+en: All right, I see. When do we start, and what do we sign?
+es: De acuerdo, lo entiendo. ¿Cuándo empezamos y qué firmamos?
+de: Gut, verstanden. Wann fangen wir an, und was unterschreiben wir?
+
+tr: Aynı bedeli alsaydım neden öbür ofisi değil de beni tercih ederdiniz?
+en: If I charged the same as them, why would you choose me over the other office?
+es: Si yo cobrara lo mismo, ¿por qué me elegiría a mí y no a la otra oficina?
+de: Wenn ich dasselbe verlangen würde, warum würden Sie mich und nicht das andere Büro wählen?
+
+tr: Evimi üç ofise verdim zaten. Ne kadar çok emlakçı, o kadar çok alıcı. Size neden tek yetki vereyim?
+en: I’ve already given my home to three offices. The more agents, the more buyers. Why should I give you an exclusive?
+es: Ya he dado mi casa a tres oficinas. Cuantas más inmobiliarias, más compradores. ¿Por qué debería darle la exclusiva?
+de: Ich habe mein Haus schon drei Büros gegeben. Je mehr Makler, desto mehr Käufer. Warum sollte ich Ihnen einen Alleinauftrag geben?
+
+tr: Üç haftadır ilanda. Arayan çok ama ciddi kimse gelmedi açıkçası.
+en: It’s been listed for three weeks. Plenty of calls, but honestly nobody serious.
+es: Lleva tres semanas anunciada. Llaman mucho, pero la verdad es que nadie serio.
+de: Es ist seit drei Wochen inseriert. Viele rufen an, aber ehrlich gesagt war niemand Ernsthaftes dabei.
+
+tr: Herkes böyle söylüyor. Ben riske girmek istemem.
+en: Everybody says that. I don’t want to take a risk.
+es: Todos dicen lo mismo. Yo no quiero arriesgarme.
+de: Das sagen alle. Ich will kein Risiko eingehen.
+
+tr: Bir ay içinde sonuç görmezsem ne olacak?
+en: What happens if I don’t see a result within a month?
+es: ¿Qué pasa si en un mes no veo resultados?
+de: Was ist, wenn ich in einem Monat kein Ergebnis sehe?
+
+tr: Diğer ofisler de çalışıyor. Sizin farkınız ne?
+en: The other offices are working on it too. What’s different about you?
+es: Las otras oficinas también trabajan. ¿Qué le diferencia a usted?
+de: Die anderen Büros arbeiten auch daran. Was machen Sie anders?
+
+tr: Tamam, sözleşmeye bir bakalım. Ne zaman gelirsiniz?
+en: Okay, let’s have a look at the contract. When can you come?
+es: De acuerdo, veamos el contrato. ¿Cuándo puede venir?
+de: Gut, schauen wir uns den Vertrag an. Wann kommen Sie?
+
+tr: Elinizde ikisi yetkisiz, biri sözleşmeli üç ev olsa zamanınızı önce hangisine ayırırdınız?
+en: If you had three homes, two without an exclusive and one under contract, which one would you give your time to first?
+es: Si tuviera tres casas, dos sin exclusiva y una con contrato, ¿a cuál dedicaría antes su tiempo?
+de: Wenn Sie drei Häuser hätten, zwei ohne Auftrag und eines mit Vertrag: Welchem würden Sie Ihre Zeit zuerst widmen?
+
+tr: Bu evde çocukluğum geçti. Bölgedeki diğer evlerle kıyaslanamaz, bu fiyatın altına inmem.
+en: I grew up in this house. You can’t compare it with the others in the area; I won’t go below this price.
+es: En esta casa pasé mi infancia. No se puede comparar con las demás de la zona; no bajo de este precio.
+de: In diesem Haus bin ich aufgewachsen. Man kann es nicht mit den anderen in der Gegend vergleichen, unter diesen Preis gehe ich nicht.
+
+tr: Yaz gelmeden satmak istiyorum, başka şehre taşınacağım.
+en: I want to sell before summer; I’m moving to another city.
+es: Quiero vender antes del verano, me mudo a otra ciudad.
+de: Ich möchte vor dem Sommer verkaufen, ich ziehe in eine andere Stadt.
+
+tr: Başka bir ofis bu fiyattan satarım dedi. Siz satamaz mısınız?
+en: Another office said they’d sell it at this price. Can’t you?
+es: Otra oficina me dijo que la vende a este precio. ¿Usted no puede?
+de: Ein anderes Büro hat gesagt, es verkauft zu diesem Preis. Können Sie das nicht?
+
+tr: Peki, ama ilk ay benim fiyatımla denesek olmaz mı?
+en: All right, but couldn’t we try my price for the first month?
+es: Bien, pero ¿no podríamos probar el primer mes con mi precio?
+de: Gut, aber könnten wir es im ersten Monat nicht mit meinem Preis versuchen?
+
+tr: Bence siz bu evin değerini anlamıyorsunuz.
+en: I don’t think you understand what this home is worth.
+es: Creo que usted no entiende lo que vale esta casa.
+de: Ich glaube, Sie verstehen nicht, was dieses Haus wert ist.
+
+tr: Tamam, birlikte bakalım. Ne zaman gelirsiniz?
+en: Okay, let’s look at it together. When can you come?
+es: De acuerdo, mirémoslo juntos. ¿Cuándo puede venir?
+de: Gut, schauen wir es uns gemeinsam an. Wann kommen Sie?
+
+tr: Evinizin aynısı yok ama rakipleri var. Son satılan evlere birlikte bakalım, fiyata siz karar verin.
+en: There’s no other home like yours, but it has competitors. Let’s look at the recent sales together, and you decide on the price.
+es: No hay otra casa como la suya, pero tiene competencia. Veamos juntos las últimas ventas y usted decide el precio.
+de: Ihr Haus gibt es kein zweites Mal, aber es hat Konkurrenz. Schauen wir uns die letzten Verkäufe gemeinsam an, über den Preis entscheiden Sie.
+
+tr: Ev güzel, beğendim ama eşimle konuşup size dönerim.
+en: It’s a nice home, I like it, but I’ll talk to my spouse and get back to you.
+es: La casa es bonita, me gusta, pero lo hablo con mi pareja y le digo algo.
+de: Das Haus ist schön, es gefällt mir, aber ich spreche mit meiner Partnerin und melde mich.
+
+tr: Açıkçası fiyat biraz zorluyor, eşim de oradan soracak.
+en: Honestly, the price is a bit of a stretch, and that’s what my spouse will ask about.
+es: La verdad es que el precio nos aprieta un poco, y mi pareja me preguntará por eso.
+de: Ehrlich gesagt ist der Preis etwas hoch für uns, und genau danach wird meine Partnerin fragen.
+
+tr: Anlıyorum ama acele etmek istemiyoruz.
+en: I understand, but we don’t want to rush.
+es: Lo entiendo, pero no queremos precipitarnos.
+de: Ich verstehe, aber wir wollen nichts überstürzen.
+
+tr: Yarın akşam eşimle birlikte bir kez daha bakabilir miyiz?
+en: Could I come and see it once more tomorrow evening with my spouse?
+es: ¿Podríamos verla otra vez mañana por la tarde con mi pareja?
+de: Könnten wir es uns morgen Abend noch einmal zusammen mit meiner Partnerin ansehen?
+
+tr: Biz yine de bir düşünelim.
+en: We’d still like to think about it.
+es: Aun así, nos lo vamos a pensar.
+de: Wir überlegen es uns trotzdem noch einmal.
+
+tr: Tamam, o zaman yarın görüşelim.
+en: Okay, let’s talk tomorrow then.
+es: De acuerdo, entonces hablamos mañana.
+de: Gut, dann sprechen wir morgen.
+
+tr: Çok doğal. Eşinize anlatırken sizi en çok düşündüren ne olur?
+en: That makes perfect sense. When you tell your spouse about it, what will be on your mind most?
+es: Es muy normal. Cuando se lo cuente a su pareja, ¿qué será lo que más le haga dudar?
+de: Das ist ganz natürlich. Wenn Sie Ihrer Partnerin davon erzählen, was wird Sie am meisten beschäftigen?
+
+tr: İndirimle başlama, önce değeri anlat.
+en: Don’t start with a discount; explain the value first.
+es: No empieces con un descuento; explica antes el valor.
+de: Fang nicht mit einem Rabatt an, erklär zuerst den Wert.
+
+tr: Cevapların kısa kaldı, iki üç cümleyle aç.
+en: Your replies were short; use two or three sentences.
+es: Tus respuestas fueron cortas; desarróllalas en dos o tres frases.
+de: Deine Antworten waren kurz, nimm dir zwei, drei Sätze.
+
+tr: Soru sorup müşterinin asıl isteğini açtın.
+en: You asked questions and brought out what the client really wants.
+es: Preguntaste y sacaste a la luz lo que de verdad quiere el cliente.
+de: Du hast gefragt und herausgefunden, was der Kunde wirklich will.
+
+tr: Önce bir soru sor: müşterinin hedefi ve kaygısı ne?
+en: Start with a question: what is the client’s goal, and what worries them?
+es: Empieza con una pregunta: ¿cuál es el objetivo del cliente y qué le preocupa?
+de: Fang mit einer Frage an: Was ist das Ziel des Kunden, und was macht ihm Sorgen?
+
+tr: Görüşmeyi net bir sonraki adıma bağladın.
+en: You led the conversation to a clear next step.
+es: Llevaste la conversación a un siguiente paso claro.
+de: Du hast das Gespräch zu einem klaren nächsten Schritt geführt.
+
+tr: Görüşmeyi tarihli bir sonraki adımla bitir.
+en: End the conversation with a dated next step.
+es: Termina la conversación con un siguiente paso con fecha.
+de: Beende das Gespräch mit einem nächsten Schritt samt Termin.
+
+tr: Cevabını sonuca ve somut bir plana bağladın.
+en: You tied your answer to a result and a concrete plan.
+es: Conectaste tu respuesta con un resultado y un plan concreto.
+de: Du hast deine Antwort mit einem Ergebnis und einem konkreten Plan verknüpft.
+
+tr: Cevabını somut bir plana ya da sonuca bağla.
+en: Tie your answer to a concrete plan or result.
+es: Conecta tu respuesta con un plan concreto o un resultado.
+de: Verknüpfe deine Antwort mit einem konkreten Plan oder Ergebnis.
+
+tr: Kaygıyı kabul ettin, savunmaya geçmedin.
+en: You acknowledged the concern instead of getting defensive.
+es: Reconociste la preocupación sin ponerte a la defensiva.
+de: Du hast die Sorge anerkannt, statt dich zu verteidigen.
+
+tr: Önce kaygıyı kabul et, sonra cevap ver.
+en: Acknowledge the concern first, then answer.
+es: Reconoce primero la preocupación y luego responde.
+de: Erkenne zuerst die Sorge an, dann antworte.
+
+tr: İtirazı karşıladın, müşteriyi bir sonraki adıma taşıdın.
+en: You handled the objection and moved the client to the next step.
+es: Resolviste la objeción y llevaste al cliente al siguiente paso.
+de: Du hast den Einwand gelöst und den Kunden zum nächsten Schritt geführt.
+
+tr: İyi bir başlangıç, eksik kalan birkaç nokta var.
+en: A good start, with a few points still missing.
+es: Un buen comienzo, aunque faltan algunos puntos.
+de: Ein guter Anfang, ein paar Punkte fehlen noch.
+
+tr: Müşteri henüz ikna olmadı. Önce dinle, sonra sonucu konuş.
+en: The client isn’t convinced yet. Listen first, then talk about the result.
+es: El cliente aún no está convencido. Escucha primero y habla después del resultado.
+de: Der Kunde ist noch nicht überzeugt. Hör zuerst zu, dann sprich über das Ergebnis.
+
+tr: · örnek prova
+en: · sample rehearsal
+es: · ensayo de ejemplo
+de: · Beispielübung
+
+tr: Görüşme burada bitiyor. Son sözünü yaz ya da “Bitir ve puanla” de.
+en: The conversation ends here. Write your last word or choose “Finish and score.”
+es: La conversación termina aquí. Escribe tu última respuesta o elige “Terminar y puntuar”.
+de: Das Gespräch endet hier. Schreib dein Schlusswort oder wähle „Beenden und bewerten“.

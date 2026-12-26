@@ -431,17 +431,19 @@ button{cursor:pointer}
 .chips button:disabled{opacity:.45;cursor:default}
 .chips.scen{padding-top:14px}
 @media (min-width:1001px){.chips{flex-wrap:wrap}}
-.cmp{display:flex;gap:8px;align-items:center;padding:12px;border-top:1px solid rgba(0,0,0,.08)}
-.cmp input{flex:1;min-width:0;height:52px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:var(--g0);color:var(--tx);padding:0 20px;font:400 15px var(--fb);outline:none;transition:border-color .2s}
-.cmp input:focus{border-color:rgba(0,0,0,.45)}
-.cmp input::placeholder{color:#8B8B93}
-.cmp input:disabled{opacity:.5}
+.cmp{display:flex;gap:8px;align-items:flex-end;padding:12px;border-top:1px solid rgba(0,0,0,.08)}
+.cmp textarea{flex:1;min-width:0;height:52px;margin:0;border-radius:26px;border:1px solid rgba(0,0,0,.12);background:var(--g0);color:var(--tx);padding:14px 20px;font:400 16px/1.4 var(--fb);outline:none;resize:none;overflow-y:hidden;overscroll-behavior:contain;transition:border-color .2s}
+.cmp textarea:focus{border-color:rgba(0,0,0,.45)}
+.cmp textarea::placeholder{color:#6F6F77}
+.cmp textarea:disabled{opacity:.5}
 .send,.stop{width:52px;height:52px;flex:none;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
 .send{background:#000;color:#fff}
 .stop{background:var(--g1);color:#000}
 .send svg,.stop svg{width:18px;height:18px}
 .send:disabled{opacity:.3;cursor:default}
-.cmp .end{flex:none}
+.cmp .end{flex:none;margin-bottom:4px}
+.bitis{align-self:center;max-width:34ch;padding:4px 0;color:var(--mu);font-size:14px;line-height:1.45;text-align:center}
+.sc-cols.tek{grid-template-columns:1fr}
 .pv-in{margin:auto 0;padding:24px;border-radius:22px;background:var(--g0);display:grid;gap:12px;justify-items:start}
 .pv-in .who{font:600 12px/1 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
 .pv-in h3{margin:0;font:500 26px/1.1 var(--fd);letter-spacing:-.03em}
@@ -464,7 +466,7 @@ button{cursor:pointer}
 .sc-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .rel-c{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#FDE7E8;color:#B3161E;font:600 12.5px/1 var(--fb)}
 @media (max-width:1000px){.ai-g{grid-template-columns:1fr}}
-@media (max-width:520px){.sc-cols{grid-template-columns:1fr}.cs{height:640px;border-radius:24px}.cmp .end{padding:0 12px}}
+@media (max-width:520px){.sc-cols{grid-template-columns:1fr}.cs{height:640px;border-radius:24px}#provaForm{flex-wrap:wrap}#provaForm textarea{flex:1 1 calc(100% - 60px)}.cmp .end{order:3;flex:1 1 100%;margin:0}}
 
 /* =================== AKADEMİ =================== */
 .ak-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px clamp(32px,6vw,112px);align-items:end}
@@ -813,7 +815,7 @@ button{cursor:pointer}
 .kc:hover .kc-t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1200px){.kt-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1000px){.kt-g{grid-template-columns:repeat(3,minmax(0,1fr))}.kt-h{grid-template-columns:1fr}}
-@media (max-width:640px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-r{display:none}}
+@media (max-width:640px){.kt-g{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-r,.kc .pc-top .dm+.dm{display:none}}
 
 /* Eğitim penceresi */
 .tr-res{margin:0;font:500 clamp(20px,1.7vw,26px)/1.22 var(--fd);letter-spacing:-.022em}
@@ -835,7 +837,8 @@ button{cursor:pointer}
 .tr-doc b{display:block;font:600 14.5px/1.25 var(--fb)}
 .tr-doc small{display:block;color:var(--mu);font-size:12.5px;margin-top:3px}
 .mdg .pc{position:sticky;top:0}
-@media (max-width:760px){.mdg .pc{position:relative;aspect-ratio:4/3}}
+/* Dar ekranda pencerenin üstünde yalnız fotoğraf: kapaktaki yazı bu genişlikte yüzü örtüyordu, başlık hemen altında zaten yazıyor */
+@media (max-width:760px){.mdg .pc{position:relative;aspect-ratio:4/3}.mdg .pc-in,.mdg .pc-top,.mdg .pc::before,.mdg .pd-img .lt{display:none}.mdg .pc::after,.mdg .pd-img.ph::after{background:none}}
 @media (max-width:560px){.tr-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .lg-n{margin:16px 0 0;color:var(--mu);font-size:14px;line-height:1.5}
@@ -894,6 +897,8 @@ html.rv-on .rv:not(.rv-w){opacity:0;transform:translateY(28px);transition:opacit
 html.rv-on .rv.rv-in:not(.rv-w){opacity:1;transform:none}
 html.rv-on .rv-w .w>span{transition:transform 1.05s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0s) + var(--wi) * 55ms)}
 html.rv-on .rv-w:not(.rv-in) .w>span{transform:translateY(112%)}
+/* Telefonda 16 pikselden küçük yazılı kutuya dokununca sayfa kendiliğinden yakınlaşıyor (iPhone); dokunmatikte kutular 16 piksel */
+@media (pointer:coarse){input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -1200,8 +1205,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <h3 class="h3">Satışın Şifreleri</h3>
         <p>Un curso centrado en hacer que el cliente compre en lugar de venderle: Vender el resultado, Véndete primero a ti mismo, Ethos, Logos, Pathos y Venderte a ti mismo. Mira primero la presentación de 17 minutos y luego decide.</p>
         <ul class="ck"><li><svg aria-hidden="true"><use href="#i-k"/></svg>9,5 horas de vídeo y 9,5 horas de audio</li><li><svg aria-hidden="true"><use href="#i-k"/></svg>13 vídeos de coaching y apuntes en PDF</li><li><svg aria-hidden="true"><use href="#i-k"/></svg>Libro firmado, enviado en 5 días laborables</li></ul>
-        <p class="vsl-f"><b class="vsl-fy" data-u="ss">9.797 TL</b><small>IVA incluido</small></p>
-        <div class="vsl-cta"><a class="btn btn-k" href="mailto:bariskilicarslan@gmail.com?subject=Pedido%3A%20Sat%C4%B1%C5%9F%C4%B1n%20%C5%9Eifreleri">Pedir por correo</a><button class="btn btn-ok" type="button" data-open="m-apply">Empezar en equipo</button></div>
+        <!--URETILEN:vsl--><div class="vsl-cta"><button class="btn btn-k" type="button" data-prod="ss">Ver</button><button class="btn btn-ok" type="button" data-open="m-apply">Empezar en equipo</button></div><!--/URETILEN:vsl-->
       </div>
     </div>
     <div class="kt-h">
@@ -1278,7 +1282,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         </div>
         <form class="cmp" id="sorForm" autocomplete="off">
           <label class="sr" for="sorInput">Tu pregunta</label>
-          <input id="sorInput" type="text" placeholder="Escribe tu pregunta..." maxlength="600">
+          <textarea id="sorInput" rows="1" placeholder="Escribe tu pregunta..." maxlength="600"></textarea>
           <button class="stop" id="sorStop" type="button" hidden aria-label="Detener"><svg aria-hidden="true"><use href="#i-q"/></svg></button>
           <button class="send" type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="#i-u"/></svg></button>
         </form>
@@ -1293,7 +1297,7 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <div class="msgs" id="provaMsgs" aria-live="polite"></div>
         <form class="cmp" id="provaForm" autocomplete="off">
           <label class="sr" for="provaInput">Tu respuesta</label>
-          <input id="provaInput" type="text" placeholder="Responde como asesor..." maxlength="600" disabled>
+          <textarea id="provaInput" rows="1" placeholder="Responde como asesor..." maxlength="600"></textarea>
           <button class="stop" id="provaStop" type="button" hidden aria-label="Detener"><svg aria-hidden="true"><use href="#i-q"/></svg></button>
           <button class="btn btn-ok btn-sm end" id="provaEnd" type="button" disabled>Terminar y puntuar</button>
           <button class="send" type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="#i-u"/></svg></button>
@@ -1385,11 +1389,11 @@ document.addEventListener('DOMContentLoaded',function(){var im=document.querySel
         <span class="pd-n"><b>Satışın Şifreleri ile Sonucu Satmak</b><span>Libro · Los 12 códigos de la persuasión</span><em class="pd-p" data-u="kitap">Pronto a la venta</em><i>Ver<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="ss" data-cat="online">
-        <span class="pd-img ph" style="--pos:50% 26%"><img loading="lazy" decoding="async" src="../img/hero-armsup.webp" alt=""><span class="badge">Más vendido</span><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="s" style="font-size:44px;font-size:15cqi">Satışın</span><span class="c" style="font-size:54px;font-size:18.5cqi">ŞİFRELERİ</span></span></span>
-        <span class="pd-n"><b>Satışın Şifreleri</b><span>Curso online · 9,5 horas</span><em class="pd-p" data-u="ss">9.797 TL</em><i>Ver<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
+        <span class="pd-img ph" style="--pos:50% 0%"><img loading="lazy" decoding="async" src="../img/foto/set-ss.webp" alt=""><span class="badge">Más vendido</span><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="s" style="font-size:44px;font-size:15cqi">Satışın</span><span class="c" style="font-size:54px;font-size:18.5cqi">ŞİFRELERİ</span></span></span>
+        <span class="pd-n"><b>Satışın Şifreleri</b><span>Curso online · 9,5 horas</span><em class="pd-p" data-u="ss">Pronto a la venta</em><i>Ver<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="gus" data-cat="online">
-        <span class="pd-img ph dim" style="--pos:30% 50%"><img loading="lazy" decoding="async" src="../img/banner.webp" alt=""><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="w" style="font-size:14px;font-size:5cqi">GAYRİMENKULÜN</span><span class="c" style="font-size:86px;font-size:30cqi">USTA</span><span class="s" style="font-size:38px;font-size:13cqi">Satışçıları</span></span></span>
+        <span class="pd-img ph" style="--pos:50% 0%"><img loading="lazy" decoding="async" src="../img/foto/set-gus.webp" alt=""><span class="lt"><span class="k">BARIŞ KILIÇARSLAN</span><span class="w" style="font-size:14px;font-size:5cqi">GAYRİMENKULÜN</span><span class="c" style="font-size:86px;font-size:30cqi">USTA</span><span class="s" style="font-size:38px;font-size:13cqi">Satışçıları</span></span></span>
         <span class="pd-n"><b>Gayrimenkulün Usta Satışçıları</b><span>Curso online · 6 entrevistas</span><em class="pd-p" data-u="gus">9.797 TL</em><i>Ver<svg aria-hidden="true"><use href="#i-r"/></svg></i></span>
       </button>
       <button class="pd" type="button" data-prod="akademi" data-cat="akademi">
@@ -1747,7 +1751,7 @@ var PROGS={
 function fillCk(ul,arr){ul.replaceChildren();arr.forEach(function(x){var li=el('li');li.append(ico('i-k',18),document.createTextNode(x));ul.append(li);});}
 function openProg(k){var p=PROGS[k];if(!p)return;var im=$('#mp-img');im.src=p.img;im.style.objectPosition=p.pos;$('#mp-k').textContent=p.k;$('#mp-t').textContent=p.t;$('#mp-d').textContent=p.d;fillCk($('#mp-ul'),p.ul);$('#mp-cta').setAttribute('data-corp',p.topic);openModal('m-prog');}
 var EPS=[['Ayça Aral','Los secretos para ser campeón de las operaciones compartidas','50 min'],['Ulvi Kocailik','Los secretos del éxito en el inmobiliario comercial','1 hora'],['Can Alisbah','Asesoría inmobiliaria valiente','56 min'],['Erhan Vardar','Éxito constante gracias a la especialización en una zona',''],['Evren Topal','Maestría en crear relaciones y en marketing digital',''],['Evrim Kırmızıtaş','Pensar en grande para grandes operaciones','']];
-/*URETILEN:fiyat*/var FIYAT={"ss":{"f":9797,"t":"9.797 TL"},"gus":{"f":9797,"t":"9.797 TL"},"kitap":null};/*/URETILEN:fiyat*/
+/*URETILEN:fiyat*/var FIYAT={"ss":null,"gus":{"f":9797,"t":"9.797 TL"},"kitap":null};/*/URETILEN:fiyat*/
 var PROD={
   kitap:{k:'Libro',t:'Satışın Şifreleri ile Sonucu Satmak',d:'Los 12 códigos de la persuasión instintiva, lógica y emocional. Un libro de ventas probado sobre el terreno y ameno, sobre hacer que el cliente compre en lugar de venderle.',ul:['Libro firmado','Incluido con el curso online Satışın Şifreleri'],q:[['Este libro está escrito para quienes quieren ser campeones de ventas.','Hasan Can','Campeón mundial inmobiliario, RE/MAX'],['Si quieres ser el mejor en ventas, no basta con trabajar. Si quieres aprender los secretos del éxito en ventas a través de los detalles que marcan la diferencia, mi consejo es que leas este libro tan ameno.','Bülent Diker','Líder del equipo n.º 1 en ventas de Turquía, Borusan Oto']],c1:'Comprar',c2:null},
   ss:{k:'Curso online',t:'Satışın Şifreleri',d:'Un curso centrado en hacer que el cliente compre en lugar de venderle. Módulos: Vender el resultado, Véndete primero a ti mismo, Ethos, Logos, Pathos y Venderte a ti mismo.',ul:['9,5 horas de vídeo','9,5 horas de audio','13 vídeos de coaching','Apuntes de formación en PDF y libro firmado'],c1:'Empieza ya',c2:'Empezar en equipo'},
@@ -1838,7 +1842,7 @@ function evRow(ev,past){
 var samplePromise=(window.claude&&typeof window.claude.use==='function')?window.claude.use('sample').then(function(s){return s||null;},function(){return null;}):Promise.resolve(null);
 var sampleOff=false,statusEl=$('#aiStatus');
 function setStatus(mode){statusEl.dataset.mode=mode;statusEl.querySelector('span').textContent=mode==='live'?'En vivo':(mode==='demo'?'Modo de ejemplo':'Conectando');}
-samplePromise.then(function(s){setStatus(s?'live':'demo');});
+samplePromise.then(function(s){setStatus(s?'live':'demo');if(!s&&provaBekle)resetProva();});
 function getSample(){if(sampleOff)return Promise.resolve(null);return samplePromise.then(function(s){return s||null;});}
 var OFF={not_granted:1,sampling_disabled:1,not_declared:1,capability_disabled:1,capability_removed:1};
 function errText(code){switch(code){
@@ -1872,29 +1876,43 @@ Reglas:
 - En temas ajenos a la venta inmobiliaria, di en una frase que quedan fuera de tu ámbito.
 - No uses títulos, emojis, tablas ni rayas largas.`;
 
-function addMsg(list,who,text,label){var row=el('div','msg '+who);if(label)row.append(el('div','msg-l',label));var b=el('div','bub');row.append(b);list.append(row);if(text)renderText(b,text);list.scrollTop=list.scrollHeight;return b;}
+/* Son mesaj görünsün; konuşma alanından uzunsa başından başlasın */
+function kaydir(list,row){var alt=list.scrollHeight-list.clientHeight,ust=row?list.scrollTop+row.getBoundingClientRect().top-list.getBoundingClientRect().top-14:alt;list.scrollTop=Math.max(0,Math.min(alt,ust));}
+function addMsg(list,who,text,label){var row=el('div','msg '+who);if(label)row.append(el('div','msg-l',label));var b=el('div','bub');row.append(b);list.append(row);if(text)renderText(b,text);kaydir(list,row);return b;}
+/* Yazma kutusu: yazı uzadıkça büyür. Fareyle kullanılan cihazda Enter gönderir, Shift+Enter satır açar; telefonda Enter satır açar, gönderme düğmeyle. */
+var FARE=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+function kutuBoyu(t){if(!t.offsetParent)return;t.style.height='auto';var h=t.scrollHeight+2;t.style.height=Math.min(h,190)+'px';t.style.overflowY=h>190?'auto':'hidden';}
+function kutuBosalt(t){t.value='';t.style.height='';t.style.overflowY='';}
+function yazmaKutusu(t,form,gonder){
+  t.addEventListener('input',function(){kutuBoyu(t);});
+  t.addEventListener('keydown',function(e){if(e.key==='Enter'&&FARE&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}});
+  /* düğmeye basınca telefonun klavyesi kapanmasın */
+  gonder.addEventListener('mousedown',function(e){e.preventDefault();});
+}
 function isRel(t){return t.toLocaleLowerCase('es').indexOf('sección relacionada')===0;}
 function renderText(b,text){
   b.classList.remove('thinking');b.replaceChildren();
   var clean=String(text).replace(/\*\*/g,'').replace(/\s*[—–]\s*/g,', ').trim();
   clean.split(/\n+/).forEach(function(line){var t=line.trim();if(!t)return;var e;if(isRel(t)){e=el('div','rel',t);}else if(/^[-•*]\s+/.test(t)){e=el('div','li',t.replace(/^[-•*]\s+/,''));}else{e=el('p',null,t);}b.append(e);});
-  var list=b.closest('.msgs');if(list)list.scrollTop=list.scrollHeight;
+  var list=b.closest('.msgs');if(list)kaydir(list,b.closest('.msg'));
 }
 function thinking(b,label){b.classList.add('thinking');b.replaceChildren();var s=el('span','dots');s.setAttribute('role','status');s.setAttribute('aria-label',label||'Pensando');for(var i=0;i<3;i++)s.append(el('i'));b.append(s);}
 function noteIn(b,msg){b.append(el('div','err',msg));}
-function exTag(b,txt){b.prepend(el('span','ex',txt));}
+function exTag(b,txt){b.prepend(el('span','ex',txt));var list=b.closest('.msgs');if(list)kaydir(list,b.closest('.msg'));}
 
 /* ----- Barış'a sor ----- */
 var FALLBACK_SOR=[
-  {k:'comisión',a:'No defiendas la comisión, habla del resultado. Al propietario no le preocupa el porcentaje, sino el dinero que le quedará y cuánto tardará la venta. Pregunta primero: "¿Cómo sería para usted una venta exitosa, a qué precio y en cuánto tiempo?"\nCuando tengas la respuesta, conecta tu plan con ese resultado: "Hablemos de la comisión, pero antes hablemos de esto: ¿cómo vendemos esta casa al comprador adecuado, al precio adecuado y lo antes posible? Si mi plan no le da ese resultado, la comisión no tiene ningún sentido."\nSi empiezas con un descuento, también descuentas tu valor.\nSección relacionada: Satışın Şifreleri, Vender el resultado'},
-  {k:'tres inmobiliarias',a:'Tres inmobiliarias es la idea del propietario de que "cuantos más escaparates, mejor". No intentes demostrarle que se equivoca; pregunta primero: "Desde que la dio a tres oficinas, ¿cuántos compradores serios han venido?"\nLuego muestra la lógica: la misma casa aparece anunciada a tres precios distintos y el comprador ve margen para regatear. "Con la exclusiva le prometo un informe semanal, un plan de marketing claro y movimiento medible en los primeros 30 días. Si no, recupera la exclusiva."\nLa confianza no la crea una promesa, sino un plan.\nSección relacionada: Satışın Şifreleri, Logos'},
-  {k:'pareja',a:'"Déjeme hablarlo con mi pareja" suele significar "aún me queda una duda". No lo dejes ahí; ábrelo con suavidad: "Es muy normal. Cuando se lo cuente a su pareja, ¿qué será lo que más le haga dudar: el precio, la ubicación u otra cosa?"\nCuando salga la objeción real, respóndela. Después concreta el siguiente paso: "¿Volvemos mañana por la tarde con su pareja? ¿Le viene mejor a las siete o a las ocho?"\nNo tomas tú la decisión; se la pones fácil.\nSección relacionada: Satışın Şifreleri, Pathos'},
-  {k:'confianza',a:'En la primera llamada, la confianza se gana escuchando, no hablando mucho. En los primeros 30 segundos di con claridad quién eres y por qué llamas, y pasa a una pregunta: "¿Qué le llevó a decidir vender su casa?"\nAnota la respuesta y repítela con tus palabras. Pon un ejemplo breve de una venta real de tu zona; no inventes cifras.\nTermina la llamada con un paso claro: "¿Puedo pasar a ver la casa el jueves a las 11?"\nSección relacionada: Satışın Şifreleri, Ethos'}
+  {k:/comisi[oó]n|honorario|descuento|porcentaje/g,a:'No defiendas la comisión, habla del resultado. Al propietario no le preocupa el porcentaje, sino el dinero que le quedará y cuánto tardará la venta. Pregunta primero: "¿Cómo sería para usted una venta exitosa, a qué precio y en cuánto tiempo?"\nCuando tengas la respuesta, conecta tu plan con ese resultado: "Hablemos de la comisión, pero antes hablemos de esto: ¿cómo vendemos esta casa al comprador adecuado, al precio adecuado y lo antes posible? Si mi plan no le da ese resultado, la comisión no tiene ningún sentido."\nSi empiezas con un descuento, también descuentas tu valor.\nSección relacionada: Satışın Şifreleri, Vender el resultado'},
+  {k:/tres inmobiliarias|otra inmobiliaria|exclusiva|contrato|otra oficina/g,a:'Tres inmobiliarias es la idea del propietario de que "cuantos más escaparates, mejor". No intentes demostrarle que se equivoca; pregunta primero: "Desde que la dio a tres oficinas, ¿cuántos compradores serios han venido?"\nLuego muestra la lógica: la misma casa aparece anunciada a tres precios distintos y el comprador ve margen para regatear. "Con la exclusiva le prometo un informe semanal, un plan de marketing claro y movimiento medible en los primeros 30 días. Si no, recupera la exclusiva."\nLa confianza no la crea una promesa, sino un plan.\nSección relacionada: Satışın Şifreleri, Logos'},
+  {k:/pareja|esposa|esposo|marido|mujer|pensar|indecis/g,a:'"Déjeme hablarlo con mi pareja" suele significar "aún me queda una duda". No lo dejes ahí; ábrelo con suavidad: "Es muy normal. Cuando se lo cuente a su pareja, ¿qué será lo que más le haga dudar: el precio, la ubicación u otra cosa?"\nCuando salga la objeción real, respóndela. Después concreta el siguiente paso: "¿Volvemos mañana por la tarde con su pareja? ¿Le viene mejor a las siete o a las ocho?"\nNo tomas tú la decisión; se la pones fácil.\nSección relacionada: Satışın Şifreleri, Pathos'},
+  {k:/confianza|tel[eé]fono|primera llamada|cita/g,a:'En la primera llamada, la confianza se gana escuchando, no hablando mucho. En los primeros 30 segundos di con claridad quién eres y por qué llamas, y pasa a una pregunta: "¿Qué le llevó a decidir vender su casa?"\nAnota la respuesta y repítela con tus palabras. Pon un ejemplo breve de una venta real de tu zona; no inventes cifras.\nTermina la llamada con un paso claro: "¿Puedo pasar a ver la casa el jueves a las 11?"\nSección relacionada: Satışın Şifreleri, Ethos'},
+  {k:/precio|caro|comparable|tasaci[oó]n|valoraci[oó]n|demasiado alto/g,a:'Habla de la opinión del mercado, no de la tuya. Explica primero cómo hiciste el análisis: "No hay otra casa igual que la suya, pero tiene competencia; el comprador que mire la suya mirará también estas."\nMuestra las que están en venta, las que no se vendieron y las vendidas, sin comentarios. Si dice "otro me dijo que la vende más cara": "Su casa no la comprarán las inmobiliarias, sino los compradores de esta zona."\nNo aceptes un precio alto solo para conseguir la captación.\nSección relacionada: Satışın Şifreleri, Logos'}
 ];
 var sorList=$('#sorMsgs'),sorForm=$('#sorForm'),sorInput=$('#sorInput'),sorStop=$('#sorStop'),sorSend=sorForm.querySelector('button[type=submit]');
 var sorTurns=[],sorCtl=null,sorBusy=false;
 function setSorBusy(on){sorBusy=on;sorSend.hidden=on;sorStop.hidden=!on;$$('#sorChips button').forEach(function(c){c.disabled=on;});}
-function fallbackSor(b,q){var low=q.toLocaleLowerCase('es'),hit=null;FALLBACK_SOR.forEach(function(f){if(!hit&&low.indexOf(f.k)>-1)hit=f;});if(hit){renderText(b,hit.a);exTag(b,'Respuesta de ejemplo');}else{renderText(b,'La IA en vivo está desactivada en esta vista. Elige una de las preguntas de abajo y te muestro una respuesta de ejemplo. Para probarla en vivo, abre la página dentro de Claude.');exTag(b,'Modo de ejemplo');}}
+/* Örnek mod: sorudaki kelimelere en çok uyan hazır cevap */
+function fallbackSor(b,q){var low=q.toLocaleLowerCase('es'),hit=null,en=0;FALLBACK_SOR.forEach(function(f){var n=(low.match(f.k)||[]).length;if(n>en){en=n;hit=f;}});if(hit){renderText(b,hit.a);exTag(b,'Respuesta de ejemplo');}else{renderText(b,'No tengo una respuesta de ejemplo para esta pregunta. Aquí puedo mostrarte ejemplos sobre comisión, exclusiva, precio, compradores indecisos y la primera llamada.\nEn Masterclass Akademi, Barış AI responderá también a tus propias preguntas.');exTag(b,'Modo de ejemplo');}}
 function ask(q){
   if(sorBusy)return;
   addMsg(sorList,'me',q);
@@ -1915,16 +1933,25 @@ function ask(q){
     }).then(function(){setSorBusy(false);sorCtl=null;});
   });
 }
-sorForm.addEventListener('submit',function(e){e.preventDefault();var q=sorInput.value.trim();if(!q||sorBusy)return;sorInput.value='';ask(q);});
+yazmaKutusu(sorInput,sorForm,sorSend);
+sorForm.addEventListener('submit',function(e){e.preventDefault();var q=sorInput.value.trim();if(!q||sorBusy)return;kutuBosalt(sorInput);ask(q);});
 $$('#sorChips button').forEach(function(c){c.addEventListener('click',function(){ask(c.textContent.trim());});});
 sorStop.addEventListener('click',function(){if(sorCtl)sorCtl.abort();});
 
 /* ----- Prova ----- */
 var SCEN={
-  komisyon:{ad:'Propietaria que pide bajar la comisión',kisi:'Sra. Ayten',rol:`La señora Ayten. Propietaria de 55 años que quiere vender su piso de tres dormitorios en Kadıköy (Estambul); práctica y dura negociando.`,durum:`Primera reunión en persona con el asesor. Otra oficina le ha ofrecido una comisión más baja y le parece que la comisión es alta.`},
-  tekyetki:{ad:'Propietario que la dio a tres inmobiliarias',kisi:'Sr. Murat',rol:`El señor Murat. Propietario de 48 años que ha dado su piso de dos dormitorios en Ataşehir (Estambul) a tres inmobiliarias a la vez; muy ocupado y con prisa.`,durum:`El asesor le ha llamado para pedirle la exclusiva. El señor Murat cree que cuantas más inmobiliarias, mejor.`},
-  fiyat:{ad:'Propietaria que pide un precio demasiado alto',kisi:'Sra. Selin',rol:`La señora Selin. Propietaria de 42 años que vende la casa unifamiliar donde pasó su infancia y tiene un fuerte vínculo emocional con ella.`,durum:`Reunión de valoración. La señora Selin pide un precio claramente por encima de los comparables de la zona y lo defiende con los recuerdos de la casa.`},
-  kararsiz:{ad:'Comprador que dice “Déjeme hablarlo con mi pareja”',kisi:'Sr. Kerem',rol:`El señor Kerem. Comprador prudente de 35 años al que le gusta la casa pero le cuesta decidirse.`,durum:`Hablan en la oficina después de la segunda visita. El señor Kerem quiere terminar la reunión diciendo "lo hablo con mi pareja y le digo algo".`}
+  komisyon:{ad:'Propietaria que pide bajar la comisión',kisi:'Sra. Ayten',rol:`La señora Ayten. Propietaria de 55 años que quiere vender su piso de tres dormitorios en Kadıköy (Estambul); práctica y dura negociando.`,durum:`Primera reunión en persona con el asesor. Otra oficina le ha ofrecido una comisión más baja y le parece que la comisión es alta.`,
+    ac:['Mire, le voy a ser sincera. La oficina de enfrente me dijo que la vendía con una comisión más baja. ¿Por qué usted pide más?',['Quiero que se venda antes de las fiestas; se casa mi hijo. Y que el precio no baje de la cifra que hablamos.','Habla usted muy bien, pero la otra oficina me dijo lo mismo. ¿Qué le diferencia?'],['¿Y cada cuánto me va a informar? La última vez pasaron semanas sin noticias.','Aun así, si me hace un pequeño descuento, se la doy a usted.'],'De acuerdo, lo entiendo. ¿Cuándo empezamos y qué firmamos?'],
+    oc:'Si yo cobrara lo mismo, ¿por qué me elegiría a mí y no a la otra oficina?',bo:'Vender el resultado'},
+  tekyetki:{ad:'Propietario que la dio a tres inmobiliarias',kisi:'Sr. Murat',rol:`El señor Murat. Propietario de 48 años que ha dado su piso de dos dormitorios en Ataşehir (Estambul) a tres inmobiliarias a la vez; muy ocupado y con prisa.`,durum:`El asesor le ha llamado para pedirle la exclusiva. El señor Murat cree que cuantas más inmobiliarias, mejor.`,
+    ac:['Ya he dado mi casa a tres oficinas. Cuantas más inmobiliarias, más compradores. ¿Por qué debería darle la exclusiva?',['Lleva tres semanas anunciada. Llaman mucho, pero la verdad es que nadie serio.','Todos dicen lo mismo. Yo no quiero arriesgarme.'],['¿Qué pasa si en un mes no veo resultados?','Las otras oficinas también trabajan. ¿Qué le diferencia a usted?'],'De acuerdo, veamos el contrato. ¿Cuándo puede venir?'],
+    oc:'Si tuviera tres casas, dos sin exclusiva y una con contrato, ¿a cuál dedicaría antes su tiempo?',bo:'Logos'},
+  fiyat:{ad:'Propietaria que pide un precio demasiado alto',kisi:'Sra. Selin',rol:`La señora Selin. Propietaria de 42 años que vende la casa unifamiliar donde pasó su infancia y tiene un fuerte vínculo emocional con ella.`,durum:`Reunión de valoración. La señora Selin pide un precio claramente por encima de los comparables de la zona y lo defiende con los recuerdos de la casa.`,
+    ac:['En esta casa pasé mi infancia. No se puede comparar con las demás de la zona; no bajo de este precio.',['Quiero vender antes del verano, me mudo a otra ciudad.','Otra oficina me dijo que la vende a este precio. ¿Usted no puede?'],['Bien, pero ¿no podríamos probar el primer mes con mi precio?','Creo que usted no entiende lo que vale esta casa.'],'De acuerdo, mirémoslo juntos. ¿Cuándo puede venir?'],
+    oc:'No hay otra casa como la suya, pero tiene competencia. Veamos juntos las últimas ventas y usted decide el precio.',bo:'Logos'},
+  kararsiz:{ad:'Comprador que dice “Déjeme hablarlo con mi pareja”',kisi:'Sr. Kerem',rol:`El señor Kerem. Comprador prudente de 35 años al que le gusta la casa pero le cuesta decidirse.`,durum:`Hablan en la oficina después de la segunda visita. El señor Kerem quiere terminar la reunión diciendo "lo hablo con mi pareja y le digo algo".`,
+    ac:['La casa es bonita, me gusta, pero lo hablo con mi pareja y le digo algo.',['La verdad es que el precio nos aprieta un poco, y mi pareja me preguntará por eso.','Lo entiendo, pero no queremos precipitarnos.'],['¿Podríamos verla otra vez mañana por la tarde con mi pareja?','Aun así, nos lo vamos a pensar.'],'De acuerdo, entonces hablamos mañana.'],
+    oc:'Es muy normal. Cuando se lo cuente a su pareja, ¿qué será lo que más le haga dudar?',bo:'Pathos'}
 };
 function provaRules(sc){return `Estamos haciendo un ensayo de venta inmobiliaria. Tú interpretas al cliente; la otra persona es un asesor inmobiliario.
 
@@ -1950,55 +1977,76 @@ Devuelve solo un objeto JSON con este formato:
 {"puan": número entero de 0 a 100, "ozet": "una frase", "guclu": ["como máximo 2 puntos breves"], "gelistir": ["como máximo 2 puntos breves"], "ornek_cumle": "una frase que el asesor podría decir la próxima vez", "ilgili_bolum": "Vender el resultado, Véndete primero a ti mismo, Ethos, Logos, Pathos o Venderte a ti mismo"}
 
 Escribe los valores en español, tutea al asesor y no uses rayas largas. Si el asesor habló muy poco, dilo y mantén baja la puntuación.`;}
-var FALLBACK_PROVA=[
-  ['ai','Mire, le voy a ser sincera. La oficina de enfrente me dijo que la vendía con una comisión más baja. ¿Por qué usted pide más?'],
-  ['me','Es una pregunta muy acertada, señora Ayten. Antes de hablar de la comisión, ¿puedo preguntarle algo? ¿Cuándo y con qué cifra sería un éxito esta venta para usted?'],
-  ['ai','Quiero que se venda antes de las fiestas; se casa mi hijo. Y que el precio no baje de la cifra que hablamos.'],
-  ['me','Entonces mi trabajo es conseguirle esa cifra antes de las fiestas. Le ofrezco un informe semanal, una estrategia de precio clara y el calendario de visitas de las dos primeras semanas. La comisión es lo que paga por ese resultado.'],
-  ['ai','¿Y cómo sería ese informe semanal? ¿Me puede enseñar un ejemplo?']
-];
-var FALLBACK_SCORE={puan:78,ozet:'Conectaste la objeción con el resultado y sacaste a la luz lo que de verdad quiere la clienta.',guclu:['Preguntaste por el objetivo de la clienta antes de entrar en la comisión.','Respaldaste tu propuesta con un plan concreto.'],gelistir:['No construiste un calendario hacia atrás desde la fecha de las fiestas.','No propusiste el siguiente paso, es decir, el día de la firma o de la visita.'],ornek_cumle:'¿Le parece que mañana a las 11 venga con un informe de ejemplo y leamos juntos el contrato de exclusiva?',ilgili_bolum:'Vender el resultado'};
+/* Örnek prova: canlı yapay zekâ yokken müşteri hazır cümlelerle konuşur. Puan, cevaplardaki işaretlere bakan kaba bir ölçüdür. */
+var ISARET={deger:/resultado|valor|plan|informe|objetivo|estrategia|marketing|comparable|análisis|calendario|presentación|comprador/,adim:/mañana|hoy|lunes|martes|miércoles|jueves|viernes|semana|a las \d|cita|firm|contrato|nos vemos|quedamos|paso a verl|empecemos|empezamos|le envío|le llamo/,kaygi:/entiendo|comprendo|tiene razón|es natural|es normal|claro|por supuesto|es comprensible/,indirim:/hago un descuento|bajo la comisión|bajamos la comisión|puedo bajar|podemos bajar|reduzco|reducimos|mitad y mitad/};
+function ornekPuan(){
+  var sc=SCEN[provaKey],low=provaTurns.filter(function(t){return t.role==='user';}).map(function(t){return t.content;}).join(' ').toLocaleLowerCase('es');
+  var kel=low.split(/\s+/).filter(Boolean).length,s=/\?/.test(low),v=ISARET.deger.test(low),a=ISARET.adim.test(low),k=ISARET.kaygi.test(low),ind=ISARET.indirim.test(low);
+  var p=28+Math.min(kel,90)/90*14+(s?16:0)+(v?14:0)+(a?15:0)+(k?11:0)-(ind?18:0),g=[],e=[];
+  if(kel<12)p=Math.min(p,42);if(ind)p=Math.min(p,52);p=Math.max(20,Math.min(96,Math.round(p)));
+  if(ind)e.push('No empieces con un descuento; explica antes el valor.');
+  if(kel<12)e.push('Tus respuestas fueron cortas; desarróllalas en dos o tres frases.');
+  if(s)g.push('Preguntaste y sacaste a la luz lo que de verdad quiere el cliente.');else e.push('Empieza con una pregunta: ¿cuál es el objetivo del cliente y qué le preocupa?');
+  if(a)g.push('Llevaste la conversación a un siguiente paso claro.');else e.push('Termina la conversación con un siguiente paso con fecha.');
+  if(v)g.push('Conectaste tu respuesta con un resultado y un plan concreto.');else e.push('Conecta tu respuesta con un plan concreto o un resultado.');
+  if(k)g.push('Reconociste la preocupación sin ponerte a la defensiva.');else e.push('Reconoce primero la preocupación y luego responde.');
+  return {puan:p,ozet:p>=75?'Resolviste la objeción y llevaste al cliente al siguiente paso.':p>=55?'Un buen comienzo, aunque faltan algunos puntos.':'El cliente aún no está convencido. Escucha primero y habla después del resultado.',guclu:g.slice(0,2),gelistir:e.slice(0,2),ornek_cumle:sc.oc,ilgili_bolum:sc.bo};
+}
 var pList=$('#provaMsgs'),pForm=$('#provaForm'),pInput=$('#provaInput'),pStop=$('#provaStop'),pEnd=$('#provaEnd'),pSend=pForm.querySelector('button[type=submit]');
-var provaKey='komisyon',provaTurns=[],provaCtl=null,provaBusy=false,provaLive=false;
+/* provaBekle: başlamadı · provaLive: konuşma sürüyor · ikisi de değilse puanlandı. provaNo: yeni provada eski zamanlayıcılar çalışmasın. */
+var provaKey='komisyon',provaTurns=[],provaCtl=null,provaBusy=false,provaLive=false,provaBekle=true,provaOrnek=false,provaAdim=0,provaNo=0;
 function updateEnd(){var mine=provaTurns.filter(function(t){return t.role==='user';}).length;pEnd.disabled=provaBusy||!provaLive||mine<2;}
-function setProvaBusy(on){provaBusy=on;pSend.disabled=on||!provaLive;pSend.hidden=on;pStop.hidden=!on;pInput.disabled=on||!provaLive;$$('#scenChips button').forEach(function(c){c.disabled=on;});updateEnd();}
+/* Müşteri cevap verirken kutu kapanmaz: yazmaya devam edilir, yalnız gönderme bekler */
+function setProvaBusy(on){var dur=on&&!provaOrnek;provaBusy=on;pSend.disabled=on||!provaLive;pSend.hidden=dur;pStop.hidden=!dur;pInput.disabled=!on&&!provaLive&&!provaBekle;$$('#scenChips button').forEach(function(c){c.disabled=on;});updateEnd();}
 function markScen(k){provaKey=k;$$('#scenChips button').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.s===k));});}
 function selectScen(k){markScen(k);resetProva();}
 function resetProva(){
   if(provaCtl)provaCtl.abort();
-  provaTurns=[];provaLive=false;pList.replaceChildren();
+  provaNo++;provaTurns=[];provaLive=false;provaBekle=true;provaOrnek=statusEl.dataset.mode==='demo';provaAdim=0;kutuBosalt(pInput);pList.replaceChildren();
   var sc=SCEN[provaKey],box=el('div','pv-in');
   var btn=el('button','btn btn-k btn-sm','Empezar el ensayo');btn.type='button';btn.addEventListener('click',startProva);
-  box.append(el('span','who',sc.kisi+' · la IA hace de cliente'),el('h3',null,sc.ad),el('p',null,sc.durum+' Tú eres el asesor. Da al menos dos respuestas y luego pulsa “Terminar y puntuar”.'),btn);
+  box.append(el('span','who',sc.kisi+(provaOrnek?' · ensayo de ejemplo':' · la IA hace de cliente')),el('h3',null,sc.ad),el('p',null,sc.durum+' Tú eres el asesor. Da al menos dos respuestas y luego pulsa “Terminar y puntuar”.'),btn);
   pList.append(box);setProvaBusy(false);
 }
 function startProva(){
-  if(provaBusy)return;
-  pList.replaceChildren();provaTurns=[];
+  if(provaBusy||provaLive)return;
+  provaBekle=false;pList.replaceChildren();provaTurns=[];
   var sc=SCEN[provaKey];
   var b=addMsg(pList,'ai','',sc.kisi+' · cliente');thinking(b,'El cliente se está preparando');
   setProvaBusy(true);
   getSample().then(function(s){
-    if(!s){setTimeout(function(){b.closest('.msg').remove();playFallbackProva();},550);return;}
+    if(!s){ornekBasla(b);return;}
     provaCtl=new AbortController();
     s([{role:'user',content:provaRules(sc)}],{cache:false,signal:provaCtl.signal,modelTier:'quick',onText:function(u){renderText(b,u.text);}}).then(function(r){
       renderText(b,r.text);provaTurns.push({role:'assistant',content:r.text});provaLive=true;
-    },function(e){var res=handleErr(e);if(res==='off'){b.closest('.msg').remove();playFallbackProva();return;}b.replaceChildren();noteIn(b,res==='cancelled'?'Ensayo detenido.':errText(res));}).then(function(){provaCtl=null;setProvaBusy(false);if(provaLive)pInput.focus();});
+    },function(e){var res=handleErr(e);if(res==='off'){ornekBasla(b,true);return;}b.replaceChildren();noteIn(b,res==='cancelled'?'Ensayo detenido.':errText(res));}).then(function(){provaCtl=null;setProvaBusy(false);if(provaLive)pInput.focus();});
   });
 }
-function playFallbackProva(){
-  markScen('komisyon');pList.replaceChildren();
-  FALLBACK_PROVA.forEach(function(m){addMsg(pList,m[0],m[1],m[0]==='ai'?'Sra. Ayten · cliente':'Asesor');});
-  var first=pList.querySelector('.bub');if(first)exTag(first,'Ensayo de ejemplo');
-  showScore(FALLBACK_SCORE,true);provaLive=false;setProvaBusy(false);
+function ornekSoz(b,soru){var a=SCEN[provaKey].ac[provaAdim],s=typeof a==='string'?a:a[soru?0:1];renderText(b,s);provaTurns.push({role:'assistant',content:s});provaAdim++;}
+function ornekBasla(b,hemen){
+  var no=provaNo;provaOrnek=true;
+  function ac(){if(no!==provaNo)return;ornekSoz(b,false);exTag(b,'Ensayo de ejemplo');provaLive=true;setProvaBusy(false);if(FARE)pInput.focus();}
+  if(hemen)ac();else setTimeout(ac,700);
 }
+function ornekCevap(b,msg){
+  var no=provaNo;
+  if(provaAdim>=SCEN[provaKey].ac.length){b.closest('.msg').remove();setProvaBusy(false);puanla();return;}
+  setTimeout(function(){
+    if(no!==provaNo)return;ornekSoz(b,/\?/.test(msg));setProvaBusy(false);
+    if(provaAdim>=SCEN[provaKey].ac.length){var n=el('p','bitis','La conversación termina aquí. Escribe tu última respuesta o elige “Terminar y puntuar”.');pList.append(n);kaydir(pList,n);}
+    if(FARE)pInput.focus();
+  },900);
+}
+yazmaKutusu(pInput,pForm,pSend);
+/* Kutuya dokunmak provayı başlatır */
+pInput.addEventListener('focus',function(){if(provaBekle)startProva();});
 pForm.addEventListener('submit',function(e){
-  e.preventDefault();if(provaBusy||!provaLive)return;var msg=pInput.value.trim();if(!msg)return;pInput.value='';
+  e.preventDefault();if(provaBusy||!provaLive)return;var msg=pInput.value.trim();if(!msg)return;kutuBosalt(pInput);
   addMsg(pList,'me',msg,'Tú · asesor');provaTurns.push({role:'user',content:msg});
   var sc=SCEN[provaKey];var b=addMsg(pList,'ai','',sc.kisi+' · cliente');thinking(b,'El cliente está pensando');
   setProvaBusy(true);
   getSample().then(function(s){
-    if(!s){b.closest('.msg').remove();setProvaBusy(false);return;}
+    if(!s){ornekCevap(b,msg);return;}
     provaCtl=new AbortController();
     var input=[{role:'user',content:provaRules(sc)}].concat(provaTurns.slice(-16));
     if(input[1]&&input[1].role==='user')input.splice(1,0,{role:'assistant',content:'(Görüşme devam ediyor.)'});
@@ -2017,25 +2065,26 @@ function showScore(d,example){
   var top=el('div','sc-top'),ring=el('div','ring'),pv=clampInt(d.puan);ring.style.setProperty('--p',pv);ring.append(el('b',null,String(pv)));
   var tx=el('div');tx.append(el('h4',null,'Tu puntuación del ensayo'),el('p',null,String(d.ozet||'')));top.append(ring,tx);card.append(top);
   var cols=el('div','sc-cols');
-  [['g','Tus puntos fuertes',strArr(d.guclu)],['d','A mejorar',strArr(d.gelistir)]].forEach(function(c){var box=el('div',c[0]);var ul=el('ul');c[2].forEach(function(x){ul.append(el('li',null,x));});box.append(el('h5',null,c[1]),ul);cols.append(box);});
-  card.append(cols);
+  [['g','Tus puntos fuertes',strArr(d.guclu)],['d','A mejorar',strArr(d.gelistir)]].forEach(function(c){if(!c[2].length)return;var box=el('div',c[0]);var ul=el('ul');c[2].forEach(function(x){ul.append(el('li',null,x));});box.append(el('h5',null,c[1]),ul);cols.append(box);});
+  if(cols.children.length===1)cols.classList.add('tek');if(cols.children.length)card.append(cols);
   if(d.ornek_cumle){var tr=el('div','sc-try');tr.append(el('b',null,'La próxima vez, prueba esto'),el('span',null,'“'+String(d.ornek_cumle).replace(/^["“]|["”]$/g,'')+'”'));card.append(tr);}
   var foot=el('div','sc-f');
   if(d.ilgili_bolum)foot.append(el('span','rel-c','Sección relacionada: '+String(d.ilgili_bolum)));
   var again=el('button','btn btn-ok btn-sm','Nuevo ensayo');again.type='button';again.addEventListener('click',resetProva);foot.append(again);card.append(foot);
-  pList.append(card);pList.scrollTop=pList.scrollHeight;
+  pList.append(card);kaydir(pList,card);
 }
-pEnd.addEventListener('click',function(){
+pEnd.addEventListener('click',puanla);
+function puanla(){
   if(provaBusy)return;
   var sc=SCEN[provaKey];
   var tr=provaTurns.map(function(t){return (t.role==='assistant'?'Cliente: ':'Asesor: ')+t.content;}).join('\n');
-  var wait=el('div','msg ai'),wb=el('div','bub');wait.append(wb);pList.append(wait);thinking(wb,'Evaluando');wb.append(el('p',null,'Barış AI está evaluando tu ensayo...'));pList.scrollTop=pList.scrollHeight;
+  var wait=el('div','msg ai'),wb=el('div','bub');wait.append(wb);pList.append(wait);thinking(wb,'Evaluando');wb.append(el('p',null,'Barış AI está evaluando tu ensayo...'));kaydir(pList,wait);
   setProvaBusy(true);pEnd.disabled=true;
   getSample().then(function(s){
-    if(!s){wait.remove();showScore(FALLBACK_SCORE,true);setProvaBusy(false);return;}
-    s.json(evalPrompt(sc,tr),{modelTier:'default'}).then(function(d){wait.remove();if(!d||typeof d!=='object'){pList.append(wait);wb.replaceChildren();noteIn(wb,errText('invalid_json'));return;}showScore(d,false);provaLive=false;},function(e){var res=handleErr(e);if(res==='off'){wait.remove();showScore(FALLBACK_SCORE,true);return;}wb.replaceChildren();noteIn(wb,errText(res));}).then(function(){setProvaBusy(false);});
+    if(!s){var no=provaNo;setTimeout(function(){if(no!==provaNo)return;wait.remove();provaLive=false;showScore(ornekPuan(),true);kutuBosalt(pInput);setProvaBusy(false);},700);return;}
+    s.json(evalPrompt(sc,tr),{modelTier:'default'}).then(function(d){wait.remove();if(!d||typeof d!=='object'){pList.append(wait);wb.replaceChildren();noteIn(wb,errText('invalid_json'));return;}showScore(d,false);provaLive=false;},function(e){var res=handleErr(e);if(res==='off'){wait.remove();provaLive=false;showScore(ornekPuan(),true);return;}wb.replaceChildren();noteIn(wb,errText(res));}).then(function(){setProvaBusy(false);});
   });
-});
+}
 resetProva();
 
 /* ----- Sekmeler ----- */
@@ -2046,25 +2095,25 @@ csTabs.forEach(function(t){t.addEventListener('click',function(){setTab(t.datase
 /* =================== AKADEMİ: EĞİTİM KATALOĞU =================== */
 function chs(str){return str.split(';').map(function(x){return x.split('|');});}
 var TR=[
-  {id:'kb',t:'Maestría en los principios del éxito personal',img:'../img/hero-armsup.webp',pos:'50% 16%',tn:'#5A0A12',lt:[['s','Kişisel',15],['c','BAŞARI',27],['w','PRENSİPLERİ',4.4]],r:'Fija tu objetivo, gestiona tu miedo y sal al terreno con confianza.',
+  {id:'kb',t:'Maestría en los principios del éxito personal',img:'../img/foto/egitim-kb.webp',pos:'50% 12%',tn:'#3B080C',lt:[['s','Kişisel',15],['c','BAŞARI',27],['w','PRENSİPLERİ',4.4]],r:'Fija tu objetivo, gestiona tu miedo y sal al terreno con confianza.',
    ch:chs('KB01|Introducción;KB02|Motivación personal, progreso personal;KB03|El arte de fijar metas internas 1;KB04|El arte de fijar metas internas 2;KB05|La importancia de los métodos de desarrollo personal;KB06|Desarrollar la confianza en uno mismo;KB07|Desarrollo en 3D;KB08|Ampliar la zona de confort;KB09|Aprender a gestionar el miedo;KB10|Crecer con el feedback;KB11|Crecer gestionando tu entorno;KB14|Transformación personal: formación de mentalidad;KB15|Dos tipos de mentalidad;KB16|Los pilares de la mentalidad: creencias de éxito;KB17|5 pasos para cambiar una creencia')},
-  {id:'mb',t:'Maestría en marca personal y captación de clientes',img:'../img/foto/kapak-marka.webp',pos:'50% 12%',tn:'#0B1E5C',lt:[['s','Kişisel Marka ve',10.5],['c','MÜŞTERİ',23],['w','BULMA USTALIĞI',4.2]],r:'Haz crecer tu cartera de clientes y convierte a los prospectos en citas.',
+  {id:'mb',t:'Maestría en marca personal y captación de clientes',img:'../img/foto/egitim-mb.webp',pos:'50% 8%',tn:'#0A1244',lt:[['s','Kişisel Marka ve',10.5],['c','MÜŞTERİ',23],['w','BULMA USTALIĞI',4.2]],r:'Haz crecer tu cartera de clientes y convierte a los prospectos en citas.',
    ch:chs('MB01|La importancia de crear una gran cartera de clientes;MB02|Tipos de compradores y vendedores: clientes fáciles y difíciles;MB03|2 métodos para crear una gran cartera de clientes;KP01|Las 4 K de tu marca personal;KP02|Fuentes para encontrar clientes;KP03|Presentación y valor ofrecido en el marketing personal;KP04-01|Tu círculo de influencia como fuente;KP04-02|Círculo de influencia: el equilibrio al aportar valor;SM01|Posicionarse en redes sociales;KP05|Nuestros antiguos clientes;KP06|Asociaciones y clubes;KP07|Conocer gente nueva;RD01|Principios del primer contacto para convertir prospectos en citas;RD02|Los secretos mentales para conseguir citas')},
-  {id:'dd',t:'Maestría en ser un asesor bien preparado',img:'../img/collection.webp',pos:'50% 12%',tn:'#4A3205',lt:[['s','Dolu',16],['c','DANIŞMAN',20],['w','OLMADA USTALIK',4.2]],r:'Llega preparado a la presentación de captación y marca la diferencia en la primera reunión.',
+  {id:'dd',t:'Maestría en ser un asesor bien preparado',img:'../img/foto/egitim-dd.webp',pos:'50% 8%',tn:'#3A2A0C',lt:[['s','Dolu',16],['c','DANIŞMAN',20],['w','OLMADA USTALIK',4.2]],r:'Llega preparado a la presentación de captación y marca la diferencia en la primera reunión.',
    ch:chs('D01|Preparativos para la presentación de captación;D02|El paquete previo a la captación;D02-01|Análisis comparativo de mercado;D04|Plan de informes y comunicación')},
-  {id:'fsbo',t:'Maestría con vendedores particulares',img:'../img/mic.webp',pos:'50% 12%',tn:'#3A0A0E',lt:[['s','Sahibinden',14],['c','SATILIKLAR',16.5],['w','USTALIK',4.6]],r:'Convierte un anuncio de particular en una cita por teléfono.',
+  {id:'fsbo',t:'Maestría con vendedores particulares',img:'../img/foto/egitim-fsbo.webp',pos:'50% 8%',tn:'#3B080C',lt:[['s','Sahibinden',14],['c','SATILIKLAR',16.5],['w','USTALIK',4.6]],r:'Convierte un anuncio de particular en una cita por teléfono.',
    ch:chs('FSBO 01|Por qué los propietarios venden por su cuenta;FSBO 02|Los problemas de vender sin agente;FSBO 03|Los distintos grupos de FSBO;FSBO 03-01|La llamada telefónica con FSBO;FSBO 04|3 resultados posibles de la llamada;FSBO 05|Objeciones en la llamada;FSBO 06|Técnicas para abrir la llamada;FSBO 07|Formas alternativas de conseguir una cita;FSBO 08|Resumen FSBO y plan de acción')},
-  {id:'pa',t:'Maestría en la captación de inmuebles',img:'../img/stage.webp',pos:'34% 24%',tn:'#5C0810',lt:[['c','PORTFÖY',23],['w','ALMADA USTALIK',4.2]],r:'Genera confianza en la primera reunión, pide el contrato y consíguelo.',
+  {id:'pa',t:'Maestría en la captación de inmuebles',img:'../img/foto/egitim-pa.webp',pos:'50% 10%',tn:'#3A2A0C',lt:[['c','PORTFÖY',23],['w','ALMADA USTALIK',4.2]],r:'Genera confianza en la primera reunión, pide el contrato y consíguelo.',
    ch:chs('PA01|Maestría en la captación: introducción;PA02|Confianza y cercanía en la primera reunión;PA03|Análisis del inmueble;PA04|Objeciones de la primera reunión;PA05|La segunda reunión de captación;PA06|Orden de la presentación de captación: detalles del timeline;PA07|Presentar el precio y el plan de marketing;PA08|Presentar el plan de comunicación;PA09|El cierre con el vendedor: pedir el contrato;PA10|Formas de conseguir el contrato;PA11|Preguntas de coaching')},
-  {id:'iu',t:'Maestría en objeciones',img:'../img/upgrade.webp',pos:'50% 10%',tn:'#1D1D22',lt:[['s','İtirazlarda',14],['c','USTALIK',23]],r:'Responde a la objeción, protege tu valor y cierra la operación.',
+  {id:'iu',t:'Maestría en objeciones',img:'../img/foto/egitim-iu.webp',pos:'50% 18%',tn:'#3B080C',lt:[['s','İtirazlarda',14],['c','USTALIK',23]],r:'Responde a la objeción, protege tu valor y cierra la operación.',
    ch:chs('İU 01|La base del manejo de objeciones;İU 02|3 principios para gestionar objeciones;İU 03|Ser fuerte en el valor;İU 04|Ser fuerte en la postura;İU 05|Ser fuerte en el diálogo;İU 06|Diálogos sólidos para tus honorarios;İU 07|2 tipos de competencia en el sector inmobiliario;İU 08|La objeción “Queremos pensarlo”;İU 09|Maestría en las objeciones al contrato;İU 10|Preguntas de coaching')},
-  {id:'au',t:'Maestría con compradores',img:'../img/banner.webp',pos:'21% 46%',tn:'#0D2A1A',lt:[['s','Alıcılarda',14],['c','USTALIK',23]],r:'Analiza bien al comprador y llévalo a la oferta y al resultado.',
+  {id:'au',t:'Maestría con compradores',img:'../img/foto/egitim-au.webp',pos:'50% 16%',tn:'#3A2A0C',lt:[['s','Alıcılarda',14],['c','USTALIK',23]],r:'Analiza bien al comprador y llévalo a la oferta y al resultado.',
    ch:chs('AU 01|Introducción a los compradores y su experiencia;AU 02|Tipos de compradores y gestión de prioridades;AU 03|Maestría en el análisis del comprador;AU 04|Maestría en la llamada con el comprador;AU 05|Maestría en la primera reunión presencial;AU 06|Maestría en la presentación previa al comprador;AU 07|Maestría en las visitas;AU 08|Maestría en el proceso de oferta;AU 09|Preguntas de coaching y plan de acción')},
-  {id:'dfi',t:'Maestría en captar al precio correcto',img:'../img/foto/kapak-dogru-fiyat.webp',pos:'50% 15%',tn:'#08153A',lt:[['s','Doğru',16],['c','FİYAT',28],['w','PORTFÖY ALMADA USTALIK',3.4]],r:'Consigue contratos al precio correcto y reúne una cartera que se vende.',
+  {id:'dfi',t:'Maestría en captar al precio correcto',img:'../img/foto/egitim-dfi.webp',pos:'50% 6%',tn:'#0A1244',lt:[['s','Doğru',16],['c','FİYAT',28],['w','PORTFÖY ALMADA USTALIK',3.4]],r:'Consigue contratos al precio correcto y reúne una cartera que se vende.',
    ch:chs('DFI 01|Maestría en persuadir hacia el precio correcto;DFI 02|Mercado comprador y vendedor: cómo afectan al precio;DFI 03|La relación causa y efecto;DFI 04|Factores que influyen en el precio;DFI 05|Maestría en fijar el precio;DFI 06|Métodos alternativos de análisis comparativo de mercado;DFI 07|Maestría en la presentación del precio;DFI 08|Maestría en responder sobre el precio;DFI 09|La objeción “Tenemos muchos gastos”;DFI 10|La objeción “Otros dijeron que lo venderían más caro”;DFI 11|La objeción “Tenemos tiempo, probemos un poco más alto”;DFI 12|La objeción del margen de negociación;DFI 13|La objeción “¿Cuánto tardará en venderse?”;DFI 14|Estrategias de ajuste de precio;DFI 15|El viaje psicológico de aceptar el precio;DFI 16|La técnica más eficaz para persuadir sobre el precio;DFI 17|Plan de acción')},
-  {id:'cl',t:'Maestría en el cierre de operaciones',img:'../img/roportaj-3.webp',pos:'16% 50%',tn:'#3B2405',lt:[['s','İşlem',16],['c','KAPANIŞ',23],['w','USTALIK',4.6]],r:'Prepara el cierre desde la primera reunión y lleva la operación a buen término.',
+  {id:'cl',t:'Maestría en el cierre de operaciones',img:'../img/foto/egitim-cl.webp',pos:'50% 8%',tn:'#3A2A0C',lt:[['s','İşlem',16],['c','KAPANIŞ',23],['w','USTALIK',4.6]],r:'Prepara el cierre desde la primera reunión y lleva la operación a buen término.',
    ch:chs('CLOSING 01|La línea de cierre;CLOSING 02|La mentalidad del maestro del cierre;CLOSING 03|Tres cierres diferentes;CLOSING 04|El cierre empieza con la apertura;CLOSING 05|El cierre continúa durante el proceso;CLOSING 06|Límites de sueño y pesadilla en la empatía táctica;CLOSING 07|Maestro del mensaje y maestro del cierre;CLOSING 08|Gestión de ofertas y contraofertas;CLOSING 09|Técnicas alternativas de cierre;CLOSING 10|Cierre por presión, cierre por feedback;CLOSING 11|Preguntas de coaching, plan de acción')},
-  {id:'byu',t:'Maestría en la gestión del cerebro',img:'../img/foto/kapak-beyin.webp',pos:'50% 15%',tn:'#000',lt:[['s','Beyin',16],['c','YÖNETİMİ',20],['w','USTALIK',4.6]],r:'Protege tu atención, gestiona tu día y aumenta tu productividad.',
+  {id:'byu',t:'Maestría en la gestión del cerebro',img:'../img/foto/egitim-byu.webp',pos:'50% 8%',tn:'#0A1244',lt:[['s','Beyin',16],['c','YÖNETİMİ',20],['w','USTALIK',4.6]],r:'Protege tu atención, gestiona tu día y aumenta tu productividad.',
    ch:chs('BYU 01|Descubrimos nuestro cerebro;BYU 02|Los trastornos digitales y las distracciones del mundo nuevo;BYU 03|Las 4 reglas principales de la productividad;BYU 04|Nuestros superpoderes y nuestra kriptonita;BYU 05|El modelo Hacer, Descartar, Delegar para una productividad extraordinaria;BYU 06|Rutinas de mañana y noche en mi plan de productividad;BYU 07|Ejercicios y formularios para gestionar el cerebro;BYU 08|Preguntas de coaching')}
 ];
 function pad2(n){return String(n).padStart(2,'0');}
@@ -2235,5 +2284,5 @@ window.addEventListener('resize',olc);window.addEventListener('load',olc);olc();
 })();</script>
 
 <script src="../js/tally-cal.js" defer></script>
-<script src="../js/cerez.js" defer></script>
+<script src="../js/cerez.js" defer data-yer="sag"></script>
 </body></html>
