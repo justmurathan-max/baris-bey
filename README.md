@@ -10,6 +10,7 @@ Barış Kılıçarslan'ın tanıtım sitesi ve giriş sonrası Masterclass Akade
   - `akademi.html`: giriş sonrası akademi (mentor, broker ve merkez panelleri). Elle düzenlenmez; `akademi-kaynak/` içinden üretilir.
   - `img/`: görseller.
   - `odeme.html`: online eğitim setleri ve kitap için satın alma sayfası (`/odeme`).
+  - `7-ocak.html` (adresi `/7-ocak`): 7 Ocak buluşmasının kayıt sayfası. Davetteki bağlantı kişinin CRM kimliğini (`?k=`) ve video sırasını (`?v=1..6`) taşır; ikisi de olmadan da açılır, o zaman e-posta sorulur. Videolar hazır oldukça sayfanın içindeki `VIDEO` listesine Vimeo numarası yazılır. Arama motorlarına kapalı; buluşmadan sonra kaldırılabilir.
   - `sozlesmeler/`: mesafeli satış, ön bilgilendirme, iptal ve iade, teslimat, KVKK, gizlilik ve çerez, üyelik, yasal uyarılar, hakkımızda, iletişim. Elle düzenlenmez; `satis-kaynak/` içinden üretilir.
   - `dogrula.html`: herkese açık sertifika doğrulama; `/dogrula/<numara>` adresi buraya yönlenir (`vercel.json`).
   - `js/supabase.js`: Supabase'in tarayıcı kütüphanesi (2.118.0), npm'den olduğu gibi.
@@ -75,12 +76,15 @@ Supabase (Frankfurt). Şema `supabase/migrations/` içindeki göç dosyalarında
 7. `20261107120000_klasik_erisim.sql`: klasik erişim listesi (`legacy_access`) ve içe aktarma (`legacy_import`).
 8. `20261108000000_merkez_ekibi_ve_tamamlama.sql`: ofislerin eğitim tamamlama oranı (`office_completion`) ve merkez yöneticisini pasif/etkin yapma (`set_merkez_active`).
 9. `20261116000000_baris_ai_bilgi.sql`: Barış AI'ın yöntem bilgisi (`ai_knowledge`, yalnız `baris-ai` fonksiyonu okur) ve kullanım sayaçları (`ai_usage`, merkez okur).
+10. `20261223000000_klasik_izleme.sql`: Eğitimlerim sayfasının bölümleri (`classic_lessons`) ve izleme kaydı (`classic_progress`). Bölüm listesi video kimliklerini içerdiği için depoda durmaz, SQL ile ayrıca yüklenir.
 
 Not: 4 numara ödeme açılınca çalıştırılır; 5-9 ondan bağımsızdır.
 
 ### Fonksiyonlar (Supabase Edge Functions)
 
 - `davet`: merkez yöneticisinin açtığı ofise broker ve mentor daveti gönderir, yeniden gönderir; `{ merkez: true }` ile merkez ekibine yeni yönetici davet eder ya da bekleyen daveti yeniden gönderir.
+- `klasik-giris`: eski site alıcısının `/egitimlerim` girişi. Adres `legacy_access` listesindeyse hesabını açar; listede olsun olmasın aynı cevabı verir. JWT doğrulaması kapalı yüklenir. Kodu Supabase'in giriş e-postası gönderir, şablonda `{{ .Token }}` olmalı.
+- `kayit`: `/7-ocak` sayfasındaki kaydı CRM'e yazar (kişiye `7ocak-kayitli` etiketi ve not; onay ve hatırlatmalar CRM'deki akıştan gider) ve Zoom bağlantısını döner. Bağlantı başka birine iletilmişse davetlinin yerine kaydetmez, e-posta ister. Sırlar: `CRM_ANAHTAR` (CRM'de "Private Integrations" ile açılır; yetkiler: kişileri okuma, kişileri yazma, özel değerleri okuma) ve `CRM_KONUM` (CRM hesabının kimliği). Zoom bağlantısı CRM'deki "Etkinlik Zoom bağlantısı" özel değerinden okunur. JWT doğrulaması kapalı olmalı: `supabase functions deploy kayit --no-verify-jwt`.
 - `odeme`: satın almayı kaydeder, ödemeyi PayTR ya da iyzico ile başlatır, ödeme sonucunu işler. Ayrıntı aşağıda, "Satış ve ödeme".
 - `baris-ai`: grup provasında müşteriyi oynar, provayı değerlendirir ve "Barış'a sor" sorularını cevaplar (Claude). Çalışması için Supabase'te Edge Functions > Secrets altına `ANTHROPIC_API_KEY` eklenmeli; isteğe bağlı `BARIS_AI_MODEL` modeli, `BARIS_AI_DAILY_LIMIT` kullanıcı başına günlük çağrı sınırını değiştirir. Anahtar yokken akademi örnek akışı kullanır.
   - Yöntem bilgisi özel `ai_knowledge` tablosundan okunur; tablonun içeriği depoda durmaz.

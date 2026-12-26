@@ -126,25 +126,25 @@ en: Barış Kılıçarslan on stage
 es: Barış Kılıçarslan en el escenario
 de: Barış Kılıçarslan auf der Bühne
 
-tr: LANSMAN · İSTANBUL 2027
-en: LAUNCH · ISTANBUL 2027
-es: LANZAMIENTO · ESTAMBUL 2027
-de: LAUNCH · ISTANBUL 2027
+tr: LANSMAN · OCAK 2027
+en: LAUNCH · JANUARY 2027
+es: LANZAMIENTO · ENERO DE 2027
+de: LAUNCH · JANUAR 2027
 
-tr: Salonda ve canlı yayında
-en: In the hall and on livestream
-es: En la sala y en directo
-de: Im Saal und im Livestream
+tr: Online buluşma
+en: Online event
+es: Encuentro online
+de: Online-Event
 
 tr: Masterclass Akademi lansmanı
 en: Masterclass Akademi launch
 es: Lanzamiento de Masterclass Akademi
 de: Launch der Masterclass Akademi
 
-tr: Ofis sahipleri İstanbul’da aynı salonda, Türkiye canlı yayında. Akademi, Barış AI ve mentor sistemi ilk kez birlikte sahnede.
-en: Office owners together in one hall in Istanbul, with a livestream across Turkey. The academy, Barış AI and the mentor system on stage together for the first time.
-es: Los dueños de oficina, juntos en una sala de Estambul, y toda Turquía en directo. La academia, Barış AI y el sistema de mentores, por primera vez juntos en el escenario.
-de: Büroinhaber gemeinsam in einem Saal in Istanbul, die ganze Türkei im Livestream. Akademie, Barış AI und das Mentorensystem erstmals gemeinsam auf der Bühne.
+tr: Ofis sahipleri online buluşuyor. Akademi, Barış AI ve mentor sistemi ilk kez birlikte tanıtılıyor.
+en: Office owners meet online. The academy, Barış AI and the mentor system are presented together for the first time.
+es: Los dueños de oficina se reúnen online. La academia, Barış AI y el sistema de mentores se presentan juntos por primera vez.
+de: Büroinhaber treffen sich online. Akademie, Barış AI und das Mentorensystem werden erstmals gemeinsam vorgestellt.
 
 tr: Tarih
 en: Date
@@ -156,10 +156,10 @@ en: Venue
 es: Lugar
 de: Ort
 
-tr: İstanbul ve canlı yayın
-en: Istanbul and livestream
-es: Estambul y en directo
-de: Istanbul und Livestream
+tr: Online
+en: Online
+es: Online
+de: Online
 
 tr: Katılım
 en: Attendance
@@ -211,20 +211,10 @@ en: Livestream
 es: En directo
 de: Livestream
 
-tr: Online · Tarih yakında
-en: Online · Date coming soon
-es: Online · Fecha próximamente
-de: Online · Termin folgt
-
-tr: Masterclass Akademi lansman haftası
-en: Masterclass Akademi launch week
-es: Semana de lanzamiento de Masterclass Akademi
-de: Launch-Woche der Masterclass Akademi
-
-tr: İstanbul · Salonda ve canlı yayında
-en: Istanbul · In the hall and on livestream
-es: Estambul · En la sala y en directo
-de: Istanbul · Im Saal und im Livestream
+tr: Online · Davetiye ile
+en: Online · By invitation
+es: Online · Con invitación
+de: Online · Mit Einladung
 
 tr: Tamamlandı
 en: Completed

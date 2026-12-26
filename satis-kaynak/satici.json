@@ -1,9 +1,10 @@
 {
-  "_not": "Satıcı ve satış koşulları; sözleşmeler, ödeme sayfası, altbilgi, akademinin giriş ekranı ve dil sayfalarındaki e-postayla sipariş buradan beslenir. null alanlar sitede sarı işaretle görünür; adres_eksik true iken adresin yanında açık adres işareti çıkar. Değiştirince: python3 satis-kaynak/build.py ve python3 akademi-kaynak/build.py",
+  "_not": "Satıcı ve satış koşulları; sözleşmeler, ödeme sayfası, altbilgi, akademinin giriş ekranı ve dil sayfalarındaki e-postayla sipariş buradan beslenir. eksikleri_goster false iken eksik alanlar (açık adres, MERSİS, kargo firması) sitede görünmez, yalnız build.py'nin sonunda listelenir; true yapılırsa sayfada sarı işaretle çıkar. Değiştirince: python3 satis-kaynak/build.py ve python3 akademi-kaynak/build.py",
   "unvan": "BARIŞ KILIÇARSLAN KONGRE ORGANİZASYON DANIŞMANLIK TURİZM EĞİTİM HİZMETLERİ TİCARET LİMİTED ŞİRKETİ",
   "marka": "Barış Kılıçarslan",
   "adres": "Urla / İzmir",
   "adres_eksik": true,
+  "eksikleri_goster": false,
   "vergi_dairesi": "Urla",
   "vergi_no": "1420596062",
   "mersis": null,

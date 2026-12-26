@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7 Ocak buluşması | Barış Kılıçarslan</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="7 Ocak Perşembe, 10.30, Zoom. RE/MAX ofislerinin broker, yönetici ve koçlarına açık, ücretsiz.">
+<meta property="og:title" content="7 Ocak'ta size bir davetim var">
+<meta property="og:description" content="7 Ocak Perşembe, 10.30, Zoom. Yerinizi ayırın.">
+<meta property="og:image" content="https://baris-kilicarslan-akademi.vercel.app/img/og-7-ocak.jpg">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/img/foto/son-cagri.webp">
+<link rel="stylesheet" href="/fonts/dogrula.css">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--tx:#F5F5F2;--mu:#B4B4BC;--cz:#2C2C31;--kr:#D9222A;--kart:#F5F5F2;--ky:#141416;--km:#5B5B63;--kc:#D5D4CF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--tx);font:400 17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.03em;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kap{max-width:1240px;margin:0 auto;padding:26px clamp(18px,4vw,48px) 56px}
+.marka{font-weight:600;font-size:13px;letter-spacing:.3em;margin:0}
+
+/* Masaüstü: solda çağrı ve video, sağda bilet. Telefon: çağrı, video, bilet, konu başlıkları. */
+.izg{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"cagri bilet" "video bilet" "konu bilet";grid-template-rows:auto auto 1fr;gap:0 clamp(36px,5vw,76px);margin-top:clamp(28px,5vh,56px)}
+.cagri{grid-area:cagri}.vid{grid-area:video}.konu{grid-area:konu}.b-yer{grid-area:bilet}
+.cagri h1{font-size:clamp(38px,5.2vw,68px);line-height:1.02}
+.cagri h1 span{display:block}
+.cagri h1 .iki{color:#FF5C63}
+.cagri p{margin:18px 0 0;color:var(--mu);max-width:54ch}
+.vid{position:relative;margin-top:30px;border-radius:14px;overflow:hidden;background:#1a0a0b url(/img/foto/son-cagri.webp) 50% 14%/cover;aspect-ratio:16/9}
+.vid.dik{aspect-ratio:9/16;max-width:360px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.oynat{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(0deg,rgba(11,11,12,.72),rgba(11,11,12,0) 55%);display:flex;align-items:end;gap:14px;padding:20px;font-weight:600;color:#fff;text-align:left}
+.oynat i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--kr);display:grid;place-items:center;transition:transform .2s}
+.oynat:hover i{transform:scale(1.07)}
+.oynat span{line-height:56px}
+.konu{margin-top:30px}
+.konu h2{font-size:21px;letter-spacing:-.02em}
+.konu ul{list-style:none;margin:12px 0 0;padding:0}
+.konu li{padding:13px 0;border-top:1px solid var(--cz);color:var(--mu)}
+.konu li:last-child{border-bottom:1px solid var(--cz)}
+
+/* Bilet: üstte tarih, yırtma çizgisi, altta kayıt */
+.bilet{position:sticky;top:26px;color:var(--ky);filter:drop-shadow(0 24px 48px rgba(0,0,0,.45))}
+.b-ust{background:var(--kr);color:#fff;border-radius:16px 16px 0 0;padding:24px 26px 26px}
+.b-ust b{display:block;font:600 58px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.045em}
+.b-ust dl{display:flex;gap:26px;margin:18px 0 0}
+.b-ust dt{font-size:14px}
+.b-ust dd{margin:1px 0 0;font-weight:600;font-size:18px}
+.b-alt{position:relative;background:var(--kart);border-radius:0 0 16px 16px;padding:26px}
+.b-alt::before{content:"";position:absolute;left:18px;right:18px;top:-1px;border-top:2px dashed var(--bg);opacity:.55}
+.b-alt i.c{position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.b-alt i.sol{left:-11px}.b-alt i.sag{right:-11px}
+.b-alt h2{font-size:27px;line-height:1.1}
+.b-alt p{margin:8px 0 0;color:var(--km);font-size:16px}
+label{display:block;font-weight:600;font-size:15px;margin:18px 0 7px}
+label small{font-weight:400;font-size:14px;color:var(--km)}
+.b-alt input{width:100%;height:52px;padding:0 15px;background:#fff;border:1.5px solid var(--kc);border-radius:10px;font-size:17px}
+.b-alt input:focus{outline:2px solid var(--ky);outline-offset:0;border-color:var(--ky)}
+.b-alt input[aria-invalid=true]{border-color:#B3161D}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:20px;padding:0 22px;border:0;border-radius:10px;background:var(--ky);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.btn:hover{background:#000}
+.btn:disabled{opacity:.65;cursor:wait}
+.b-alt :focus-visible{outline-color:var(--ky)}
+.msj{margin-top:14px!important;padding:11px 13px;border-radius:10px;background:#FBE3E4;color:#8C1016!important;font-weight:500}
+.msj.bilgi{background:#FFF1CC;color:#5F4300!important}
+.b-alt .kck{font-size:13.5px;line-height:1.5;margin-top:14px}
+.kck a{color:inherit;text-underline-offset:2px}
+.tuzak{position:absolute;left:-9999px}
+.dip{margin-top:44px;color:var(--mu);font-size:13.5px}
+.dip a{color:inherit;text-underline-offset:3px}
+.alt-dugme{display:none}
+
+@media (max-width:920px){
+  .izg{grid-template-columns:minmax(0,1fr);grid-template-areas:"cagri" "video" "bilet" "konu";grid-template-rows:none;margin-top:26px}
+  .b-yer{margin-top:26px}.bilet{position:static;max-width:520px}
+  .vid{margin:24px calc(-1*clamp(18px,4vw,48px)) 0;border-radius:0}.vid.dik{margin-inline:auto;border-radius:14px}
+  .cagri p{margin-top:14px}.kap{padding-top:20px;padding-bottom:110px}
+  .alt-dugme{display:flex;position:fixed;left:12px;right:12px;bottom:12px;width:auto;margin:0;background:var(--kart);color:var(--ky);box-shadow:0 8px 30px rgba(0,0,0,.55);z-index:5}
+  .alt-dugme:hover{background:#fff}
+}
+@media (max-width:400px){.b-ust b{font-size:50px}.b-ust,.b-alt{padding-left:20px;padding-right:20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){.tamam .b-alt{animation:kop .5s cubic-bezier(.2,.8,.2,1)}@keyframes kop{0%{transform:none}35%{transform:translateY(12px) rotate(.8deg)}100%{transform:none}}}
+</style>
+</head>
+<body>
+<div class="kap">
+  <header><p class="marka">BARIŞ KILIÇARSLAN</p></header>
+  <main class="izg">
+    <section class="cagri">
+      <h1><span>2027 kararsızlık yılı.</span> <span class="iki">Siz kararlı olun.</span></h1>
+      <p>Böyle bir yılda önce bizim kararlı olmamız, sonra kararlı müşteriyi bulup ona karar aldırmamız gerekiyor. 7 Ocak sabahı bunu konuşacağız.</p>
+    </section>
+    <div class="vid" id="vid"><button class="oynat" id="oynat" type="button" hidden><i><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M19 11 1 21.4V.6z" fill="#fff"/></svg></i><span id="oynat-yazi">Videoyu izleyin</span></button></div>
+    <div class="b-yer" id="kayit">
+      <section class="bilet" id="bilet" aria-live="polite">
+        <div class="b-ust">
+          <b>7 Ocak</b>
+          <dl><div><dt>Gün</dt><dd>Perşembe</dd></div><div><dt>Saat</dt><dd>10.30</dd></div><div><dt>Yer</dt><dd>Zoom</dd></div></dl>
+        </div>
+        <div class="b-alt"><i class="c sol"></i><i class="c sag"></i>
+          <form id="form" novalidate>
+            <h2>Yerinizi ayırın</h2>
+            <p>RE/MAX ofislerinin broker, yönetici ve koçlarına açık, ücretsiz.</p>
+            <label for="ad">Adınız ve soyadınız</label>
+            <input id="ad" name="ad" autocomplete="name" required maxlength="120">
+            <label for="ofis">Ofisiniz <small>(isteğe bağlı)</small></label>
+            <input id="ofis" name="ofis" autocomplete="organization" maxlength="120">
+            <div id="eposta-yer" hidden>
+              <label for="eposta">E-postanız</label>
+              <input id="eposta" name="eposta" type="email" inputmode="email" autocomplete="email" maxlength="320">
+            </div>
+            <div class="tuzak" aria-hidden="true"><input id="site" name="site" tabindex="-1" autocomplete="off" aria-label="Boş bırakın"></div>
+            <p class="msj" id="msj" role="alert" hidden></p>
+            <button class="btn" id="gonder" type="submit">Yerimi ayır</button>
+            <p class="kck">"Yerimi ayır" dediğinizde bu buluşmanın bağlantısını ve hatırlatmalarını Barış Kılıçarslan'dan e-posta ve WhatsApp ile almayı kabul edersiniz. <a href="/sozlesmeler/kvkk-aydinlatma-metni.html" target="_blank" rel="noopener">Kişisel veriler hakkında</a></p>
+          </form>
+          <div id="tamam" hidden>
+            <h2 id="tamam-bas" tabindex="-1">Yeriniz ayrıldı</h2>
+            <p id="tamam-yazi">Zoom bağlantınız e-&#8288;postanıza da geliyor. 6 Ocak akşamı ve 7 Ocak sabahı yeniden hatırlatacağım.</p>
+            <a class="btn" id="zoom" target="_blank" rel="noopener" hidden>Zoom'a katıl</a>
+            <p class="kck">Zoom'a adınız ve ofisinizin adıyla girmenizi rica ederim.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="konu">
+      <h2>O sabah ne konuşacağız</h2>
+      <ul>
+        <li>Kararsızlık yılında ofis olarak kararlı kalmak</li>
+        <li>Kararlı müşteriyi bulmak ve ona karar aldırmak</li>
+        <li>Danışmanlarınızın performansını yükseltmek için hazırladığım Masterclass Akademi</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="dip">Sorunuz mu var? <a href="mailto:bariskilicarslan@gmail.com">bariskilicarslan@gmail.com</a></footer>
+</div>
+<nav aria-label="Kayıt"><a class="btn alt-dugme" id="alt-dugme" href="#kayit">Yerimi ayır</a></nav>
+
+<script>
+// Videolar hazır oldukça Vimeo numarası yazılır; telefonla dik çekilenlere dik:true eklenir. Boş olan videoda yalnız fotoğraf görünür.
+// 1 davet · 2 kayıt olana · 3 kayıt olmayana · 4 ve 5 altı Ocak (kayıtlı, kayıtsız) · 6 yedi Ocak sabahı
+const VIDEO = {1: {id: ''}, 2: {id: ''}, 3: {id: ''}, 4: {id: ''}, 5: {id: ''}, 6: {id: ''}};
+const FN = 'https://xjbqesljonbbduldeesd.supabase.co/functions/v1/kayit';
+const $ = id => document.getElementById(id);
+const par = new URLSearchParams(location.search);
+const k = /^[A-Za-z0-9]{12,40}$/.test(par.get('k') || '') ? par.get('k') : '';
+const v = VIDEO[par.get('v')] ? +par.get('v') : 1;
+const HATIRLA = 'bk-7ocak:' + (k || 'genel');
+
+function video(n) {
+  const d = VIDEO[n], kutu = $('vid'), dugme = $('oynat');
+  kutu.querySelector('iframe')?.remove();
+  dugme.hidden = !d.id;
+  kutu.classList.toggle('dik', !!d.id && !!d.dik);
+  dugme.onclick = () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://player.vimeo.com/video/' + d.id + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0' + (d.h ? '&h=' + d.h : '');
+    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Barış Kılıçarslan, 7 Ocak videosu';
+    dugme.hidden = true; kutu.append(f); f.focus();
+  };
+}
+function tamam(zoom, yeni) {
+  $('form').hidden = true; $('tamam').hidden = false; $('alt-dugme').hidden = true;
+  if (zoom) { $('zoom').href = zoom; $('zoom').hidden = false; }
+  else if (!yeni) $('tamam-yazi').textContent = 'Zoom bağlantınız size gönderdiğim e-\u2060postada.';
+  if (yeni) { $('bilet').classList.add('tamam'); video(VIDEO[2].id ? 2 : v); $('tamam-bas').focus({preventScroll: true}); $('kayit').scrollIntoView({block: 'nearest'}); }
+}
+function de(yazi, bilgi) { const m = $('msj'); m.textContent = yazi; m.hidden = !yazi; m.classList.toggle('bilgi', !!bilgi); }
+
+video(v);
+let kayitli = '';
+try { kayitli = localStorage.getItem(HATIRLA) || ''; } catch (e) {}
+// Kayıt olanlara giden videoların bağlantısında (2, 4, 6) form yerine kayıt durumu görünür.
+if (kayitli || (k && v % 2 === 0)) tamam(/^https:\/\//.test(kayitli) ? kayitli : '', false);
+else if (!k) $('eposta-yer').hidden = false;
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const ad = $('ad').value.trim(), eposta = $('eposta').value.trim(), ister = !$('eposta-yer').hidden;
+  const adTam = ad.split(/\s+/).filter(p => p.length > 1).length > 1, epTam = !ister || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(eposta);
+  $('ad').setAttribute('aria-invalid', !adTam); $('eposta').setAttribute('aria-invalid', !epTam);
+  if (!adTam) { de('Adınızı ve soyadınızı birlikte yazın.'); return $('ad').focus(); }
+  if (!epTam) { de('E-postanızı yazın, Zoom bağlantısı oraya gelecek.'); return $('eposta').focus(); }
+  de(''); const b = $('gonder'); b.disabled = true; b.textContent = 'Yeriniz ayrılıyor';
+  try {
+    const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', k, site: $('site').value})});
+    const c = await r.json();
+    if (c.ok) { try { localStorage.setItem(HATIRLA, c.zoom || '1'); } catch (e) {} return tamam(c.zoom, true); }
+    if (c.gerek === 'eposta') {
+      $('eposta-yer').hidden = false;
+      de(c.neden === 'ad' ? 'Bu davet bağlantısı başka bir isme gönderilmiş. Zoom bağlantısını size gönderebilmem için e-\u2060postanızı da yazın.' : 'Zoom bağlantısını gönderebilmem için e-\u2060postanızı da yazın.', true);
+      return $('eposta').focus();
+    }
+    de(c.error === 'ad' ? 'Adınızı ve soyadınızı birlikte yazın.' : c.error === 'eposta' ? 'E-posta adresinde bir yanlışlık var, kontrol edin.' : 'Kaydınızı şu an alamadım. Birkaç dakika sonra yeniden deneyin.');
+  } catch (hata) {
+    de('Kaydınız gönderilemedi. İnternetinizi kontrol edip yeniden deneyin.');
+  } finally { b.disabled = false; b.textContent = 'Yerimi ayır'; }
+});
+// Telefondaki sabit düğme, form ekrandayken gizlenir (yazarken alanların üstünü kapatmasın)
+if ('IntersectionObserver' in window) new IntersectionObserver(g => { if ($('tamam').hidden) $('alt-dugme').hidden = g[0].isIntersecting; }, {rootMargin: '0px 0px -70px 0px'}).observe($('form'));
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 baslik: KVKK Aydınlatma Metni
 ozet: Site, formlar, randevu, bülten, satın alma ve Masterclass Akademi’de işlenen kişisel veriler.
 sira: 5
-guncelleme: 27 Kasım 2026
+guncelleme: 25 Aralık 2026
 ---
 Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“Kanun”) 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ uyarınca hazırlanmıştır. {{web}} internet sitesini ziyaret ettiğinizde, formları doldurduğunuzda, görüşme randevusu aldığınızda, bültene kaydolduğunuzda, satın alma yaptığınızda, sertifika doğruladığınızda ya da Masterclass Akademi’yi kullandığınızda kişisel verilerinizin nasıl işlendiğini anlatır.
 
@@ -98,6 +98,9 @@ Yurt dışında yerleşik hizmet sağlayıcılarımıza (bu hizmetleri bizim ad�
 - **Cal.com, Inc.** (ABD): görüşme randevusu.
 - **Google LLC** (ABD): e-posta yazışmaları, form bildirimleri, takvim davetleri ve görüşme bağlantıları.
 - **Vimeo.com, Inc.** (ABD): video oynatma.
+- **HighLevel Inc.** (ABD): etkinlik davet ve kayıtları; davet ve hatırlatma iletilerinin gönderilmesi.
+- **WhatsApp LLC** (ABD): kabul ettiğinizde WhatsApp ile gönderilen hatırlatmalar.
+- **Zoom Communications, Inc.** (ABD): canlı buluşmalar.
 - **Anthropic PBC** (ABD): Barış AI’ın yapay zekâ hizmeti.
 
 Bu hizmetlerin sunucuları Türkiye dışında olduğundan, hizmetler kullanılırken kişisel verileriniz yurt dışına aktarılır. Aktarım, Kanun’un 9. maddesine uygun olarak; Kişisel Verileri Koruma Kurulu’nun ilan ettiği standart sözleşmeler gibi uygun güvencelerle ya da aynı maddede sayılan istisnai hâllerde yapılır.

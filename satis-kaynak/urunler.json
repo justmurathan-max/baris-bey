@@ -45,7 +45,7 @@
     ],
     "dijital": false,
     "kargo": true,
-    "fiyat": 10000,
+    "fiyat": null,
     "kargo_ucreti": 0,
     "en_fazla": 10,
     "kategori": "Kitap",

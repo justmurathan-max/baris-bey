@@ -489,25 +489,15 @@ en: Launch invitation
 es: Invitación al lanzamiento
 de: Einladung zum Launch
 
-tr: İstanbul’daki salonda mı olacaksınız, canlı yayından mı izleyeceksiniz?
-en: Will you be in the hall in Istanbul, or watching the livestream?
-es: ¿Estarás en la sala de Estambul o lo verás en directo?
-de: Sind Sie im Saal in Istanbul dabei oder schauen Sie im Livestream zu?
+tr: Bilgilerinizi bırakın, davetiye için size dönelim.
+en: Leave your details and we’ll get back to you with the invitation.
+es: Déjanos tus datos y te enviaremos la invitación.
+de: Hinterlassen Sie Ihre Daten, wir melden uns mit der Einladung.
 
 tr: Ofis
 en: Office
 es: Oficina
 de: Büro
-
-tr: Salonda, İstanbul
-en: In the hall, Istanbul
-es: En la sala, Estambul
-de: Im Saal, Istanbul
-
-tr: Canlı yayından
-en: Via livestream
-es: En directo
-de: Im Livestream
 
 tr: Talebiniz alındı.
 en: Your request has been received.
@@ -641,15 +631,15 @@ en: Learn, internalize, apply, earn
 es: Aprende, interioriza, aplica, gana
 de: Lernen, vertiefen, anwenden, verdienen
 
-tr: İstanbul, Ocak 2027
-en: Istanbul, January 2027
-es: Estambul, enero de 2027
-de: Istanbul, Januar 2027
+tr: Online, Ocak 2027
+en: Online, January 2027
+es: Online, enero de 2027
+de: Online, Januar 2027
 
-tr: Aralık webinarı, lansman ve geçmiş etkinlikler
-en: December webinar, launch and past events
-es: Webinar de diciembre, lanzamiento y eventos pasados
-de: Dezember-Webinar, Launch und vergangene Events
+tr: Lansman ve geçmiş etkinlikler
+en: Launch and past events
+es: Lanzamiento y eventos pasados
+de: Launch und vergangene Events
 
 tr: Barış Kılıçarslan kimdir
 en: Who Barış Kılıçarslan is

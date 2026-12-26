@@ -61,13 +61,23 @@ def ham(anahtar):
     return S.get(anahtar)
 
 
+def kargo_iade():
+    f = ham('kargo_firma')
+    return f'Anlaşmalı kargo firmamız ({esc(f)})' if f else 'Anlaşmalı kargo firmamız'
+
+
 def eksik(anahtar):
     if anahtar not in EKSIK:
         EKSIK.append(anahtar)
+    if not S.get('eksikleri_goster', True):
+        # Site yayındayken eksik bilgi ziyaretçiye gösterilmez; komutun sonunda listelenmeye devam eder
+        return {'kargo_firma': 'anlaşmalı kargo firması'}.get(anahtar, '')
     return f'<mark class="eksik">[{esc(ETIKET.get(anahtar, anahtar))}]</mark>'
 
 
 def deger(anahtar):
+    if anahtar == 'kargo_iade':
+        return kargo_iade()
     v = ham(anahtar)
     if v is None or v == '':
         return eksik(anahtar)
@@ -75,7 +85,7 @@ def deger(anahtar):
         return f'<a href="mailto:{esc(v)}">{esc(v)}</a>'
     if anahtar == 'adres' and S.get('adres_eksik'):
         # Yalnız ilçe ve il biliniyorsa açık adresin eksik olduğu görünür kalır
-        return esc(v) + ' ' + eksik('adres_acik')
+        return (esc(v) + ' ' + eksik('adres_acik')).strip()
     if anahtar == 'telefon':
         return f'<a href="tel:{esc(re.sub(r"[^0-9+]", "", str(v)))}">{esc(v)}</a>'
     return esc(v)
@@ -88,7 +98,9 @@ def satici_blok():
     sat.append(('MERSİS no', 'mersis'))
     out = ['<dl class="sb">']
     for ad, k in sat:
-        out.append(f'<div><dt>{ad}</dt><dd>{deger(k)}</dd></div>')
+        d = deger(k)
+        if d:
+            out.append(f'<div><dt>{ad}</dt><dd>{d}</dd></div>')
     out.append(f'<div><dt>Vergi dairesi / no</dt><dd>{deger("vergi_dairesi")} / {deger("vergi_no")}</dd></div>')
     out.append(f'<div><dt>İnternet sitesi</dt><dd>{deger("web")}</dd></div>')
     out.append('</dl>')
@@ -97,7 +109,9 @@ def satici_blok():
 
 def satici_satiri():
     parca = [deger('unvan'), deger('adres'), 'Tel: ' + deger('telefon'), deger('eposta'),
-             'Vergi: ' + deger('vergi_dairesi') + ' V.D. / ' + deger('vergi_no'), 'MERSİS: ' + deger('mersis')]
+             'Vergi: ' + deger('vergi_dairesi') + ' V.D. / ' + deger('vergi_no')]
+    if deger('mersis'):
+        parca.append('MERSİS: ' + deger('mersis'))
     return ' · '.join(parca)
 
 
@@ -107,7 +121,7 @@ def yasal_altbilgi(onek=''):
 
 
 def fiyat_metni(u):
-    return tl(u['fiyat']) if u.get('fiyat') is not None else 'Fiyatı yakında'
+    return tl(u['fiyat']) if u.get('fiyat') is not None else 'Yakında satışta'
 
 
 def urun_listesi():

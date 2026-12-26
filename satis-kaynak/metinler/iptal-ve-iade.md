@@ -20,7 +20,7 @@ Bu sayfa, {{web}} üzerinden satın alınan online eğitim setleri ve kitaplar i
 ## İptal ya da iade nasıl yapılır?
 
 1. {{eposta}} adresine sipariş numaranızı ve talebinizi yazın.
-2. Kitap iadelerinde, bildiriminizden itibaren 10 gün içinde kitabı faturasıyla birlikte size bildirilen adrese gönderin. Anlaşmalı kargo firmamız ({{kargo_firma}}) ile gönderilen iadelerde kargo ücreti alınmaz.
+2. Kitap iadelerinde, bildiriminizden itibaren 10 gün içinde kitabı faturasıyla birlikte size bildirilen adrese gönderin. {{kargo_iade}} ile gönderilen iadelerde kargo ücreti alınmaz.
 3. İade tutarı, talebiniz bize ulaştıktan sonra en geç 14 gün içinde ödemede kullandığınız karta ya da hesaba iade edilir. Tutarın hesabınıza yansıma süresi bankanıza bağlıdır.
 
 ## Kargoya verilmeden iptal

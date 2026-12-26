@@ -140,25 +140,15 @@ en: Upcoming and past events
 es: Eventos próximos y pasados
 de: Kommende und vergangene Events
 
-tr: Aralık webinarı
-en: December webinar
-es: Webinar de diciembre
-de: Dezember-Webinar
-
-tr: Online, tarih yakında açıklanacak
-en: Online, date to be announced soon
-es: Online, la fecha se anunciará pronto
-de: Online, Termin folgt in Kürze
-
 tr: Akademi lansmanı
 en: Academy launch
 es: Lanzamiento de la academia
 de: Akademie-Launch
 
-tr: Ocak 2027, İstanbul ve canlı yayın
-en: January 2027, Istanbul and livestream
-es: Enero de 2027, Estambul y en directo
-de: Januar 2027, Istanbul und Livestream
+tr: Ocak 2027, online
+en: January 2027, online
+es: Enero de 2027, online
+de: Januar 2027, online
 
 tr: Lansman davetiyeni ayır
 en: Reserve your launch invitation
@@ -301,25 +291,15 @@ en: Next event
 es: Próximo evento
 de: Nächstes Event
 
-tr: Aralık webinarı ön kaydı
-en: December webinar pre-registration
-es: Preinscripción al webinar de diciembre
-de: Voranmeldung zum Dezember-Webinar
+tr: Akademi<0>lansmanı</0>
+en: Academy<0>launch</0>
+es: Lanzamiento<0>de la academia</0>
+de: Akademie<0>Launch</0>
 
-tr: Aralık<0>webinarı</0>
-en: December<0>webinar</0>
-es: Diciembre<0>webinar</0>
-de: Dezember<0>Webinar</0>
-
-tr: Aralık webinarı ve paneli
-en: December webinar and panel
-es: Webinar y panel de diciembre
-de: Dezember-Webinar mit Panel
-
-tr: Aralık 2026 · Online · Tarih yakında
-en: December 2026 · Online · Date coming soon
-es: Diciembre de 2026 · Online · Fecha próximamente
-de: Dezember 2026 · Online · Termin folgt
+tr: Ocak 2027 · Online · Davetiye ile
+en: January 2027 · Online · By invitation
+es: Enero de 2027 · Online · Con invitación
+de: Januar 2027 · Online · Mit Einladung
 
 # Hakkında
 tr: Royal Caribbean’dan RE/MAX sahnelerine.

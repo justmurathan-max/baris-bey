@@ -65,67 +65,240 @@
     {
       "source": "/odeme",
       "destination": "/odeme.html"
+    },
+    {
+      "source": "/egitimlerim",
+      "destination": "/egitimlerim.html"
+    },
+    {
+      "source": "/7-ocak",
+      "destination": "/7-ocak.html"
     }
   ],
   "redirects": [
     {
-      "source": "/mesafeli-satis-sozlesmesi",
+      "source": "/odeme/",
+      "destination": "/odeme",
+      "permanent": false
+    },
+    {
+      "source": "/egitimlerim/",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/7-ocak/",
+      "destination": "/7-ocak",
+      "permanent": false
+    },
+    {
+      "source": "/dogrula/",
+      "destination": "/dogrula",
+      "permanent": false
+    },
+    {
+      "source": "/mesafeli-satis-sozlesmesi(/?)",
       "destination": "/sozlesmeler/mesafeli-satis-sozlesmesi.html",
       "permanent": false
     },
     {
-      "source": "/gizlilik",
+      "source": "/gizlilik(/?)",
       "destination": "/sozlesmeler/gizlilik-ve-cerez-politikasi.html",
       "permanent": false
     },
     {
-      "source": "/yasal-uyarilar",
+      "source": "/yasal-uyarilar(/?)",
       "destination": "/sozlesmeler/yasal-uyarilar.html",
       "permanent": false
     },
     {
-      "source": "/uyelik",
+      "source": "/uyelik(/?)",
       "destination": "/sozlesmeler/uyelik-sozlesmesi.html",
       "permanent": false
     },
     {
-      "source": "/iletisim",
+      "source": "/iletisim(/?)",
       "destination": "/sozlesmeler/iletisim.html",
       "permanent": false
     },
     {
-      "source": "/kimdir",
+      "source": "/kimdir(/?)",
       "destination": "/sozlesmeler/hakkimizda.html",
       "permanent": false
     },
     {
-      "source": "/refund_returns",
+      "source": "/refund_returns(/?)",
       "destination": "/sozlesmeler/iptal-ve-iade.html",
       "permanent": false
     },
     {
-      "source": "/magaza",
+      "source": "/magaza(/?)",
       "destination": "/#magaza",
       "permanent": false
     },
     {
-      "source": "/cart",
-      "destination": "/odeme.html",
+      "source": "/cart(/?)",
+      "destination": "/odeme",
       "permanent": false
     },
     {
-      "source": "/urun/satisin-sifreleri-online-egitim",
-      "destination": "/odeme.html?urun=ss",
+      "source": "/urun/satisin-sifreleri-online-egitim(/?)",
+      "destination": "/odeme?urun=ss",
       "permanent": false
     },
     {
-      "source": "/urun/gayrimenkulun-usta-satiscilari-online-egitim",
-      "destination": "/odeme.html?urun=gus",
+      "source": "/urun/gayrimenkulun-usta-satiscilari-online-egitim(/?)",
+      "destination": "/odeme?urun=gus",
       "permanent": false
     },
     {
-      "source": "/course/:slug",
+      "source": "/sepet(/?)",
+      "destination": "/odeme",
+      "permanent": false
+    },
+    {
+      "source": "/satisin-sifreleri-coklu-lisans(/?)",
       "destination": "/#magaza",
+      "permanent": false
+    },
+    {
+      "source": "/hesabim(/?)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/hesap-olustur(/?)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/etkinlestir(/?)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/uygulamaformlari(/?)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/ornekcalismalar(/?)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/egitimler(/?)",
+      "destination": "/#katalog",
+      "permanent": false
+    },
+    {
+      "source": "/etkinlik(/?)",
+      "destination": "/#takvim",
+      "permanent": false
+    },
+    {
+      "source": "/blog(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/activity(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/activity-2(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/course/(.*)",
+      "destination": "/#magaza",
+      "permanent": false
+    },
+    {
+      "source": "/urun/(.*)",
+      "destination": "/#magaza",
+      "permanent": false
+    },
+    {
+      "source": "/urun-kategori/(.*)",
+      "destination": "/#magaza",
+      "permanent": false
+    },
+    {
+      "source": "/ode/(.*)",
+      "destination": "/odeme",
+      "permanent": false
+    },
+    {
+      "source": "/unit/(.*)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/module-tag/(.*)",
+      "destination": "/egitimlerim",
+      "permanent": false
+    },
+    {
+      "source": "/testimonial/(.*)",
+      "destination": "/#yorumlar",
+      "permanent": false
+    },
+    {
+      "source": "/testimonial-category/(.*)",
+      "destination": "/#yorumlar",
+      "permanent": false
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/1346(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/1407-2(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ia4ld37k(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/ornek-sayfa(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sample-page(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/sample-page-2(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/egitim-duzenle(/?)",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/unsubscribe(/?)",
+      "destination": "/",
       "permanent": false
     }
   ]

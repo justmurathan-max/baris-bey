@@ -77,7 +77,7 @@
   function hiddenFields(m) {
     var h = { kaynak: 'site' };
     if (m.id === 'm-corp') { var t = document.getElementById('cf-topic'); if (t && t.value) h.konu = t.value; }
-    if (m.id === 'm-invite') h.etkinlik = m.dataset.ev ? m.dataset.ev : 'lansman';
+    if (m.id === 'm-invite') h.etkinlik = m.dataset.ev ? m.dataset.ev : 'lansman-online'; // 'lansman' yazılırsa Tally formu salon ya da canlı yayın sorusunu da açar
     return h;
   }
 
@@ -166,8 +166,8 @@
     var tally = payload && payload.id ? String(payload.id) : undefined;
     if (m.id === 'm-apply') return { kind: 'ofis', company: cut(v('Ofis adı'), 200), city: cut(v('Şehir'), 100), full_name: cut(v('Ad soyad'), 200), phone: cut(v('Telefon'), 40) || null, email: cut(v('E-posta'), 320) || null, meta: { size: cut(v('Danışman sayısı'), 40), tally: tally } };
     if (m.id === 'm-corp') return { kind: 'kurumsal', company: cut(v('Kurum'), 200), full_name: cut(v('Ad soyad'), 200), phone: cut(v('Telefon'), 40) || null, email: cut(v('E-posta'), 320) || null, message: cut(v('Not'), 4000) || null, meta: { size: cut(v('Kişi sayısı'), 40), topic: cut(v('Konu'), 80), giris: cut(cur.hidden.konu, 80) || undefined, tally: tally } };
-    var lans = cur.hidden.etkinlik === 'lansman';
-    return { kind: lans ? 'davetiye' : 'etkinlik', full_name: cut(v('Ad soyad'), 200), company: cut(v('Ofis'), 200), phone: cut(v('Telefon'), 40) || null, email: cut(v('E-posta'), 320) || null, meta: { mode: cut(lans ? v('Katılım') : cur.hidden.etkinlik, 120), tally: tally } };
+    var lans = cur.hidden.etkinlik === 'lansman-online';
+    return { kind: lans ? 'davetiye' : 'etkinlik', full_name: cut(v('Ad soyad'), 200), company: cut(v('Ofis'), 200), phone: cut(v('Telefon'), 40) || null, email: cut(v('E-posta'), 320) || null, meta: { mode: cut(lans ? 'online' : cur.hidden.etkinlik, 120), tally: tally } };
   }
 
   function save(row) {

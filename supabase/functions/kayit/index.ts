@@ -1,0 +1,100 @@
+// 7 Ocak buluşmasının kaydı (/7-ocak). Davet bağlantısındaki kişi kimliğiyle CRM'de "7ocak-kayitli"
+// etiketini ekler; onay e-postası ve hatırlatmalar CRM'deki kayıt akışından gider.
+// Bağlantısı olmayan ya da başkasının bağlantısıyla gelen kişiden e-posta istenir (yoksa ona ulaşılamaz).
+// Zoom bağlantısı tek yerde durur: CRM'deki "Etkinlik Zoom bağlantısı" özel değeri. E-postalar da oradan okur.
+// Sırlar: CRM_ANAHTAR (özel bağlantı anahtarı; yetkiler: kişi okuma, kişi yazma, özel değer okuma), CRM_KONUM.
+
+const SITES = [
+  'https://baris-kilicarslan-akademi.vercel.app',
+  'https://bariskilicarslan.com',
+  'https://www.bariskilicarslan.com',
+];
+const CRM = Deno.env.get('CRM_ADRES') ?? 'https://services.leadconnectorhq.com';
+const ETIKET = '7ocak-kayitli';
+const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+const metin = (v: unknown, n: number) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const sade = (s: string) =>
+  s.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i')
+    .split(/[^a-z0-9]+/).filter((k) => k.length > 1);
+
+async function crm(yol: string, body?: unknown) {
+  const r = await fetch(CRM + yol, {
+    method: body ? 'POST' : 'GET',
+    headers: {
+      'Authorization': `Bearer ${Deno.env.get('CRM_ANAHTAR')}`,
+      'Version': '2021-07-28',
+      'Accept': 'application/json',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(10_000),
+  });
+  const veri = await r.json().catch(() => null);
+  return { ok: r.ok, durum: r.status, veri };
+}
+
+Deno.serve(async (req) => {
+  const origin = req.headers.get('origin');
+  const headers = {
+    'Access-Control-Allow-Origin': origin && SITES.includes(origin) ? origin : SITES[0],
+    'Access-Control-Allow-Headers': 'content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Vary': 'Origin',
+    'Content-Type': 'application/json',
+  };
+  const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers });
+  if (req.method !== 'POST') return reply(405, { error: 'yontem' });
+
+  let g: Record<string, unknown> = {};
+  try {
+    g = (await req.json()) ?? {};
+  } catch { /* aşağıda reddedilir */ }
+  const ad = metin(g.ad, 120), ofis = metin(g.ofis, 120), eposta = metin(g.eposta, 320).toLowerCase();
+  const k = /^[A-Za-z0-9]{12,40}$/.test(String(g.k ?? '')) ? String(g.k) : '';
+  if (g.site) return reply(200, { ok: true }); // gizli alanı yalnız otomatik gönderimler doldurur
+  if (sade(ad).length < 2) return reply(400, { error: 'ad' });
+  if (eposta && !MAIL.test(eposta)) return reply(400, { error: 'eposta' });
+  const konum = Deno.env.get('CRM_KONUM');
+  if (!Deno.env.get('CRM_ANAHTAR') || !konum) return reply(503, { error: 'kapali' });
+
+  try {
+    let id = '';
+    if (eposta) {
+      // Etiket gönderilmez: var olan kişide bütün etiketlerin yerine geçer.
+      const [ilk, ...kalan] = ad.split(' ');
+      const r = await crm('/contacts/upsert', {
+        locationId: konum, firstName: ilk, lastName: kalan.join(' '), email: eposta,
+        ...(ofis ? { companyName: ofis } : {}), source: '7 Ocak kayıt sayfası',
+      });
+      id = r.veri?.contact?.id ?? '';
+      if (!r.ok || !id) throw new Error('kisi ' + r.durum);
+    } else {
+      if (!k) return reply(200, { ok: false, gerek: 'eposta' });
+      const r = await crm('/contacts/' + k);
+      const kisi = r.veri?.contact;
+      if (!r.ok && r.durum >= 500) throw new Error('okuma ' + r.durum);
+      if (r.durum === 401 || r.durum === 403 || r.durum === 429) throw new Error('okuma ' + r.durum);
+      if (!kisi || kisi.locationId !== konum) return reply(200, { ok: false, gerek: 'eposta' });
+      // Bağlantı iletilmiş olabilir: yazılan adla davet edilen ad hiç tutmuyorsa davetliyi kaydetmeyiz.
+      const davetli = sade(`${kisi.firstName ?? ''} ${kisi.lastName ?? ''}`), yazan = sade(ad);
+      if (davetli.length && !yazan.some((p) => davetli.includes(p))) return reply(200, { ok: false, gerek: 'eposta', neden: 'ad' });
+      id = kisi.id;
+    }
+    const e = await crm(`/contacts/${id}/tags`, { tags: [ETIKET] });
+    if (!e.ok) throw new Error('etiket ' + e.durum);
+    // Buradan sonrası kaydı bozmaz: not, girişte kontrol eden için yazılan ad ve ofisi saklar; Zoom bağlantısı okunamazsa e-postada zaten var.
+    const [, degerler] = await Promise.all([
+      crm(`/contacts/${id}/notes`, { body: `7 Ocak kaydı: ${ad}${ofis ? ', ' + ofis : ''}` }).catch(() => null),
+      crm(`/locations/${konum}/customValues`).catch(() => null),
+    ]);
+    const zoom = String(
+      degerler?.veri?.customValues?.find((d: { fieldKey?: string }) => d.fieldKey?.includes('etkinlik_zoom_baglantisi'))?.value ?? '',
+    );
+    return reply(200, { ok: true, ...(zoom.startsWith('https://') ? { zoom } : {}) });
+  } catch (e) {
+    console.error('kayit', (e as Error).message);
+    return reply(502, { error: 'crm' });
+  }
+});
