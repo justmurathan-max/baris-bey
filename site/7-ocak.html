@@ -120,6 +120,8 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
             <div id="eposta-yer" hidden>
               <label for="eposta">E-postanız</label>
               <input id="eposta" name="eposta" type="email" inputmode="email" autocomplete="email" maxlength="320">
+              <label for="telefon">WhatsApp numaranız <small>(isteğe bağlı)</small></label>
+              <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30">
             </div>
             <div class="tuzak" aria-hidden="true"><input id="site" name="site" tabindex="-1" autocomplete="off" aria-label="Boş bırakın"></div>
             <p class="msj" id="msj" role="alert" hidden></p>
@@ -190,12 +192,12 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const ad = $('ad').value.trim(), eposta = $('eposta').value.trim(), ister = !$('eposta-yer').hidden;
   const adTam = ad.split(/\s+/).filter(p => p.length > 1).length > 1, epTam = !ister || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(eposta);
-  $('ad').setAttribute('aria-invalid', !adTam); $('eposta').setAttribute('aria-invalid', !epTam);
+  $('ad').setAttribute('aria-invalid', !adTam); $('eposta').setAttribute('aria-invalid', !epTam); $('telefon').removeAttribute('aria-invalid');
   if (!adTam) { de('Adınızı ve soyadınızı birlikte yazın.'); return $('ad').focus(); }
   if (!epTam) { de('E-postanızı yazın, Zoom bağlantısı oraya gelecek.'); return $('eposta').focus(); }
   de(''); const b = $('gonder'); b.disabled = true; b.textContent = 'Yeriniz ayrılıyor';
   try {
-    const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', k, site: $('site').value})});
+    const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', telefon: ister ? $('telefon').value.trim() : '', k, site: $('site').value})});
     const c = await r.json();
     if (c.ok) { try { localStorage.setItem(HATIRLA, c.zoom || '1'); } catch (e) {} return tamam(c.zoom, true); }
     if (c.gerek === 'eposta') {
@@ -203,6 +205,7 @@ $('form').addEventListener('submit', async e => {
       de(c.neden === 'ad' ? 'Bu davet bağlantısı başka bir isme gönderilmiş. Zoom bağlantısını size gönderebilmem için e-\u2060postanızı da yazın.' : 'Zoom bağlantısını gönderebilmem için e-\u2060postanızı da yazın.', true);
       return $('eposta').focus();
     }
+    if (c.error === 'telefon') { de('Telefon numarasında bir yanlışlık var. Düzeltin ya da boş bırakın.'); $('telefon').setAttribute('aria-invalid', true); return $('telefon').focus(); }
     de(c.error === 'ad' ? 'Adınızı ve soyadınızı birlikte yazın.' : c.error === 'eposta' ? 'E-posta adresinde bir yanlışlık var, kontrol edin.' : 'Kaydınızı şu an alamadım. Birkaç dakika sonra yeniden deneyin.');
   } catch (hata) {
     de('Kaydınız gönderilemedi. İnternetinizi kontrol edip yeniden deneyin.');
