@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoom'a katıl | Barış Kılıçarslan</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="description" content="7 Ocak Perşembe, 10.30. Zoom bağlantısı bu sayfada açılır.">
+<meta property="og:title" content="7 Ocak buluşması, Zoom'a katıl">
+<meta property="og:description" content="7 Ocak Perşembe, 10.30">
+<meta property="og:image" content="https://bariskilicarslan.com/img/og-7-ocak.jpg">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/dogrula.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#0B0B0C;color:#F5F5F2;font:400 18px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header,footer{padding:26px clamp(18px,4vw,48px)}
+header{font-weight:600;font-size:13px;letter-spacing:.3em}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:720px;margin:0 auto;padding:24px clamp(18px,4vw,48px)}
+h1{margin:0;font:600 clamp(40px,8vw,68px)/1.03 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;text-wrap:balance}
+p{margin:18px 0 0;color:#B4B4BC;max-width:52ch}
+p b{color:#F5F5F2;font-weight:600}
+.btn{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;min-height:56px;margin-top:28px;padding:0 30px;border-radius:10px;background:#D9222A;color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#B91A21}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+footer{color:#B4B4BC;font-size:14px}
+footer a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header>BARIŞ KILIÇARSLAN</header>
+<main>
+  <h1>7 Ocak Perşembe, 10.30</h1>
+  <p id="bekle">Zoom bağlantısı 7 Ocak'tan önce bu sayfada açılacak. Size gelen mesajdaki düğme aynı kalır, o gün yeniden basmanız yeterli.</p>
+  <p id="git" hidden>Zoom'a yönlendiriliyorsunuz. Açılmazsa düğmeye basın. Adınız ve ofisinizin adıyla girerseniz sevinirim.</p>
+  <a class="btn" id="btn" hidden rel="noreferrer">Zoom'a katıl</a>
+</main>
+<footer>Yardım için: <a href="mailto:bariskilicarslan@gmail.com">bariskilicarslan@gmail.com</a></footer>
+<script>
+// Zoom bağlantısı belli olunca yalnız bu satır değişir. Boşken sayfa bekleme yazısını gösterir.
+const ZOOM='';
+if(/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//.test(ZOOM)){
+  document.getElementById('bekle').hidden=true;
+  document.getElementById('git').hidden=false;
+  const b=document.getElementById('btn');b.href=ZOOM;b.hidden=false;
+  location.replace(ZOOM);
+}
+</script>
+</body>
+</html>
