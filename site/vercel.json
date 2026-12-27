@@ -103,6 +103,10 @@
     {
       "source": "/7-ocak",
       "destination": "/7-ocak.html"
+    },
+    {
+      "source": "/yakinda",
+      "destination": "/yakinda.html"
     }
   ],
   "redirects": [
@@ -329,6 +333,17 @@
     {
       "source": "/unsubscribe(/?)",
       "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/((?!yakinda|7-ocak|egitimlerim|sozlesmeler/kvkk-aydinlatma-metni|sozlesmeler/gizlilik-ve-cerez-politikasi|fonts/|img/|js/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|_vercel/|\\.well-known/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "((www\\.)?bariskilicarslan(akademi)?\\.com|baris-kilicarslan-akademi\\.vercel\\.app)"
+        }
+      ],
+      "destination": "/yakinda",
       "permanent": false
     }
   ]

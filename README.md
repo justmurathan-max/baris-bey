@@ -17,6 +17,7 @@ Barış Kılıçarslan'ın tanıtım sitesi ve giriş sonrası Masterclass Akade
   - `js/qr.js`: sertifikalardaki QR için qrcode-generator (1.4.4, MIT), npm'den olduğu gibi.
   - `js/cerez.js`: çerez bildirimi ve izne bağlı ziyaret istatistiği (aşağıda "KVKK, çerez ve formlar").
   - `fonts/`: yazı tipleri ve sayfa gruplarının `@font-face` dosyaları. Elle düzenlenmez; `font-kaynak/` ile üretilir.
+  - `yakinda.html`: site kapalıyken herkese görünen sayfa (27 Aralık 2026'dan beri). Kapatan kural `vercel.json`'daki son yönlendirme (`destination: /yakinda`); siteyi açmak için o kural silinir. `/7-ocak`, `/7-ocak-katil`, `/egitimlerim`, KVKK ve gizlilik metinleri açık kalır.
   - `vercel.json`: güvenlik başlıkları, yönlendirmeler. Site ana adreste arama motorlarına açık; yedek adresler (`bariskilicarslanakademi.com`, `vercel.app`) burada kapalı, akademi, ödeme, sertifika, `/egitimlerim` ve `/7-ocak` kendi sayfalarındaki `noindex` ile kapalı. `robots.txt` ve `sitemap.xml` ana adresi gösterir.
 - `satis-kaynak/`: satıcı bilgileri (`satici.json`), ürün ve fiyatlar (`urunler.json`), yasal metinler (`metinler/*.md`) ve bunlardan sayfaları üreten `build.py`.
 - `dil-kaynak/`: dil sayfalarını üreten `uret.mjs` ve çeviriler (`ceviri/*.txt`).
