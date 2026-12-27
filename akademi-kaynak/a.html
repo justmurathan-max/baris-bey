@@ -78,12 +78,13 @@
   <div class="lg-b">
     <form class="lg-f" id="lgForm" autocomplete="on" novalidate>
       <h2>Akademiye giriş</h2>
-      <p>Hesabınız davetle açılır. Davet e-postasındaki adresi yazın; giriş bağlantısını e-postanıza gönderelim.</p>
+      <p>Hesabınız davetle açılır. Davet e-postasındaki adresi yazın; giriş kodunu e-postanıza gönderelim.</p>
       <div class="fld"><label for="lgMail">E-posta</label><input id="lgMail" type="email" placeholder="ad@ofisiniz.com" autocomplete="email" inputmode="email"></div>
-      <button class="btn btn-k" type="submit" id="lgBtn">Giriş bağlantısı gönder</button>
+      <button class="btn btn-k" type="submit" id="lgBtn">Giriş kodu gönder</button>
       <p class="lg-msg" id="lgMsg" role="status" aria-live="polite" hidden></p>
       <div class="lg-kod" id="lgKod" hidden>
-        <div class="fld"><label for="lgCode">E-postadaki kod</label><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6 haneli kod"><span class="hint">Bağlantı başka bir cihazda açılırsa giriş o cihazda olur. Bu cihazdan girmek için e-postadaki kodu yazın.</span></div>
+        <p class="lg-spam" id="lgSpam"><b>Kodu göremiyorsanız spam (önemsiz) kutunuzu da kontrol edin.</b>Gönderen: Barış Kılıçarslan, akademi@bariskilicarslan.com</p>
+        <div class="fld"><label for="lgCode">E-postadaki kod</label><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="8 haneli kod" aria-describedby="lgSpam"><span class="hint">Kod bir saat geçerlidir ve bir kez kullanılır.</span></div>
         <button class="btn btn-o" type="button" id="lgCodeBtn">Kodla gir</button>
       </div>
       <p class="lg-kv">Kişisel verileriniz <a href="sozlesmeler/kvkk-aydinlatma-metni.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında işlenir. Çerez kullanımı: <a href="sozlesmeler/gizlilik-ve-cerez-politikasi.html#cerezler" target="_blank" rel="noopener">Gizlilik ve Çerez Politikası</a>.</p>

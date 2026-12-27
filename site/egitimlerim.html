@@ -43,6 +43,8 @@ a{color:inherit}
 .g-ic input:focus{outline:none;border-color:#fff}
 #kod{letter-spacing:.3em;font-variant-numeric:tabular-nums}
 .g-ic .btn{width:100%}
+.spm{margin:0 0 22px;padding:14px 16px;border-radius:14px;background:var(--yz2);color:var(--mu);font-size:14.5px;line-height:1.5}
+.spm b{display:block;margin-bottom:4px;color:var(--tx);font-size:16px;font-weight:600;line-height:1.4}
 .msj{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--yz2);font-size:15px}
 .msj.er{background:#3A1417;color:#FFD5D7}
 .g-foto{background:#17171a url(/img/hero-armsup.jpg) 50% 20%/cover;position:relative}
@@ -107,8 +109,9 @@ a{color:inherit}
         <button class="btn" id="b1">Giriş kodu gönder</button>
       </form>
       <form id="f2" novalidate hidden>
+        <p class="spm" id="spm"><b>Kodu göremiyorsanız spam (önemsiz) kutunuzu da kontrol edin.</b>Gönderen: Barış Kılıçarslan, akademi@bariskilicarslan.com<br>Orada da yoksa eğitimi alırken kullandığınız adresi deneyin.</p>
         <label for="kod">E-postadaki kod</label>
-        <input id="kod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12">
+        <input id="kod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-describedby="acik spm">
         <button class="btn" id="b2">Eğitimlerime gir</button>
         <button class="lnk" type="button" id="geri">Başka bir adres yazın ya da kodu yeniden isteyin</button>
       </form>
@@ -141,7 +144,8 @@ let SB=null,MAIL='',D=null,cerceve=null,simdi=0;
 // D={uid,ad,urunler,dersler,bitti:Set,urun,ders}
 
 function mesaj(t,er){const m=$('#msj');m.hidden=!t;m.className='msj'+(er?' er':'');m.textContent=t||'';}
-function girisGoster(t,er){D=null;$('#izle').hidden=true;$('#izle').replaceChildren();cerceve=null;$('#giris').hidden=false;$('#f1').hidden=false;$('#f2').hidden=true;mesaj(t,er);}
+const ACIK=$('#acik').textContent;
+function girisGoster(t,er){D=null;$('#acik').textContent=ACIK;$('#izle').hidden=true;$('#izle').replaceChildren();cerceve=null;$('#giris').hidden=false;$('#f1').hidden=false;$('#f2').hidden=true;mesaj(t,er);}
 const cok=e=>e&&(e.status===429||/rate limit|security purposes/i.test(e.message||''));
 
 $('#f1').addEventListener('submit',async ev=>{
@@ -158,10 +162,11 @@ $('#f1').addEventListener('submit',async ev=>{
   // Listede olmayan adres de aynı cevabı alır.
   if(e&&!(['otp_disabled','signup_disabled'].includes(e.code)||/signups? not allowed/i.test(e.message||''))){
     mesaj(cok(e)?'Kısa sürede çok fazla kod istendi. Birkaç dakika sonra tekrar deneyin.':'Kod gönderilemedi. Bağlantınızı kontrol edip tekrar deneyin.',1);return;}
-  MAIL=m;$('#f1').hidden=true;$('#f2').hidden=false;$('#kod').value='';$('#kod').focus();
-  mesaj(m+' adresi kayıtlıysa kod birkaç dakika içinde gelir. Gelmezse istenmeyen posta klasörüne bakın ya da eğitimi alırken kullandığınız adresi deneyin.');
+  // Spam uyarısı kutunun üstünde durur: telefonda klavye açılınca altı görünmüyor.
+  MAIL=m;$('#acik').textContent=m+' adresi kayıtlıysa giriş kodu birkaç dakika içinde gelir.';
+  $('#f1').hidden=true;$('#f2').hidden=false;$('#kod').value='';$('#kod').focus();
 });
-$('#geri').addEventListener('click',()=>{$('#f2').hidden=true;$('#f1').hidden=false;mesaj('');$('#mail').focus();});
+$('#geri').addEventListener('click',()=>{$('#acik').textContent=ACIK;$('#f2').hidden=true;$('#f1').hidden=false;mesaj('');$('#mail').focus();});
 $('#f2').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const k=$('#kod').value.replace(/\s+/g,''),b=$('#b2');

@@ -9,7 +9,7 @@ const ROLE_NAME={merkez:'Merkez yöneticisi',broker:'Broker',mentor:'Mentor'};
 const roleOk=r=>!ME||r===ME.role||(ME.role==='broker'&&r==='mentor');
 
 function lgMsg(t,k){const m=$('#lgMsg');if(!m)return;m.hidden=!t;m.className='lg-msg'+(k?' '+k:'');m.textContent=t||'';}
-function lgBusy(b){const x=$('#lgBtn');if(!x)return;x.disabled=b;x.textContent=b?'Gönderiliyor…':'Giriş bağlantısı gönder';}
+function lgBusy(b){const x=$('#lgBtn');if(!x)return;x.disabled=b;x.textContent=b?'Gönderiliyor…':'Giriş kodu gönder';}
 
 async function sendLink(mail){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){lgMsg('Geçerli bir e-posta adresi yazın.','er');$('#lgMail').focus();return;}
@@ -21,12 +21,12 @@ async function sendLink(mail){
   const code=error&&error.code||'',msg=error&&error.message||'';
   // Hesabı olmayan adres için de aynı cevap: kimin kayıtlı olduğu bu ekrandan anlaşılmasın.
   if(!error||code==='otp_disabled'||code==='signup_disabled'||/signups? not allowed/i.test(msg)){
-    lgMsg('Bu adres akademide kayıtlıysa giriş bağlantısı birkaç dakika içinde e-postanıza gelir. Gelmezse davet e-postasındaki adresi yazdığınızdan emin olun.','ok');
+    lgMsg('Bu adres akademide kayıtlıysa giriş kodu birkaç dakika içinde e-postanıza gelir. Gelmezse davet e-postasındaki adresi yazdığınızdan emin olun.','ok');
     const k=$('#lgKod');if(k)k.hidden=false;
   }
   else if(error.status===429||/rate limit|security purposes/i.test(msg))
-    lgMsg('Kısa sürede çok fazla bağlantı istendi. Birkaç dakika sonra tekrar deneyin.','er');
-  else lgMsg('Bağlantı gönderilemedi. Biraz sonra tekrar deneyin.','er');
+    lgMsg('Kısa sürede çok fazla kod istendi. Birkaç dakika sonra tekrar deneyin.','er');
+  else lgMsg('Kod gönderilemedi. Biraz sonra tekrar deneyin.','er');
 }
 
 // E-postadaki kodla giriş: bağlantı başka cihazda açılınca da bu cihazdan girilebilsin.
@@ -42,7 +42,7 @@ async function kodlaGir(){
     const m=error&&error.message||'';
     lgMsg(error&&(error.status===429||/rate limit|security purposes/i.test(m))
       ?'Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.'
-      :'Kod geçersiz ya da süresi dolmuş. Kodu kontrol edin ya da yeni bağlantı isteyin.','er');
+      :'Kod geçersiz ya da süresi dolmuş. Kodu kontrol edin ya da yenisini isteyin.','er');
     $('#lgCode').focus();return;
   }
   $('#lgCode').value='';$('#lgKod').hidden=true;lgMsg('');
@@ -104,13 +104,13 @@ async function boot(){
   if(authHash){
     const q=new URLSearchParams(hash.replace(/^#\/?/,''));
     if(q.get('error'))fail=/expired|invalid/i.test((q.get('error_code')||'')+' '+(q.get('error_description')||''))
-      ?'Giriş bağlantısının süresi dolmuş ya da daha önce kullanılmış. Yeni bağlantı isteyin.'
-      :'Giriş tamamlanamadı. Yeni bağlantı isteyin.';
+      ?'Bağlantının süresi dolmuş ya da daha önce kullanılmış. E-posta adresinizi yazıp giriş kodu isteyin.'
+      :'Giriş tamamlanamadı. E-posta adresinizi yazıp giriş kodu isteyin.';
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     CUR='';
   }
   if(session&&session.user)await girisTamam(session.user);
-  else if(authHash){showLogin();lgMsg(fail||'Giriş tamamlanamadı. Yeni bağlantı isteyin.','er');}
+  else if(authHash){showLogin();lgMsg(fail||'Giriş tamamlanamadı. E-posta adresinizi yazıp giriş kodu isteyin.','er');}
   else route();
   SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){oturumDurdur();if(ME){ME=null;closeAllLayers();nav('');}}});
 }

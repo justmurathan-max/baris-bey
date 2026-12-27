@@ -87,6 +87,8 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lg-f>p.lg-msg.er{background:var(--critB);color:var(--critT)}
 .lg-f .btn:disabled{opacity:.6;cursor:wait}
 .lg-kod{display:grid;gap:10px}
+.lg-spam{margin:0 0 6px;padding:12px 14px;border-radius:12px;background:var(--warnB);color:var(--warnT);font-size:13px;line-height:1.5}
+.lg-spam b{display:block;margin-bottom:2px;font:600 14px/1.45 var(--fb)}
 .lg-kod input{font-variant-numeric:tabular-nums}
 .lg-kod input:not(:placeholder-shown){letter-spacing:.18em}
 .lg-f>p.lg-yok{margin:0;font-size:13px;line-height:1.5;color:var(--mu)}
@@ -1021,12 +1023,13 @@ body.lock .toast{bottom:92px}
   <div class="lg-b">
     <form class="lg-f" id="lgForm" autocomplete="on" novalidate>
       <h2>Akademiye giriş</h2>
-      <p>Hesabınız davetle açılır. Davet e-postasındaki adresi yazın; giriş bağlantısını e-postanıza gönderelim.</p>
+      <p>Hesabınız davetle açılır. Davet e-postasındaki adresi yazın; giriş kodunu e-postanıza gönderelim.</p>
       <div class="fld"><label for="lgMail">E-posta</label><input id="lgMail" type="email" placeholder="ad@ofisiniz.com" autocomplete="email" inputmode="email"></div>
-      <button class="btn btn-k" type="submit" id="lgBtn">Giriş bağlantısı gönder</button>
+      <button class="btn btn-k" type="submit" id="lgBtn">Giriş kodu gönder</button>
       <p class="lg-msg" id="lgMsg" role="status" aria-live="polite" hidden></p>
       <div class="lg-kod" id="lgKod" hidden>
-        <div class="fld"><label for="lgCode">E-postadaki kod</label><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="6 haneli kod"><span class="hint">Bağlantı başka bir cihazda açılırsa giriş o cihazda olur. Bu cihazdan girmek için e-postadaki kodu yazın.</span></div>
+        <p class="lg-spam" id="lgSpam"><b>Kodu göremiyorsanız spam (önemsiz) kutunuzu da kontrol edin.</b>Gönderen: Barış Kılıçarslan, akademi@bariskilicarslan.com</p>
+        <div class="fld"><label for="lgCode">E-postadaki kod</label><input id="lgCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="8 haneli kod" aria-describedby="lgSpam"><span class="hint">Kod bir saat geçerlidir ve bir kez kullanılır.</span></div>
         <button class="btn btn-o" type="button" id="lgCodeBtn">Kodla gir</button>
       </div>
       <p class="lg-kv">Kişisel verileriniz <a href="sozlesmeler/kvkk-aydinlatma-metni.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a> kapsamında işlenir. Çerez kullanımı: <a href="sozlesmeler/gizlilik-ve-cerez-politikasi.html#cerezler" target="_blank" rel="noopener">Gizlilik ve Çerez Politikası</a>.</p>
@@ -3544,7 +3547,7 @@ const ROLE_NAME={merkez:'Merkez yöneticisi',broker:'Broker',mentor:'Mentor'};
 const roleOk=r=>!ME||r===ME.role||(ME.role==='broker'&&r==='mentor');
 
 function lgMsg(t,k){const m=$('#lgMsg');if(!m)return;m.hidden=!t;m.className='lg-msg'+(k?' '+k:'');m.textContent=t||'';}
-function lgBusy(b){const x=$('#lgBtn');if(!x)return;x.disabled=b;x.textContent=b?'Gönderiliyor…':'Giriş bağlantısı gönder';}
+function lgBusy(b){const x=$('#lgBtn');if(!x)return;x.disabled=b;x.textContent=b?'Gönderiliyor…':'Giriş kodu gönder';}
 
 async function sendLink(mail){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){lgMsg('Geçerli bir e-posta adresi yazın.','er');$('#lgMail').focus();return;}
@@ -3556,12 +3559,12 @@ async function sendLink(mail){
   const code=error&&error.code||'',msg=error&&error.message||'';
   // Hesabı olmayan adres için de aynı cevap: kimin kayıtlı olduğu bu ekrandan anlaşılmasın.
   if(!error||code==='otp_disabled'||code==='signup_disabled'||/signups? not allowed/i.test(msg)){
-    lgMsg('Bu adres akademide kayıtlıysa giriş bağlantısı birkaç dakika içinde e-postanıza gelir. Gelmezse davet e-postasındaki adresi yazdığınızdan emin olun.','ok');
+    lgMsg('Bu adres akademide kayıtlıysa giriş kodu birkaç dakika içinde e-postanıza gelir. Gelmezse davet e-postasındaki adresi yazdığınızdan emin olun.','ok');
     const k=$('#lgKod');if(k)k.hidden=false;
   }
   else if(error.status===429||/rate limit|security purposes/i.test(msg))
-    lgMsg('Kısa sürede çok fazla bağlantı istendi. Birkaç dakika sonra tekrar deneyin.','er');
-  else lgMsg('Bağlantı gönderilemedi. Biraz sonra tekrar deneyin.','er');
+    lgMsg('Kısa sürede çok fazla kod istendi. Birkaç dakika sonra tekrar deneyin.','er');
+  else lgMsg('Kod gönderilemedi. Biraz sonra tekrar deneyin.','er');
 }
 
 // E-postadaki kodla giriş: bağlantı başka cihazda açılınca da bu cihazdan girilebilsin.
@@ -3577,7 +3580,7 @@ async function kodlaGir(){
     const m=error&&error.message||'';
     lgMsg(error&&(error.status===429||/rate limit|security purposes/i.test(m))
       ?'Kısa sürede çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.'
-      :'Kod geçersiz ya da süresi dolmuş. Kodu kontrol edin ya da yeni bağlantı isteyin.','er');
+      :'Kod geçersiz ya da süresi dolmuş. Kodu kontrol edin ya da yenisini isteyin.','er');
     $('#lgCode').focus();return;
   }
   $('#lgCode').value='';$('#lgKod').hidden=true;lgMsg('');
@@ -3639,13 +3642,13 @@ async function boot(){
   if(authHash){
     const q=new URLSearchParams(hash.replace(/^#\/?/,''));
     if(q.get('error'))fail=/expired|invalid/i.test((q.get('error_code')||'')+' '+(q.get('error_description')||''))
-      ?'Giriş bağlantısının süresi dolmuş ya da daha önce kullanılmış. Yeni bağlantı isteyin.'
-      :'Giriş tamamlanamadı. Yeni bağlantı isteyin.';
+      ?'Bağlantının süresi dolmuş ya da daha önce kullanılmış. E-posta adresinizi yazıp giriş kodu isteyin.'
+      :'Giriş tamamlanamadı. E-posta adresinizi yazıp giriş kodu isteyin.';
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
     CUR='';
   }
   if(session&&session.user)await girisTamam(session.user);
-  else if(authHash){showLogin();lgMsg(fail||'Giriş tamamlanamadı. Yeni bağlantı isteyin.','er');}
+  else if(authHash){showLogin();lgMsg(fail||'Giriş tamamlanamadı. E-posta adresinizi yazıp giriş kodu isteyin.','er');}
   else route();
   SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'){oturumDurdur();if(ME){ME=null;closeAllLayers();nav('');}}});
 }

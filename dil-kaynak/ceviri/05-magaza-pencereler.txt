@@ -399,10 +399,10 @@ en: Close
 es: Cerrar
 de: Schließen
 
-tr: Merkez yöneticisi, broker ve mentor aynı yerden girer. Davet e-postasındaki adresinizi yazın; şifre yok, giriş bağlantısı e-postanıza gelir.
-en: Head office managers, brokers and mentors all log in here. Enter the address from your invitation email; there’s no password, a login link is sent to your inbox.
-es: El responsable central, los brokers y los mentores entran desde el mismo sitio. Escribe la dirección de tu correo de invitación; no hay contraseña, el enlace de acceso te llega por correo.
-de: Zentrale, Broker und Mentoren melden sich an derselben Stelle an. Geben Sie die Adresse aus Ihrer Einladungs-E-Mail ein; es gibt kein Passwort, der Anmeldelink kommt per E-Mail.
+tr: Merkez yöneticisi, broker ve mentor aynı yerden girer. Davet e-postasındaki adresinizi yazın; şifre yok, giriş kodu e-postanıza gelir.
+en: Head office managers, brokers and mentors all log in here. Enter the address from your invitation email; there’s no password, a login code is sent to your inbox.
+es: El responsable central, los brokers y los mentores entran desde el mismo sitio. Escribe la dirección de tu correo de invitación; no hay contraseña, el código de acceso te llega por correo.
+de: Zentrale, Broker und Mentoren melden sich an derselben Stelle an. Geben Sie die Adresse aus Ihrer Einladungs-E-Mail ein; es gibt kein Passwort, der Anmeldecode kommt per E-Mail.
 
 tr: Giriş ekranına git
 en: Go to the login screen
