@@ -4,6 +4,7 @@
 // WhatsApp numarası isteğe bağlıdır, kişide numara yoksa eklenir.
 // Kişinin nereden geldiği de "7ocak-geldi-..." etiketiyle ve notla yazılır: maillerin bağlantısında m=1..5 vardır,
 // WhatsApp düğmelerinde yalnız k. İlk kayıttaki kaynak kalır, sonradan değişmez.
+// Kendi bağlantısıyla gelip sayfaya bakan ama kayıt olmayan davetli "7ocak-ilgilendi" etiketini alır, kayıt olunca etiket kalkar.
 // Zoom bağlantısı tek yerde durur: CRM'deki "Etkinlik Zoom bağlantısı" özel değeri. E-postalar da oradan okur.
 // Sırlar: CRM_ANAHTAR (özel bağlantı anahtarı; yetkiler: kişi okuma, kişi yazma, özel değer okuma), CRM_KONUM.
 
@@ -17,6 +18,7 @@ const SITES = [
 const CRM = Deno.env.get('CRM_ADRES') ?? 'https://services.leadconnectorhq.com';
 const ETIKET = '7ocak-kayitli';
 const GELDI = '7ocak-geldi-';
+const ILGI = '7ocak-ilgilendi';
 const MAILLER = ['', '1. mail (davet)', '2. mail (kaydınızı göremedim)', '3. mail (ne konuşacağız)', '4. mail (son fırsat)', '5. mail (son çağrı)'];
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
@@ -75,6 +77,20 @@ Deno.serve(async (req) => {
   const m = /^[1-5]$/.test(String(g.m ?? '')) ? Number(g.m) : 0;
   const [kaynak, kaynakAdi] = m ? ['mail-' + m, MAILLER[m]] : k ? ['whatsapp', 'WhatsApp mesajı'] : ['dogrudan', 'davet bağlantısı olmadan'];
   if (g.site) return reply(200, { ok: true }); // gizli alanı yalnız otomatik gönderimler doldurur
+  if (g.bakti) {
+    // Yalnız işaret koyar. Cevap hep aynıdır: kişinin CRM'de olup olmadığı ya da kayıtlı olduğu dışarı söylenmez.
+    try {
+      const yer = Deno.env.get('CRM_KONUM');
+      const kisi = k && yer && Deno.env.get('CRM_ANAHTAR') ? (await crm('/contacts/' + k)).veri?.contact : null;
+      if (kisi && kisi.locationId === yer && ![ETIKET, ILGI].some((t) => kisi.tags?.includes(t))) {
+        const e = await crm(`/contacts/${kisi.id}/tags`, { tags: [ILGI] });
+        if (!e.ok) throw new Error('etiket ' + e.durum);
+      }
+    } catch (e) {
+      console.error('bakti', (e as Error).message);
+    }
+    return reply(200, { ok: true });
+  }
   if (sade(ad).length < 2) return reply(400, { error: 'ad' });
   if (eposta && !MAIL.test(eposta)) return reply(400, { error: 'eposta' });
   if (eposta && telefon === null) return reply(400, { error: 'telefon' });
@@ -117,6 +133,7 @@ Deno.serve(async (req) => {
     const [, degerler] = await Promise.all([
       crm(`/contacts/${id}/notes`, { body: `7 Ocak kaydı: ${ad}${ofis ? ', ' + ofis : ''}${eposta && telefon ? ', ' + telefon : ''}. Geldiği yer: ${kaynakAdi}${k && eposta ? ', başkasına gönderilen bağlantıyla' : ''}` }).catch(() => null),
       crm(`/locations/${konum}/customValues`).catch(() => null),
+      crm(`/contacts/${id}/tags`, { tags: [ILGI] }, 'DELETE').catch(() => null),
     ]);
     const zoom = String(
       degerler?.veri?.customValues?.find((d: { fieldKey?: string }) => d.fieldKey?.includes('etkinlik_zoom_baglantisi'))?.value ?? '',

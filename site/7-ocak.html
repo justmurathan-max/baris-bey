@@ -76,6 +76,11 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
 .msj.bilgi{background:#FFF1CC;color:#5F4300!important}
 .b-alt .kck{font-size:13.5px;line-height:1.5;margin-top:14px}
 .kck a{color:inherit;text-underline-offset:2px}
+.takvim{margin-top:20px}
+.b-alt .takvim p{margin:0;color:var(--ky);font-weight:600}
+.takvim div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.takvim a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 10px;border:1.5px solid var(--ky);border-radius:10px;color:var(--ky);font-weight:600;font-size:16px;line-height:1.2;text-align:center;text-decoration:none}
+.takvim a:hover{background:var(--ky);color:#fff}
 .tuzak{position:absolute;left:-9999px}
 .dip{margin-top:44px;color:var(--mu);font-size:13.5px}
 .dip a{color:inherit;text-underline-offset:3px}
@@ -89,6 +94,7 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
   .alt-dugme{display:flex;position:fixed;left:12px;right:12px;bottom:12px;width:auto;margin:0;background:var(--kart);color:var(--ky);box-shadow:0 8px 30px rgba(0,0,0,.55);z-index:5}
   .alt-dugme:hover{background:#fff}
 }
+@media (max-width:340px){.takvim div{grid-template-columns:1fr}}
 @media (max-width:400px){.b-ust b{font-size:50px}.b-ust,.b-alt{padding-left:20px;padding-right:20px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media (prefers-reduced-motion:no-preference){.tamam .b-alt{animation:kop .5s cubic-bezier(.2,.8,.2,1)}@keyframes kop{0%{transform:none}35%{transform:translateY(12px) rotate(.8deg)}100%{transform:none}}}
@@ -131,6 +137,10 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
           <div id="tamam" hidden>
             <h2 id="tamam-bas" tabindex="-1">Yeriniz ayrıldı</h2>
             <p id="tamam-yazi">Zoom bağlantınız e-&#8288;postanıza da geliyor. 6 Ocak akşamı ve 7 Ocak sabahı yeniden hatırlatacağım.</p>
+            <div class="takvim" id="takvim" role="group" aria-labelledby="takvim-bas">
+              <p id="takvim-bas">Takvime ekleyin</p>
+              <div><a href="/7-ocak-takvim" target="_blank" rel="noopener">Google Takvim</a><a href="/7-ocak.ics">iPhone, Outlook</a></div>
+            </div>
             <a class="btn" id="zoom" target="_blank" rel="noopener" hidden>Zoom'a katıl</a>
             <p class="kck">Zoom'a adınız ve ofisinizin adıyla girmenizi rica ederim.</p>
           </div>
@@ -176,6 +186,7 @@ function video(n) {
 }
 function tamam(zoom, yeni) {
   $('form').hidden = true; $('tamam').hidden = false; $('alt-dugme').hidden = true;
+  $('takvim').hidden = Date.now() >= Date.parse('2027-01-07T00:00:00+03:00'); // o gün yalnız Zoom düğmesi kalır
   if (zoom) { $('zoom').href = zoom; $('zoom').hidden = false; }
   else if (!yeni) $('tamam-yazi').textContent = 'Zoom bağlantınız size gönderdiğim e-\u2060postada.';
   if (yeni) { $('bilet').classList.add('tamam'); video(VIDEO[2].id ? 2 : v); $('tamam-bas').focus({preventScroll: true}); $('kayit').scrollIntoView({block: 'nearest'}); }
@@ -188,6 +199,13 @@ try { kayitli = localStorage.getItem(HATIRLA) || ''; } catch (e) {}
 // Kayıt olanlara giden videoların bağlantısında (2, 4, 6) form yerine kayıt durumu görünür.
 if (kayitli || (k && v % 2 === 0)) tamam(/^https:\/\//.test(kayitli) ? kayitli : '', false);
 else if (!k) $('eposta-yer').hidden = false;
+// Kendi davet bağlantısıyla gelip sayfaya en az beş saniye bakan ama kayıt olmayan kişi CRM'de "7ocak-ilgilendi" etiketini alır; kayıt olunca kalkar.
+let bakti = 0;
+const bak = k && $('tamam').hidden && setInterval(() => {
+  if (document.visibilityState !== 'visible' || ++bakti < 5) return;
+  clearInterval(bak);
+  fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({k, bakti: true})}).catch(() => {});
+}, 1000);
 
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
@@ -196,7 +214,7 @@ $('form').addEventListener('submit', async e => {
   $('ad').setAttribute('aria-invalid', !adTam); $('eposta').setAttribute('aria-invalid', !epTam); $('telefon').removeAttribute('aria-invalid');
   if (!adTam) { de('Adınızı ve soyadınızı birlikte yazın.'); return $('ad').focus(); }
   if (!epTam) { de('E-postanızı yazın, Zoom bağlantısı oraya gelecek.'); return $('eposta').focus(); }
-  de(''); const b = $('gonder'); b.disabled = true; b.textContent = 'Yeriniz ayrılıyor';
+  clearInterval(bak); de(''); const b = $('gonder'); b.disabled = true; b.textContent = 'Yeriniz ayrılıyor';
   try {
     const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', telefon: ister ? $('telefon').value.trim() : '', k, m, site: $('site').value})});
     const c = await r.json();

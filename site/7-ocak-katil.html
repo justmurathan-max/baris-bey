@@ -29,6 +29,12 @@ p b{color:#F5F5F2;font-weight:600}
 .btn{display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;min-height:56px;margin-top:28px;padding:0 30px;border-radius:10px;background:#D9222A;color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{background:#B91A21}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.takvim{margin-top:28px;max-width:400px}
+.takvim p{margin:0;color:#F5F5F2;font-weight:600}
+.takvim div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.takvim a{display:flex;align-items:center;justify-content:center;min-height:52px;padding:6px 10px;border:1.5px solid #F5F5F2;border-radius:10px;color:#F5F5F2;font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none}
+.takvim a:hover{background:#F5F5F2;color:#0B0B0C}
+@media (max-width:340px){.takvim div{grid-template-columns:1fr}}
 footer{color:#B4B4BC;font-size:14px}
 footer a{color:inherit;text-underline-offset:3px}
 </style>
@@ -38,6 +44,10 @@ footer a{color:inherit;text-underline-offset:3px}
 <main>
   <h1>7 Ocak Perşembe, 10.30</h1>
   <p id="bekle">Zoom bağlantısı 7 Ocak'tan önce bu sayfada açılacak. Size gelen mesajdaki düğme aynı kalır, o gün yeniden basmanız yeterli.</p>
+  <div class="takvim" id="takvim" role="group" aria-labelledby="takvim-bas">
+    <p id="takvim-bas">Takvime ekleyin</p>
+    <div><a href="/7-ocak-takvim" target="_blank" rel="noopener">Google Takvim</a><a href="/7-ocak.ics">iPhone, Outlook</a></div>
+  </div>
   <p id="git" hidden>Zoom'a yönlendiriliyorsunuz. Açılmazsa düğmeye basın. Adınız ve ofisinizin adıyla girerseniz sevinirim.</p>
   <a class="btn" id="btn" hidden rel="noreferrer">Zoom'a katıl</a>
 </main>
@@ -46,7 +56,7 @@ footer a{color:inherit;text-underline-offset:3px}
 // Zoom bağlantısı belli olunca yalnız bu satır değişir. Boşken sayfa bekleme yazısını gösterir.
 const ZOOM='';
 if(/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//.test(ZOOM)){
-  document.getElementById('bekle').hidden=true;
+  document.getElementById('bekle').hidden=document.getElementById('takvim').hidden=true;
   document.getElementById('git').hidden=false;
   const b=document.getElementById('btn');b.href=ZOOM;b.hidden=false;
   location.replace(ZOOM);

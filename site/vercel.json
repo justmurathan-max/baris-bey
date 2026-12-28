@@ -70,6 +70,19 @@
       ]
     },
     {
+      "source": "/7-ocak.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*)",
       "headers": [
         {
@@ -123,6 +136,11 @@
     {
       "source": "/7-ocak/",
       "destination": "/7-ocak",
+      "permanent": false
+    },
+    {
+      "source": "/7-ocak-takvim(/?)",
+      "destination": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bar%C4%B1%C5%9F%20K%C4%B1l%C4%B1%C3%A7arslan%20e%C4%9Fitimi%3A%20Karars%C4%B1zl%C4%B1k%20Pazar%C4%B1nda%20Y%C3%BCksek%20Kazan%C3%A7%20Sistemi&dates=20270107T073000Z%2F20270107T083000Z&ctz=Europe%2FIstanbul&location=Zoom&details=Zoom%27a%20kat%C4%B1lmak%20i%C3%A7in%3A%20https%3A%2F%2Fbariskilicarslan.com%2F7-ocak-katil%0A%0AZoom%27a%20ad%C4%B1n%C4%B1z%20ve%20ofisinizin%20ad%C4%B1yla%20girmenizi%20rica%20ederim.%2015%20dakika%20erken%20gelirseniz%20yerinizi%20rahat%C3%A7a%20al%C4%B1rs%C4%B1n%C4%B1z.",
       "permanent": false
     },
     {
