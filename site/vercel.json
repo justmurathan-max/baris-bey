@@ -70,19 +70,6 @@
       ]
     },
     {
-      "source": "/7-ocak.ics",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/calendar; charset=utf-8"
-        },
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/fonts/(.*)",
       "headers": [
         {
