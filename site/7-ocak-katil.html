@@ -39,21 +39,24 @@ footer a{color:inherit;text-underline-offset:3px}
 <header>BARIŞ KILIÇARSLAN</header>
 <main>
   <h1>7 Ocak Perşembe, 10.30</h1>
-  <p id="bekle">Zoom bağlantısı 7 Ocak'tan önce bu sayfada açılacak. Size gelen mesajdaki düğme aynı kalır, o gün yeniden basmanız yeterli.</p>
+  <p id="bekle">Zoom bağlantısı 7 Ocak sabahı 10.00'da bu sayfada açılacak. Size gelen mesajdaki düğme aynı kalır, o gün yeniden basmanız yeterli.</p>
   <a class="takvim" id="takvim" href="/7-ocak-takvim" target="_blank" rel="noopener">Google Takvim'e ekle</a>
   <p id="git" hidden>Zoom'a yönlendiriliyorsunuz. Açılmazsa düğmeye basın. Adınız ve ofisinizin adıyla girerseniz sevinirim.</p>
   <a class="btn" id="btn" hidden rel="noreferrer">Zoom'a katıl</a>
 </main>
 <footer>Yardım için: <a href="mailto:bariskilicarslan@gmail.com">bariskilicarslan@gmail.com</a></footer>
 <script>
-// Zoom bağlantısı belli olunca yalnız bu satır değişir. Boşken sayfa bekleme yazısını gösterir.
-const ZOOM='';
-if(/^https:\/\/([a-z0-9-]+\.)?zoom\.us\//.test(ZOOM)){
+// Zoom değişirse yalnız ZOOM satırı değişir. AC saatine kadar bekleme yazısı görünür; açık duran sayfa da o saatte kendiliğinden geçer.
+const ZOOM='https://us06web.zoom.us/j/86074690938?pwd=d6W4KPI74VUijylTd68BYzR71aoVDC.1',AC=Date.parse('2027-01-07T10:00:00+03:00');
+function ac(){
+  if(Date.now()<AC)return;
+  clearInterval(bak);
   document.getElementById('bekle').hidden=document.getElementById('takvim').hidden=true;
   document.getElementById('git').hidden=false;
   const b=document.getElementById('btn');b.href=ZOOM;b.hidden=false;
   location.replace(ZOOM);
 }
+const bak=setInterval(ac,5000);ac();
 </script>
 </body>
 </html>
