@@ -261,10 +261,10 @@ en: Highlights
 es: Destacados
 de: Highlights
 
-tr: Barış Kılıçarslan sahnede, kollarını açmış gülümsüyor
-en: Barış Kılıçarslan on stage, smiling with open arms
-es: Barış Kılıçarslan en el escenario, sonriendo con los brazos abiertos
-de: Barış Kılıçarslan auf der Bühne, lächelnd mit offenen Armen
+tr: Barış Kılıçarslan, siyah ceketli, kollarını kavuşturmuş gülümsüyor
+en: Barış Kılıçarslan in a black jacket, smiling with his arms crossed
+es: Barış Kılıçarslan con chaqueta negra, sonriendo con los brazos cruzados
+de: Barış Kılıçarslan im schwarzen Sakko, lächelnd mit verschränkten Armen
 
 tr: Ocak 2027
 en: January 2027
