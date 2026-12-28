@@ -38,8 +38,8 @@ button{cursor:pointer}
 .cagri h1 .iki{color:#FF5C63}
 .cagri p{margin:18px 0 0;color:var(--mu);max-width:54ch}
 .vid{position:relative;margin-top:30px;border-radius:14px;overflow:hidden;background:#1a0a0b url(/img/foto/son-cagri.webp) 50% 14%/cover;aspect-ratio:16/9}
-.vid.dik{aspect-ratio:9/16;max-width:360px}
-.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid.dik{aspect-ratio:9/16;width:min(100%,360px);background-position:50% 50%}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b0b0c}
 .oynat{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(0deg,rgba(11,11,12,.72),rgba(11,11,12,0) 55%);display:flex;align-items:end;gap:14px;padding:20px;font-weight:600;color:#fff;text-align:left}
 .oynat i{flex:none;width:56px;height:56px;border-radius:50%;background:var(--kr);display:grid;place-items:center;transition:transform .2s}
 .oynat:hover i{transform:scale(1.07)}
@@ -87,7 +87,7 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
 @media (max-width:920px){
   .izg{grid-template-columns:minmax(0,1fr);grid-template-areas:"cagri" "video" "bilet" "konu";grid-template-rows:none;margin-top:26px}
   .b-yer{margin-top:26px}.bilet{position:static;max-width:520px}
-  .vid{margin:24px calc(-1*clamp(18px,4vw,48px)) 0;border-radius:0}.vid.dik{margin-inline:auto;border-radius:14px}
+  .vid{margin:24px calc(-1*clamp(18px,4vw,48px)) 0;border-radius:0}.vid.dik{margin-inline:auto;border-radius:14px;width:min(100%,290px)}
   .cagri p{margin-top:14px}.kap{padding-top:20px;padding-bottom:110px}
   .alt-dugme{display:flex;position:fixed;left:12px;right:12px;bottom:12px;width:auto;margin:0;background:var(--kart);color:var(--ky);box-shadow:0 8px 30px rgba(0,0,0,.55);z-index:5}
   .alt-dugme:hover{background:#fff}
@@ -155,9 +155,10 @@ label small{font-weight:400;font-size:14px;color:var(--km)}
 <nav aria-label="Kayıt"><a class="btn alt-dugme" id="alt-dugme" href="#kayit">Yerimi ayır</a></nav>
 
 <script>
-// Videolar hazır oldukça Vimeo numarası yazılır; telefonla dik çekilenlere dik:true eklenir. Boş olan videoda yalnız fotoğraf görünür.
-// 1 davet · 2 kayıt olana · 3 kayıt olmayana · 4 ve 5 altı Ocak (kayıtlı, kayıtsız) · 6 yedi Ocak sabahı
-const VIDEO = {1: {id: ''}, 2: {id: ''}, 3: {id: ''}, 4: {id: ''}, 5: {id: ''}, 6: {id: ''}};
+// Videolar /video/7-ocak/ klasöründe, aynı dosyalar WhatsApp mesajlarında da kullanılır. Video değişince yeni sürüm numarasıyla konur (davet-2 gibi). Adı boş olanda yalnız fotoğraf görünür.
+// 1 davet · 2 kayıt olana · 3 kayıt olmayana · 4 ve 5 altı Ocak (kayıtlı, kayıtsız) · 6 yedi Ocak sabahı · 7 ve 8 dört Ocak (kayıtsız, kayıtlı)
+// Çift numara kayıt olana gider: form yerine kayıt durumu görünür.
+const VIDEO = {1: {ad: 'davet-1', oran: '72/109'}, 2: {ad: 'kayit-1'}, 3: {ad: '2-ocak-1'}, 4: {ad: '6-ocak-kayitli-1'}, 5: {ad: '6-ocak-kayitsiz-1', oran: '720/1038'}, 6: {ad: '7-ocak-1'}, 7: {ad: '4-ocak-1'}, 8: {ad: '4-ocak-1'}};
 const FN = 'https://xjbqesljonbbduldeesd.supabase.co/functions/v1/kayit';
 const $ = id => document.getElementById(id);
 const par = new URLSearchParams(location.search);
@@ -168,14 +169,18 @@ const HATIRLA = 'bk-7ocak:' + (k || 'genel');
 
 function video(n) {
   const d = VIDEO[n], kutu = $('vid'), dugme = $('oynat');
-  kutu.querySelector('iframe')?.remove();
-  dugme.hidden = !d.id;
-  kutu.classList.toggle('dik', !!d.id && !!d.dik);
+  const eski = kutu.querySelector('video');
+  if (eski) { eski.pause(); eski.remove(); }
+  dugme.hidden = !d.ad;
+  kutu.classList.toggle('dik', !!d.ad);
+  kutu.style.aspectRatio = d.oran || '';
+  kutu.style.backgroundImage = d.ad ? `url(/video/7-ocak/${d.ad}.jpg)` : '';
   dugme.onclick = () => {
-    const f = document.createElement('iframe');
-    f.src = 'https://player.vimeo.com/video/' + d.id + '?autoplay=1&dnt=1&title=0&byline=0&portrait=0' + (d.h ? '&h=' + d.h : '');
-    f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Barış Kılıçarslan, 7 Ocak videosu';
+    const f = document.createElement('video');
+    f.src = `/video/7-ocak/${d.ad}.mp4`; f.poster = `/video/7-ocak/${d.ad}.jpg`;
+    f.controls = true; f.playsInline = true; f.setAttribute('aria-label', 'Barış Kılıçarslan, 7 Ocak videosu');
     dugme.hidden = true; kutu.append(f); f.focus();
+    f.play().catch(() => {});
   };
 }
 function tamam(zoom, yeni) {
@@ -183,14 +188,13 @@ function tamam(zoom, yeni) {
   $('takvim').hidden = Date.now() >= Date.parse('2027-01-07T00:00:00+03:00'); // o gün yalnız Zoom düğmesi kalır
   if (zoom) { $('zoom').href = zoom; $('zoom').hidden = false; }
   else if (!yeni) $('tamam-yazi').textContent = 'Zoom bağlantınız size gönderdiğim e-\u2060postada.';
-  if (yeni) { $('bilet').classList.add('tamam'); video(VIDEO[2].id ? 2 : v); $('tamam-bas').focus({preventScroll: true}); $('kayit').scrollIntoView({block: 'nearest'}); }
+  if (yeni) { $('bilet').classList.add('tamam'); video(VIDEO[2].ad ? 2 : v); $('tamam-bas').focus({preventScroll: true}); $('kayit').scrollIntoView({block: 'nearest'}); }
 }
 function de(yazi, bilgi) { const m = $('msj'); m.textContent = yazi; m.hidden = !yazi; m.classList.toggle('bilgi', !!bilgi); }
 
 video(v);
 let kayitli = '';
 try { kayitli = localStorage.getItem(HATIRLA) || ''; } catch (e) {}
-// Kayıt olanlara giden videoların bağlantısında (2, 4, 6) form yerine kayıt durumu görünür.
 if (kayitli || (k && v % 2 === 0)) tamam(/^https:\/\//.test(kayitli) ? kayitli : '', false);
 else if (!k) $('eposta-yer').hidden = false;
 // Kendi davet bağlantısıyla gelip sayfaya en az beş saniye bakan ama kayıt olmayan kişi CRM'de "7ocak-ilgilendi" etiketini alır; kayıt olunca kalkar.
