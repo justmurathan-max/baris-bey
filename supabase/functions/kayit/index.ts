@@ -2,6 +2,8 @@
 // etiketini ekler; onay e-postası ve hatırlatmalar CRM'deki kayıt akışından gider.
 // Bağlantısı olmayan ya da başkasının bağlantısıyla gelen kişiden e-posta istenir (yoksa ona ulaşılamaz);
 // WhatsApp numarası isteğe bağlıdır, kişide numara yoksa eklenir.
+// Kişinin nereden geldiği de "7ocak-geldi-..." etiketiyle ve notla yazılır: maillerin bağlantısında m=1..5 vardır,
+// WhatsApp düğmelerinde yalnız k. İlk kayıttaki kaynak kalır, sonradan değişmez.
 // Zoom bağlantısı tek yerde durur: CRM'deki "Etkinlik Zoom bağlantısı" özel değeri. E-postalar da oradan okur.
 // Sırlar: CRM_ANAHTAR (özel bağlantı anahtarı; yetkiler: kişi okuma, kişi yazma, özel değer okuma), CRM_KONUM.
 
@@ -14,6 +16,8 @@ const SITES = [
 ];
 const CRM = Deno.env.get('CRM_ADRES') ?? 'https://services.leadconnectorhq.com';
 const ETIKET = '7ocak-kayitli';
+const GELDI = '7ocak-geldi-';
+const MAILLER = ['', '1. mail (davet)', '2. mail (kaydınızı göremedim)', '3. mail (ne konuşacağız)', '4. mail (son fırsat)', '5. mail (son çağrı)'];
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 const metin = (v: unknown, n: number) => String(v ?? '').replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -68,6 +72,8 @@ Deno.serve(async (req) => {
   const ad = metin(g.ad, 120), ofis = metin(g.ofis, 120), eposta = metin(g.eposta, 320).toLowerCase();
   const telefon = numara(g.telefon);
   const k = /^[A-Za-z0-9]{12,40}$/.test(String(g.k ?? '')) ? String(g.k) : '';
+  const m = /^[1-5]$/.test(String(g.m ?? '')) ? Number(g.m) : 0;
+  const [kaynak, kaynakAdi] = m ? ['mail-' + m, MAILLER[m]] : k ? ['whatsapp', 'WhatsApp mesajı'] : ['dogrudan', 'davet bağlantısı olmadan'];
   if (g.site) return reply(200, { ok: true }); // gizli alanı yalnız otomatik gönderimler doldurur
   if (sade(ad).length < 2) return reply(400, { error: 'ad' });
   if (eposta && !MAIL.test(eposta)) return reply(400, { error: 'eposta' });
@@ -76,7 +82,7 @@ Deno.serve(async (req) => {
   if (!Deno.env.get('CRM_ANAHTAR') || !konum) return reply(503, { error: 'kapali' });
 
   try {
-    let id = '';
+    let id = '', etiketler: string[] = [];
     if (eposta) {
       // Etiket gönderilmez: var olan kişide bütün etiketlerin yerine geçer.
       const [ilk, ...kalan] = ad.split(' ');
@@ -86,6 +92,7 @@ Deno.serve(async (req) => {
       });
       id = r.veri?.contact?.id ?? '';
       if (!r.ok || !id) throw new Error('kisi ' + r.durum);
+      etiketler = r.veri.contact.tags ?? [];
       // Etiketten önce: kayıt akışı başladığında numara hazır olsun. Var olan numara değişmez; eklenemezse kayıt yine olur, numara notta durur.
       if (telefon && !r.veri.contact.phone) {
         const t = await crm('/contacts/' + id, { phone: telefon }, 'PUT').catch(() => null);
@@ -102,12 +109,13 @@ Deno.serve(async (req) => {
       const davetli = sade(`${kisi.firstName ?? ''} ${kisi.lastName ?? ''}`), yazan = sade(ad);
       if (davetli.length && !yazan.some((p) => davetli.includes(p))) return reply(200, { ok: false, gerek: 'eposta', neden: 'ad' });
       id = kisi.id;
+      etiketler = kisi.tags ?? [];
     }
-    const e = await crm(`/contacts/${id}/tags`, { tags: [ETIKET] });
+    const e = await crm(`/contacts/${id}/tags`, { tags: [ETIKET, ...(etiketler.some((t) => t.startsWith(GELDI)) ? [] : [GELDI + kaynak])] });
     if (!e.ok) throw new Error('etiket ' + e.durum);
     // Buradan sonrası kaydı bozmaz: not, girişte kontrol eden için yazılan ad ve ofisi saklar; Zoom bağlantısı okunamazsa e-postada zaten var.
     const [, degerler] = await Promise.all([
-      crm(`/contacts/${id}/notes`, { body: `7 Ocak kaydı: ${ad}${ofis ? ', ' + ofis : ''}${eposta && telefon ? ', ' + telefon : ''}` }).catch(() => null),
+      crm(`/contacts/${id}/notes`, { body: `7 Ocak kaydı: ${ad}${ofis ? ', ' + ofis : ''}${eposta && telefon ? ', ' + telefon : ''}. Geldiği yer: ${kaynakAdi}${k && eposta ? ', başkasına gönderilen bağlantıyla' : ''}` }).catch(() => null),
       crm(`/locations/${konum}/customValues`).catch(() => null),
     ]);
     const zoom = String(

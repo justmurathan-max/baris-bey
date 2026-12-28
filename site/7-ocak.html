@@ -159,6 +159,7 @@ const $ = id => document.getElementById(id);
 const par = new URLSearchParams(location.search);
 const k = /^[A-Za-z0-9]{12,40}$/.test(par.get('k') || '') ? par.get('k') : '';
 const v = VIDEO[par.get('v')] ? +par.get('v') : 1;
+const m = /^[1-5]$/.test(par.get('m') || '') ? par.get('m') : ''; // kaçıncı davet mailinden gelindi
 const HATIRLA = 'bk-7ocak:' + (k || 'genel');
 
 function video(n) {
@@ -197,7 +198,7 @@ $('form').addEventListener('submit', async e => {
   if (!epTam) { de('E-postanızı yazın, Zoom bağlantısı oraya gelecek.'); return $('eposta').focus(); }
   de(''); const b = $('gonder'); b.disabled = true; b.textContent = 'Yeriniz ayrılıyor';
   try {
-    const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', telefon: ister ? $('telefon').value.trim() : '', k, site: $('site').value})});
+    const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ad, ofis: $('ofis').value.trim(), eposta: ister ? eposta : '', telefon: ister ? $('telefon').value.trim() : '', k, m, site: $('site').value})});
     const c = await r.json();
     if (c.ok) { try { localStorage.setItem(HATIRLA, c.zoom || '1'); } catch (e) {} return tamam(c.zoom, true); }
     if (c.gerek === 'eposta') {
