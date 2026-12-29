@@ -354,7 +354,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!yakinda|7-ocak|egitimlerim|sozlesmeler/kvkk-aydinlatma-metni|sozlesmeler/gizlilik-ve-cerez-politikasi|fonts/|img/|js/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|_vercel/|\\.well-known/).*)",
+      "source": "/((?!yakinda|7-ocak|video/7-ocak/|egitimlerim|sozlesmeler/kvkk-aydinlatma-metni|sozlesmeler/gizlilik-ve-cerez-politikasi|fonts/|img/|js/|favicon|apple-touch-icon|robots\\.txt|sitemap\\.xml|_vercel/|\\.well-known/).*)",
       "has": [
         {
           "type": "host",
